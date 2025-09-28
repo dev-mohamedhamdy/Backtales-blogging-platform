@@ -53,11 +53,16 @@ resendBtn.addEventListener("click", () => {
   const expiresAt = Date.now() + countdownSeconds * 1000;
   localStorage.setItem(timerKey, expiresAt);
   startCountdown();
+  $.ajax({
+      url: window.appConfig.resendVerificationUrl,
+      type: "POST",
+      data: { _token: window.appConfig.csrfToken }
+  });
+  
 });
 
+
 // عند تحميل الصفحة: فحص إن كان العداد لا يزال يعمل
-
-
 window.addEventListener("DOMContentLoaded", () => {
   const expiry = parseInt(localStorage.getItem(timerKey), 10);
 

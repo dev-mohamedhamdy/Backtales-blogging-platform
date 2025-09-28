@@ -41,6 +41,8 @@ return Application::configure(basePath: dirname(__DIR__))
             **/
             'auth'   => \App\Http\Middleware\Authenticate::class,
             'guest'  => \App\Http\Middleware\RedirectIfAuthenticated::class,
+            'verified'  => \App\Http\Middleware\EnsureEmailIsVerified::class,
+            'email.not.verified'  => \App\Http\Middleware\Dashboard\Auth\EnsureEmailNotVerified::class,
         ]);
     })
 

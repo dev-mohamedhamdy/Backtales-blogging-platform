@@ -2508,7 +2508,9 @@ progress {
   padding-left: 0;
   padding-right: 0;
 }
-
+.text-balance {
+  text-wrap: balance;
+}
 .form-control-sm {
   min-height: calc(1.25em + 0.8rem + 2px);
   padding: 0.4rem 0.8rem;

@@ -28,6 +28,7 @@
 			'product'
 		];
 	-->
+	<meta name="theme-color" content="#9210e3"> <!-- Author Name -->
 
 	<!-- Dark mode -->
 	<script>

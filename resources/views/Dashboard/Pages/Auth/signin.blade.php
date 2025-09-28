@@ -40,9 +40,14 @@
                             </div>
 
                             <!-- Checkbox -->
-                            <div class="mb-3 form-check">
-                                <input name="remember_me" @if (old('remember_me')) checked @endif type="checkbox" class="form-check-input" id="exampleCheck1">
-                                <label class="form-check-label" for="exampleCheck1">Remember Me</label>
+                            <div class="mb-3 form-check d-flex justify-content-between" >
+                                <div>
+                                    <input name="remember_me" @if (old('remember_me')) checked @endif type="checkbox" class="form-check-input" id="exampleCheck1">
+                                    <label class="form-check-label" for="exampleCheck1">Remember Me</label>
+                                </div>
+                                <div >
+                                    <a href="{{ route('reset.password.email') }}">Forgot your password?</a>
+                                </div>
                             </div>
 
                             <!-- Button -->

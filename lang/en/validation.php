@@ -178,6 +178,12 @@ return [
         'attribute-name' => [
             'rule-name' => 'custom-message',
         ],
+
+        'code.*' => [
+            'required' => 'Each code field is required.',
+            'numeric'  => 'Each code must be number.',
+        ],
+
         'password' => [
             'uppercase' => 'The password must contain at least one uppercase letter.',
             'lowercase' => 'The password must contain at least one lowercase letter.',
