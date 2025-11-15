@@ -2606,6 +2606,82 @@ textarea.form-control-lg {
   transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
   transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out, -webkit-box-shadow 0.15s ease-in-out;
 }
+
+.admin-table{
+  height: 70vh;
+
+}
+
+.board-message{
+  height: 45vh;
+  margin-top: 15vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.suspended-container {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 15px;
+}
+
+.content {
+    padding: 40px;
+    border-radius: 16px;
+    max-width: 900px;
+    width: 100%;
+    gap: 30px;
+    text-align: left;
+}
+
+.content .img-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.content .img-box img {
+    width: 400px;
+    max-width: 100%;
+    border-radius: 10px;
+}
+
+.text-box h1 {
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.text-box p {
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+
+@media(max-width: 768px) {
+    .content {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 20px;
+    }
+
+    .content .img-box img {
+        width: 280px;
+        margin-bottom: 20px;
+    }
+
+    .text-box h1 {
+        font-size: 30px;
+    }
+
+    .text-box p {
+        font-size: 16px;
+    }
+}
+
+
 @media (prefers-reduced-motion: reduce) {
   .form-select {
     -webkit-transition: none;

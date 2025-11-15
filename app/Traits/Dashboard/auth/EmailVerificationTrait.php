@@ -41,7 +41,7 @@ trait EmailVerificationTrait {
             $this->admin->securityCodes()->where('type','email_verification')->delete();    // Delete the used email verification code
             $this->authMailService->endSession();                                           // Clear session flag
 
-            return redirect()->route('admins'); // Redirect to admin dashboard
+            return redirect()->route('admin.list'); // Redirect to admin list
         }
     }
 }

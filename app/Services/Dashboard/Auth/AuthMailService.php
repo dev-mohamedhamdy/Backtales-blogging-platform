@@ -2,9 +2,9 @@
 
 namespace App\Services\Dashboard\Auth;
 
-use App\Models\AdminSecurityCode;
 use Illuminate\Support\Facades\Session;
 use App\Jobs\Dashboard\Auth\SendEmailJob;
+use App\Models\Dashboard\Admins\AdminSecurityCode;
 
 class AuthMailService {
     /**

@@ -2,10 +2,14 @@
 
 namespace App\Rules\Dashboard;
 
-use App\Models\Admin;
 use Closure;
-use Illuminate\Contracts\Validation\ValidationRule;
+use validation;
+use App\Models\Dashboard\Admins\Admin;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use App\Jobs\Dashboard\Auth\SendEmailJob;
+use Illuminate\Contracts\Validation\ValidationRule;
+use App\Notifications\Dashboard\Admin\FailedLoginNotification;
 
 /**
  * Validation rule to ensure the provided password
@@ -25,8 +29,9 @@ class PasswordExists implements ValidationRule
         // Retrieve all request data
         $data = request()->all();
 
-        // Get email from request (needed to locate the admin)
-        $email = $data['email'] ?? null;
+        // Get the email from the request; if not provided, use the currently authenticated admin's email
+        // If no email is found, exit the function early
+        $email = $data['email'] ?? Auth::guard('admin')->user()->email;
         if (! $email) return;
 
         // Find the admin by email
@@ -34,6 +39,11 @@ class PasswordExists implements ValidationRule
         if (! $admin) return;
 
         // Check if the given password matches the hashed password in DB
-        if (! Hash::check($value, $admin->password)) $fail(__('validation.custom.password.exists'));
+        if (! Hash::check($value, $admin->password)){
+           $fail(__('validation.custom.password.exists')); 
+            if($admin->setting->failed_login){
+                SendEmailJob::dispatch($admin, new FailedLoginNotification($admin))->delay(now()->addSeconds(10));
+            }
+        } 
     }
 }

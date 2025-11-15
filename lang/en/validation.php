@@ -194,6 +194,17 @@ return [
         'account' => [
             'exists' => 'This account does not exist in our records.',
         ],
+        'f_name' => [
+            'required' => 'Please enter your first name.',
+            'max' => 'First name may not be greater than :max characters.',
+        ],
+        'l_name' => [
+            'required' => 'Please enter your last name.',
+            'max' => 'Last name may not be greater than :max characters.',
+        ],
+        'personal_info' => [
+            'max' => 'Personal info may not be greater than :max characters.',
+        ]
     ],
 
     /*

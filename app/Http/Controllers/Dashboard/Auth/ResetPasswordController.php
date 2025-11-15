@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Dashboard\Auth;
 
-use App\Models\Admin;
+use App\Models\Dashboard\Admins\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Session;
 use App\Services\Dashboard\Auth\AuthMailService;

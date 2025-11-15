@@ -3,8 +3,11 @@
 namespace App\Http\Controllers\Dashboard\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Dashboard\Auth\SignInRequest;
 use Illuminate\Support\Facades\Auth;
+use App\Jobs\Dashboard\Auth\SendEmailJob;
+use App\Http\Requests\Dashboard\Auth\SignInRequest;
+use App\Models\Dashboard\Admins\Admin;
+use App\Notifications\Dashboard\Admin\LoginNotification;
 
 class SignInController extends Controller
 {
@@ -27,6 +30,16 @@ class SignInController extends Controller
             $request->boolean('remember_me')
         );
 
-        return redirect()->route('admins');
+        // Retrieve the admin by the email provided in the request
+        $admin = Admin::where('email', $request->email)->first();
+
+        // Check if the admin has enabled login alert notifications
+        if ($admin->setting->login_alert) {
+            // Dispatch a queued email job to send a login notification
+            // The email will be sent after a 10-second delay
+            SendEmailJob::dispatch($admin, new LoginNotification($admin))->delay(now()->addSeconds(10));
+        }
+
+        return redirect()->route('admin.list');
     }
 }

@@ -1,0 +1,137 @@
+<?php
+
+namespace App\Traits\Dashboard\Admins;
+
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
+
+trait AdminProfileTrait {
+    /**
+     * Update admin profile including avatar, name, personal info, and gender.
+     *
+     * @param object $request
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function updateProfile($request) {
+        // Set current avatar
+        $imageName = $this->admin->profile->avatar; 
+
+        // Handle avatar upload
+        if($request->hasFile('image')){
+            $oldPath = 'dashboard/assets/images/avatar/'.$this->admin->profile->avatar;
+            
+            // Delete old avatar if exists
+            if(Storage::disk('public')->exists($oldPath)){
+                Storage::disk('public')->delete($oldPath);
+            }
+
+            // Store new avatar
+            $imageName = time().rand(1000,9999).'.'.$request->image->extension();
+            $request->image->storeAs('dashboard/assets/images/avatar', $imageName);
+        }
+
+        // Update admin main info and profile info
+        $updateAdminProfile = $this->admin->update([
+            "f_name" => $request->f_name,
+            "l_name" => $request->l_name
+        ]) && $this->admin->profile()->update([
+            'avatar' => json_decode($request->has_delete_image) ? null : $imageName,
+            'personal_info' => $request->personal_info,
+            'gender' => $request->gender == 1 ? "male":"female"
+        ]);
+        
+        // Return JSON response
+        return $updateAdminProfile
+            ? response()->json([
+                'type' => 'success',
+                'title' => 'Profile Updated',
+                'message' => 'Your profile updated successfully.'
+            ])
+            : response()->json([
+                'type' => 'error',
+                'title' => 'Update Failed',
+                'message' => 'There was an error updating your profile. Try again later.'
+            ]);
+    }
+
+    /**
+     * Update personal information like address and state.
+     *
+     * @param object $request
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function updatePresonalInfo($request) {
+        $updateAdminPersonalInfo = $this->admin->profile()->update([
+            'address' => $request->address,
+            'state' => $request->state
+        ]);
+
+        return $updateAdminPersonalInfo
+            ? response()->json([
+                'type' => 'success',
+                'title' => 'Information Updated',
+                'message' => 'Your personal information has been updated successfully.'
+            ])
+            : response()->json([
+                'type' => 'error',
+                'title' => 'Update Failed',
+                'message' => 'Unable to update your personal information. Please try again later.'
+            ]);
+    }
+
+    /**
+     * Update social media links for the admin.
+     *
+     * @param object $request
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function updateSocialLinks($request){
+        $updateAdminSocialLinks = $this->admin->profile()->update([
+            'facebook_url' => $request->facebook_url,
+            'linkedin_url' => $request->linkedin_url,
+            'twitter_url' => $request->twitter_url
+        ]);
+
+        return $updateAdminSocialLinks
+            ? response()->json([
+                'type' => 'success',
+                'title' => 'Social Links Updated',
+                'message' => 'Your social media links have been updated successfully.'
+            ])
+            : response()->json([
+                'type' => 'error',
+                'title' => 'Update Failed',
+                'message' => 'Unable to update your social media links. Please try again later.'
+            ]);
+    }
+
+    /**
+     * Update the admin's password after verifying the current password.
+     *
+     * @param object $request
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function updatePassword($request) {
+        // Verify current password
+        if (Hash::check($request->current_password, $this->admin->password)) {
+
+            // Update password
+            $this->admin->update([
+                'password' => Hash::make($request->password)
+            ]);
+
+            return response()->json([
+                'type'    => 'success',
+                'title'   => 'Password Updated',
+                'message' => 'Your password has been updated successfully.'
+            ]);
+        }
+
+        // Return error if verification fails
+        return response()->json([
+            'type'    => 'error',
+            'title'   => 'Operation Failed',
+            'message' => 'Something went wrong while processing your request. Please try again.'
+        ]);
+    }
+}

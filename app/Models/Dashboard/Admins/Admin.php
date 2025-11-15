@@ -1,9 +1,12 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\Dashboard\Admins;
 
 use Illuminate\Notifications\Notifiable;
+use App\Models\Dashboard\Admins\AdminProfile;
+use App\Models\Dashboard\Admins\AdminSettings;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Models\Dashboard\Admins\AdminSecurityCode;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
@@ -48,8 +51,30 @@ class Admin extends Authenticatable implements MustVerifyEmail
      *
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
-
     public function securityCodes() {
         return $this->hasMany(AdminSecurityCode::class);
     }
+
+    /**
+     * Get the profile associated with the admin.
+     *
+     * Defines a one-to-one relationship with AdminProfile.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     */
+    public function profile() {
+        return $this->hasOne(AdminProfile::class, 'admin_id');
+    }
+
+    /**
+     * Get the settings associated with the admin.
+     *
+     * Defines a one-to-one relationship with AdminSettings.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     */
+    public function setting() {
+        return $this->hasOne(AdminSettings::class, 'admin_id');
+    }
+
 }

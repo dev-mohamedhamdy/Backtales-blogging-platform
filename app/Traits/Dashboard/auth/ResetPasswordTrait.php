@@ -4,6 +4,8 @@ namespace App\Traits\Dashboard\auth;
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use App\Jobs\Dashboard\Auth\SendEmailJob;
+use App\Notifications\Dashboard\Admin\PasswordChangeNotification;
 
 trait ResetPasswordTrait {
     /**
@@ -66,8 +68,14 @@ trait ResetPasswordTrait {
             $this->authMailService->endSession();                                       // Clear session flag
             $this->admin->securityCodes()->where('type','reset_password')->delete();    // Remove the reset password code
             Auth::guard('admin')->login($this->admin);                                  // Auto-login the admin
-
-            return redirect()->route('admins');    // Redirect to admin dashboard
+            // Check if the admin has enabled password change notifications
+            if ($this->admin->setting->password_change) {
+                // Dispatch a queued email job to send a password change notification
+                // The email will be sent after a 10-second delay
+                SendEmailJob::dispatch($this->admin, new PasswordChangeNotification($this->admin))->delay(now()->addSeconds(10));
+            }
+                            
+            return redirect()->route('admin.list');    // Redirect to admin list
         }  
     }
 }

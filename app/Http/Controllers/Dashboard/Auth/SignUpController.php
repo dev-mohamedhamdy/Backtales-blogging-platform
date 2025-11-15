@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers\Dashboard\Auth;
 
-use App\Models\Admin;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Dashboard\Auth\SignUpRequest;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Dashboard\Admins\Admin;
+use App\Models\Dashboard\Admins\AdminProfile;
+use App\Models\Dashboard\Admins\AdminSettings;
+use App\Http\Requests\Dashboard\Auth\SignUpRequest;
 
 class SignUpController extends Controller
 {
@@ -30,12 +32,25 @@ class SignUpController extends Controller
             $request->except(['_token','password_confirmation','remember_me'])
         );
 
-        // Log in the new admin immediately after registration
+        // If there is no owner yet, assign this new admin as the owner
+        if (!has_owner()) {
+            $admin->update(['role' => 'owner', 'status' => 'active']);
+        }
+
+        // Check if the admin was successfully created
         if ($admin) {
-            Auth::guard('admin')->login($admin, $request->boolean('remember_me')); 
+            // Create a profile record linked to the newly registered admin
+            AdminProfile::create(["admin_id" => $admin->id]);
+
+            // Create a settings record linked to the newly registered admin
+            AdminSettings::create(["admin_id" => $admin->id]);
+
+            // Automatically log in the newly registered admin
+            // 'remember_me' allows persistent login if the checkbox is checked
+            Auth::guard('admin')->login($admin, $request->boolean('remember_me'));
         }
 
         // Redirect to the admin dashboard
-        return redirect()->route('admins');
+        return redirect()->route('admin.list');
     }
 }

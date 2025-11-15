@@ -16,7 +16,7 @@ class RedirectIfAuthenticated
         foreach ($guards as $guard) {
             if (Auth::guard($guard)->check()) {
                 return match ($guard) {
-                    'admin' => redirect()->route("admins"),
+                    'admin' => redirect()->route("admin.list"),
                     'web'   => redirect('/home'),
                     default => redirect('/'),
                 };

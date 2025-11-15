@@ -10,7 +10,7 @@ Header START -->
 				<img class="navbar-brand-item dark-mode-item" src="{{ asset('assets/images/logo-light.svg') }}" alt="logo">			
 			</a>
 			<!-- Logo END -->
-			@if(Auth::guard('admin')->check())
+			@if(Auth::guard('admin')->check() && auth()->guard('admin')->user()?->status == 'active' && auth()->guard('admin')->user()->role != 'request')
 				<!-- Responsive navbar toggler -->
 				<button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
 					<span class="navbar-toggler-icon"></span>
@@ -24,8 +24,11 @@ Header START -->
 						<li class="nav-item dropdown">
 							<a class="nav-link dropdown-toggle" href="#" id="pagesMenu" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="bi bi-shield-lock me-1"></i>Admins</a>
 							<ul class="dropdown-menu" aria-labelledby="pagesMenu">
-								<li> <a class="dropdown-item" href="dashboard-author-list.html">Admin List</a></li>
-								<li> <a class="dropdown-item" href="dashboard-author-single.html">Add New Admin</a></li>
+								<li> <a class="dropdown-item" href="{{ route('admin.list') }}">Admin List</a></li>
+								@if (auth()->guard('admin')->user()->role == "owner")
+									<li> <a class="dropdown-item" href="{{ route('admin.requests') }}">Admins Requests</a></li>
+								@endif
+								<li> <a class="dropdown-item" href="{{ route('admin.add') }}">Add New Admin</a></li>
 							</ul>
 						</li>
 
@@ -71,7 +74,7 @@ Header START -->
 			@endif
 			<!-- Nav right START -->
 			<div class="nav flex-nowrap align-items-center">
-				@if(Auth::guard('admin')->check())
+				@if(Auth::guard('admin')->check() && auth()->guard('admin')->user()?->status == 'active' && auth()->guard('admin')->user()->role != 'request')
 					<!-- Notification dropdown START -->
 					<div class="nav-item ms-2 ms-md-3 dropdown">
 						<!-- Notification button -->
@@ -162,33 +165,54 @@ Header START -->
 					<!-- Notification dropdown END -->
 				@endif
 				<!-- Profile dropdown START -->
-				<div class="nav-item ms-2 ms-md-3 dropdown">
+				<div class="nav-item ms-2 ms-md-3 dropdown d-flex" id="nav-admin-info">
 					<!-- Avatar -->
-					<a class="avatar avatar-sm p-0" href="#" id="profileDropdown" role="button" data-bs-auto-close="outside" data-bs-display="static" data-bs-toggle="dropdown" aria-expanded="false">
-						<img class="avatar-img rounded-circle" src="{{ asset('assets/images/avatar/03.jpg') }}" alt="avatar">
-					</a>
+					<button class="avatar avatar-sm p-0" id="profileDropdown" role="button" data-bs-auto-close="outside" data-bs-display="static" data-bs-toggle="dropdown" aria-expanded="false">
+						
+							<img class="avatar-img rounded-circle shadow" 
+								@if (Auth::guard('admin')->user()?->profile->avatar != null)
+								src="{{ asset('storage/dashboard/assets/images/avatar/' . Auth::guard('admin')->user()->profile->avatar) }}" 
+								@else
+								src="{{ asset('assets/images/avatar/default/' . (Auth::guard('admin')->user()?->profile->gender == 'male' ? 'male.jpg' : (Auth::guard('admin')->user()?->profile->gender == 'female' ? 'female.jpg' : 'default-avatar.png'))) }}"
+								@endif
+							alt="avatar">
+						
+					</button>
 
 					<!-- Profile dropdown START -->
 					<ul class="dropdown-menu dropdown-animation dropdown-menu-end shadow pt-3" aria-labelledby="profileDropdown">
 						<!-- Profile info -->
 						@if(Auth::guard('admin')->check())
-							<li class="px-3">
-								<div class="d-flex align-items-center">
-									<!-- Avatar -->
-									<div class="avatar me-3">
-										<img class="avatar-img rounded-circle shadow" src="{{ asset('assets/images/avatar/03.jpg') }}" alt="avatar">
+							@if (auth()->guard('admin')->user()?->status == 'active' && auth()->guard('admin')->user()->role != 'request')								
+								<li class="px-3">
+									<div class="d-flex align-items-center">
+										<a href="{{ route('admin.profile') }}">
+											<!-- Avatar -->
+											<div class="avatar me-3">
+												
+												<img class="avatar-img rounded-circle shadow" 
+													@if (Auth::guard('admin')->user()->profile->avatar != null)
+													src="{{ asset('storage/dashboard/assets/images/avatar/' . Auth::guard('admin')->user()->profile->avatar) }}" 
+													@else
+													src="{{ asset('assets/images/avatar/default/' . (Auth::guard('admin')->user()->profile->gender == 'male' ? 'male.jpg' : (Auth::guard('admin')->user()->profile->gender == 'female' ? 'female.jpg' : 'default-avatar.png'))) }}"
+													@endif
+												alt="avatar">
+												
+											</div>
+											<div>
+												
+												<a class="h6 mt-2 mt-sm-0" href="{{ route("admin.profile") }}">@if(Auth::guard('admin')->check() && auth()->guard('admin')->user()?->status == 'active' && auth()->guard('admin')->user()->role != 'request') {{ Auth::guard('admin')->user()->f_name." ".Auth::guard('admin')->user()->l_name }} @endif</a>
+												<p class="small m-0">@if(Auth::guard('admin')->check() && auth()->guard('admin')->user()?->status == 'active' && auth()->guard('admin')->user()->role != 'request') {{ Auth::guard('admin')->user()->email }} @endif</p>
+											</div>
+										</a>
 									</div>
-									<div>
-										
-										<a class="h6 mt-2 mt-sm-0" href="#">@if(Auth::guard('admin')->check()) {{ Auth::guard('admin')->user()->f_name." ".Auth::guard('admin')->user()->l_name }} @endif</a>
-										<p class="small m-0">@if(Auth::guard('admin')->check()) {{ Auth::guard('admin')->user()->email }} @endif</p>
-									</div>
-								</div>
-								<hr>
-							</li>
-							<!-- Links -->
-							<li><a class="dropdown-item" href="#"><i class="bi bi-person fa-fw me-2"></i>My Profile</a></li>
-							<li><a class="dropdown-item" href="#"><i class="bi bi-gear fa-fw me-2"></i>Account Settings</a></li>
+									<hr>
+								</li>
+								<!-- Links -->
+								<li><a class="dropdown-item" href="{{ route('admin.profile') }}"><i class="bi bi-person fa-fw me-2"></i>My Profile</a></li>
+								<li><a class="dropdown-item" href="{{ route('admin.profile.settings') }}"><i class="bi bi-gear fa-fw me-2"></i>Account Settings</a></li>
+							@endif
+
 							<li><a class="dropdown-item" href="#"><i class="bi bi-info-circle fa-fw me-2"></i>Help</a></li>
 							<li>
 								<form action="{{ route('signout') }}" method="POST">
@@ -240,6 +264,33 @@ Header START -->
 		</div>
 	</nav>
 	<!-- Logo Nav END -->
+
+	<!-- Success Message START -->
+	@if (session('success-ms'))		
+	<div id="pageAlert" class="alert d-flex gap-2 align-items-center alert-primary bg-light fade show position-absolute top-100 start-0 mt-3 text-center shadow" role="alert" style="display:none;">         
+			{{ session('success-ms') }}
+		<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+	@endif
+	<!-- Success Message END -->
+
+	<!-- Error Message START -->
+	@if ($errors->has('error-ms'))		
+	<div id="pageAlert" class="alert d-flex gap-2 align-items-center alert-danger bg-light fade show position-absolute top-100 start-0 mt-3 text-center shadow" role="alert" style="display:none;">         
+			{{ $errors->first('error-ms') }}
+		<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+	@endif
+	<!-- Error Message END -->
+
+	<!-- Ajax message START -->
+		<div id="ajaxAlert" class="alert align-items-center bg-light position-absolute top-100 start-0 mt-3 text-center shadow" style="display:none;">         
+			<span class="alert-message"></span>
+			<button type="button" class="btn-close" id="closeAjaxAlert"></button>
+		</div>
+	<!-- Ajax message END -->
+
+	
 </header>
 
 <!-- =======================

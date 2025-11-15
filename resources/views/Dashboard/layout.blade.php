@@ -8,6 +8,8 @@
 
 @include('Dashboard.components.footer')
 
+@include('Dashboard.components.global-scripts')
+
 @yield('scripts')
 
 </body>

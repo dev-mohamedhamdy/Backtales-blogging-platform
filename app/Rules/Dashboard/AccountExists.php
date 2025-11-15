@@ -2,7 +2,7 @@
 
 namespace App\Rules\Dashboard;
 
-use App\Models\Admin;
+use App\Models\Dashboard\Admins\Admin;
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 
