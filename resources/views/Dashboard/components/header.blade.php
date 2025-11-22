@@ -40,7 +40,7 @@ Header START -->
 								<!-- dropdown submenu -->
 								<li> <a class="dropdown-item" href="dashboard-post-list.html">Post List</a> </li>
 								<li> <a class="dropdown-item" href="dashboard-post-create.html">Create a Post</a> </li>
-								<li> <a class="dropdown-item" href="dashboard-post-categories.html">Post Categories</a> </li>
+								<li> <a class="dropdown-item" href="{{ route('categories') }}">Post Categories</a> </li>
 							</ul>
 						</li>
 

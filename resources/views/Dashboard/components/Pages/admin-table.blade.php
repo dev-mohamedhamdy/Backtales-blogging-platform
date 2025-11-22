@@ -64,8 +64,8 @@
                                         @disabled(auth()->guard('admin')->user()->role != 'owner') 
                                         @disabled($admin->role == 'owner') 
                                         data-bs-target="#generalModal" 
-                                        data-admin-id="{{ $admin->id }}" 
-                                        data-admin-name="{{ $admin->f_name." ".$admin->l_name }}"
+                                        data-x-id="{{ $admin->id }}" 
+                                        data-x-name="{{ $admin->f_name." ".$admin->l_name }}"
                                         data-message-modal="Are you sure you want to delete admin"
                                         data-header-modal="Delete admin"
                                         data-btn-class-modal="btn-danger"
@@ -76,7 +76,7 @@
                                     </button>
 
                                     <label class="switch">
-                                    <input type="checkbox" id="update_status" data-admin-id={{ $admin->id }} @checked($admin->status == 'active') @disabled($admin->role == 'owner' || auth()->guard('admin')->user()->role != 'owner') >
+                                    <input type="checkbox" id="update_status" data-x-id={{ $admin->id }} @checked($admin->status == 'active') @disabled($admin->role == 'owner' || auth()->guard('admin')->user()->role != 'owner') >
                                     <span class="slider"></span>
                                     </label>
                                 </div>

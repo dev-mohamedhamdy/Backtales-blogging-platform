@@ -67,9 +67,9 @@
               $(".error-ms").addClass('d-none');
             }
             if(reloadContent){
-              $("#profile-card").load("/dashboard/admin/profile/settings #profile-card > *");
-              $(".avatar-img").load("/dashboard/admin/profile/settings .avatar-img > *");
-              $("#nav-admin-info").load("/dashboard/admin/profile/settings #nav-admin-info > *");
+              $("#profile-card").load(window.location.pathname + " #profile-card > *");
+              $(".avatar-container").load(window.location.pathname + " .avatar-container > *");
+              $("#nav-admin-info").load(window.location.pathname + " #nav-admin-info > *");
             }
             
           }
@@ -90,7 +90,16 @@ function isFormChanged(data, originalData) {
     let isChanged = false;
 
     $.each(data, function(index, value) {
-        let $field = $(value.input + "[name=" + value.name + "]");
+    let $field = $(value.input + "[name=" + value.name + "]");
+
+        if ($field.attr("type") === "radio") {
+          if ($field.filter(":checked").val() != originalData[value.name]) {
+              isChanged = true;
+              return false; // stop loop
+          }
+          return; // continue
+        }
+
 
         if ($field.attr("type") === "file") {
             if ($field[0].files.length > 0) {
@@ -117,7 +126,7 @@ let originalData = {
   f_name: $('input[name="f_name"]').val(),
   l_name: $('input[name="l_name"]').val(),
   personal_info: $('textarea[name="personal_info"]').val(),
-  gender: $('textarea[name="gender"]').val(),
+  gender: $('input[name="gender"]:checked').val(),
   image: $('input[name="image"]').val(),
   address: $('input[name="address"]').val(),
   state: $('input[name="state"]').val(),
@@ -174,6 +183,7 @@ $('input, textarea').on('input change', function(){
 // ================# profile start #================= //
 $('#profileForm').submit(function(e){
   e.preventDefault()
+  $("button[type='submit']").prop('disabled', true);
   let formData = new FormData(this);
   formData.append('type', 'profile');
   originalData = fetchAdminSettings(
@@ -182,11 +192,19 @@ $('#profileForm').submit(function(e){
         f_name: $('input[name="f_name"]').val(),
         l_name: $('input[name="l_name"]').val(),
         personal_info: $('textarea[name="personal_info"]').val(),
+        gender: $('input[name="gender"]:checked').val(),
         image: $('input[name="image"]').val(),
-        gender: $('textarea[name="gender"]').val()
+        address: $('input[name="address"]').val(),
+        state: $('input[name="state"]').val(),
+        facebook_url: $('input[name="facebook_url"]').val(),
+        linkedin_url: $('input[name="linkedin_url"]').val(),
+        twitter_url: $('input[name="twitter_url"]').val(),
+        current_password: $('input[name="current_password"]').val(),
+        password: $('input[name="password"]').val(),
+        password_confirmation: $('input[name="password_confirmation"]').val(),
       }, 
   true);
-  $('#profileBtnSubmit').prop('disabled', true);
+  $('#profileBtnSubmit').prop('disabled', true);  
 });
 // ================# profile end #=================== //
 
@@ -198,8 +216,19 @@ $('#personalInfoForm').submit(function(e){
   originalData = fetchAdminSettings(
       formData,
       {
+        f_name: $('input[name="f_name"]').val(),
+        l_name: $('input[name="l_name"]').val(),
+        personal_info: $('textarea[name="personal_info"]').val(),
+        gender: $('input[name="gender"]:checked').val(),
+        image: $('input[name="image"]').val(),
         address: $('input[name="address"]').val(),
-        state: $('input[name="state"]').val()
+        state: $('input[name="state"]').val(),
+        facebook_url: $('input[name="facebook_url"]').val(),
+        linkedin_url: $('input[name="linkedin_url"]').val(),
+        twitter_url: $('input[name="twitter_url"]').val(),
+        current_password: $('input[name="current_password"]').val(),
+        password: $('input[name="password"]').val(),
+        password_confirmation: $('input[name="password_confirmation"]').val(),
       }, 
   true);
   $('#personalInfoBtnSubmit').prop('disabled', true);
@@ -214,9 +243,19 @@ $('#socialLinksForm').submit(function(e){
   originalData = fetchAdminSettings(
       formData,
       {
+        f_name: $('input[name="f_name"]').val(),
+        l_name: $('input[name="l_name"]').val(),
+        personal_info: $('textarea[name="personal_info"]').val(),
+        gender: $('input[name="gender"]:checked').val(),
+        image: $('input[name="image"]').val(),
+        address: $('input[name="address"]').val(),
+        state: $('input[name="state"]').val(),
         facebook_url: $('input[name="facebook_url"]').val(),
         linkedin_url: $('input[name="linkedin_url"]').val(),
         twitter_url: $('input[name="twitter_url"]').val(),
+        current_password: $('input[name="current_password"]').val(),
+        password: $('input[name="password"]').val(),
+        password_confirmation: $('input[name="password_confirmation"]').val(),
       });
   $('#socialLinksBtnSubmit').prop('disabled', true);
 });
@@ -237,6 +276,16 @@ $('#updatePasswordForm').submit(function(e){
   originalData = fetchAdminSettings(
       formData,
       {
+        f_name: $('input[name="f_name"]').val(),
+        l_name: $('input[name="l_name"]').val(),
+        personal_info: $('textarea[name="personal_info"]').val(),
+        gender: $('input[name="gender"]:checked').val(),
+        image: $('input[name="image"]').val(),
+        address: $('input[name="address"]').val(),
+        state: $('input[name="state"]').val(),
+        facebook_url: $('input[name="facebook_url"]').val(),
+        linkedin_url: $('input[name="linkedin_url"]').val(),
+        twitter_url: $('input[name="twitter_url"]').val(),
         current_password: $('input[name="current_password"]').val(),
         password: $('input[name="password"]').val(),
         password_confirmation: $('input[name="password_confirmation"]').val(),

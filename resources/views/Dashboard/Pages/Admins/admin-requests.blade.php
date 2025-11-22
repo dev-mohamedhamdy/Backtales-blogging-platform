@@ -10,9 +10,8 @@
         <!-- Author list title START -->
             <div class="row g-4 pb-4">
                 <div class="col-12">
-                    <div class="d-sm-flex justify-content-between align-items-center">
+                    <div class="d-flex justify-content-between align-items-center">
                         <h1 class="mb-sm-0 h2">Admins Requests</h1>			
-                        <a href="{{ route('admin.add') }}" class="btn btn-sm btn-primary mb-0"><i class="fas fa-plus me-2"></i>Add new Admin</a>
                     </div>
                 </div>
             </div>
@@ -29,7 +28,7 @@
                                 <div class="col-md-8">
                                     <form class="rounded position-relative">
                                         <input class="form-control bg-transparent" id="admin-search" type="text" placeholder="Search" aria-label="Search">
-                                        <button id="btn-search-reset" class="btn d-none bg-transparent position-absolute top-50 end-0 translate-middle-y" type="reset" style="margin-right: 45px"><i class=" bi bi-x-lg fs-6 "></i></button>
+                                        <button id="btn-search-reset" class="btn d-none search-reset" type="reset"><i class=" bi bi-x-lg fs-6 "></i></button>
                                         <button id="btn-search" class="btn bg-success h-100 border-0  py-0 position-absolute top-50 end-0 translate-middle-y" type="submit"><i class="fas fa-search fs-6 text-light "></i></button>
                                     </form>
                                 </div>

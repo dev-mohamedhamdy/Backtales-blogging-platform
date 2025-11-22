@@ -1,0 +1,43 @@
+<?php
+
+namespace App\Traits\Dashboard\Categories;
+
+use App\Models\Dashboard\Categories\Category;
+use Illuminate\Support\Facades\Storage;
+
+trait DestroyCategoryTrait {
+    // Trait method to handle deleting a category
+    Public function destroyCategory($request){
+        // Find the category by ID
+        $category = Category::find($request->id);
+
+        // Only allow deletion if the category exists and is not 'other'
+        if ($category && $category->name !== 'other') {
+
+            // Build the full path to the category image
+            $categoryImagePath = 'dashboard/assets/images/categories/'.$category->image;
+
+            // Check if the image exists in storage and delete it
+            if(Storage::disk('public')->exists($categoryImagePath)){
+                Storage::disk('public')->delete($categoryImagePath);
+            }
+
+            // Delete the category record from the database
+            $category->delete();
+
+            // Return JSON response indicating success
+            return response()->json([
+                'type' => 'success',
+                'title' => 'Category Deleted',
+                'message' => 'The category has been deleted successfully.'
+            ]);
+        }
+
+        // Return JSON response indicating deletion is blocked
+        return response()->json([
+            'type' => 'error',
+            'title' => 'Action Blocked',
+            'message' => 'You cannot delete this category.'
+        ]);
+    }
+}

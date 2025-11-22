@@ -83,7 +83,7 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script>
         window.appConfig = {
-            resendVerificationUrl: "{{ route('reset.password.resend.verification') }}",
+            resendVerificationUrl: "{{ route('reset.password.verification.resend') }}",
             csrfToken: "{{ csrf_token() }}"
         };
     </script>

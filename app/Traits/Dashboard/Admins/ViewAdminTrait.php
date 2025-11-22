@@ -17,16 +17,39 @@ trait ViewAdminTrait {
         $query = Admin::where('role', '!=', 'request')
             ->orderByRaw("CASE WHEN role = 'owner' THEN 0 ELSE 1 END");
 
-        // Apply search filter if provided
+        // Check if the request has a 'search' input
         if ($request->filled('search')) {
-            $search = $request->input('search');
-            $query->where(function($q) use ($search) {
-                $q->where('f_name', 'like', "%{$search}%")
-                  ->orWhere('l_name', 'like', "%{$search}%")
-                  ->orWhere('email', 'like', "%{$search}%")
-                  ->orWhere('role', 'like', "%{$search}%")
-                  ->orWhere('status', 'like', "%{$search}%")
-                  ->orWhere('created_at', 'like', "%{$search}%");
+            // Split the search string into individual words
+            $searchItems = explode(' ', $request->input('search'));
+            $first = $searchItems[0] ?? null; // First word
+            $last  = $searchItems[1] ?? null; // Second word, if exists
+
+            // Apply search filters to the query
+            $query->where(function($q) use ($searchItems, $first, $last) {
+                // If there are exactly two words, treat them as first and last name
+                if (count($searchItems) == 2) {
+                    $q->orWhere(function($q2) use ($first, $last) {
+                        $q2->where(function($q3) use ($first, $last) {
+                            $q3->where('f_name', 'like', "%{$first}%")
+                            ->where('l_name', 'like', "%{$last}%");
+                        });
+                    });
+                } else {
+                    // Otherwise, search each word across multiple columns
+                    foreach ($searchItems as $item) {
+                        $item = trim($item);
+                        if ($item === '') continue; // Skip empty strings
+
+                        $q->orWhere(function($q2) use ($item) {
+                            $q2->where('f_name', 'like', "%{$item}%")
+                            ->orWhere('l_name', 'like', "%{$item}%")
+                            ->orWhere('email', 'like', "%{$item}%")
+                            ->orWhere('role', 'like', "%{$item}%")
+                            ->orWhere('status', 'like', "%{$item}%")
+                            ->orWhere('created_at', 'like', "%{$item}%");
+                        });
+                    }
+                }
             });
         }
 
@@ -46,12 +69,29 @@ trait ViewAdminTrait {
 
         // Apply search filter if provided
         if ($request->filled('search')) {
-            $search = $request->input('search');
-            $query->where(function($q) use ($search) {
-                $q->where('f_name', 'like', "%{$search}%")
-                  ->orWhere('l_name', 'like', "%{$search}%")
-                  ->orWhere('email', 'like', "%{$search}%")
-                  ->orWhere('created_at', 'like', "%{$search}%");
+            $searchItems = explode(' ', $request->input('search'));
+            $first = $searchItems[0] ?? null;
+            $last  = $searchItems[1] ?? null;
+            $query->where(function($q) use ($searchItems, $first, $last) {
+                if (count($searchItems) == 2) {
+                    $q->orWhere(function($q2) use ($first, $last) {
+                        $q2->where(function($q3) use ($first, $last) {
+                            $q3->where('f_name', 'like', "%{$first}%")
+                            ->where('l_name', 'like', "%{$last}%");
+                        });
+                    });
+                }else{
+                    foreach ($searchItems as $item) {
+                        $item = trim($item);
+                        if ($item === '') continue;
+                        $q->orWhere(function($q2) use ($item) {
+                            $q2->where('f_name', 'like', "%{$item}%")
+                            ->orWhere('l_name', 'like', "%{$item}%")
+                            ->orWhere('email', 'like', "%{$item}%")
+                            ->orWhere('created_at', 'like', "%{$item}%");
+                        });
+                    }
+                }
             });
         }
 

@@ -6,15 +6,16 @@ use App\Http\Controllers\Dashboard\Admins\AdminProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Dashboard\Auth\SignOutController;
 use App\Http\Controllers\Dashboard\Auth\EmailVerificationController;
+use App\Http\Controllers\Dashboard\Categories\CategoriesController;
 
 // ===================== Routes for Authenticated Admins ===================== //
 Route::group(['middleware' => 'auth:admin'], function () {
     // Routes requiring email verification
     Route::group(['middleware' => 'verified'], function(){
-        // Admin-related routes
-        Route::group(['prefix'=>'admin', 'as'=>'admin.'], function(){
-            // Routes protected by custom admin management and status middleware
-            Route::middleware(['admin.management:access', 'admin.status:access'])->group(function(){
+        // Routes protected by custom admin management and status middleware
+        Route::middleware(['admin.management:access', 'admin.status:access'])->group(function(){
+            // Admin-related routes
+            Route::group(['prefix'=>'admin', 'as'=>'admin.'], function(){
 
                 // Admin management routes (CRUD, requests, verification)
                 Route::controller(AdminController::class)->group(function(){
@@ -38,14 +39,36 @@ Route::group(['middleware' => 'auth:admin'], function () {
                     Route::get("/profile/settings", "profileSettings")->name("profile.settings"); // Profile settings page
                     Route::post("/profile/settings/update", "profileSettingsUpdate")->name("profile.settings.update"); // Update profile settings
                 });
-
             });
 
-            // Access-restricted pages for suspended/block statuses
+            // Category routes
+            Route::controller(CategoriesController::class)->group(function(){
+                // Display the list of categories
+                Route::get('/categories', 'index')->name('categories');
+
+                // Show the form to add a new category
+                Route::get('/category/add', 'add')->name('category.add');
+
+                // Handle the creation of a new category
+                Route::post('/category/create', 'create')->name('category.create');
+
+                // Show the form to edit an existing category (route model binding by 'name')
+                Route::get('/category/edit/{category}', 'edit')->name('category.edit');
+
+                // Handle updating an existing category
+                Route::put('category/update/{category}', 'update')->name('category.update');
+
+                // Handle deleting a category
+                Route::delete("category/destroy", 'destroy')->name("category.destroy");
+            });
+        });
+        
+        // Access-restricted pages for suspended/block statuses
+        Route::group(['prefix'=>'admin', 'as'=>'admin.'], function(){
             Route::get('/suspended', [AdminAccessController::class, 'suspended'])
                 ->name('suspended')
                 ->middleware('admin.status:block');
-
+       
             Route::get('/request/loading', [AdminAccessController::class, 'loadingRequest'])
                 ->name('loading-request')
                 ->middleware('admin.management:block');

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ request()->segment(1) }}" dir="{{ request()->segment(1) == 'en'?'ltr':'rtl' }}">
 @include('Dashboard.components.head')
 <body>
 @include('Dashboard.components.header')

@@ -2,7 +2,7 @@
 
     <!-- Template Functions -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> 
-    <script src="{{ asset('assets/js/functions.js') }}"></script>
+    <script src="{{ request()->segment(1) == 'en'? asset('assets/js/functions.js'): asset('assets/js/functions-rtl.js') }}"></script>
     <!-- Laravel Notify -->
     @notifyJs
     <script>

@@ -8,14 +8,14 @@
 		
 		<div class="row g-4">
 		<!-- Profile cover and info START -->
-		<div class="col-12" id="profile-card">
+		<div class="col-12 avatar-container" id="profile-card">
 			<div class="card mb-4 position-relative z-index-9">
 			<div class="card-body mt-4 pt-3 pb-0">
 				<div class="row d-flex justify-content-between">
 				<!-- Avatar -->
 				<div class="col-sm-12 col-md-auto text-center text-md-start">
 					<div class="avatar avatar-xxl mt-n5">
-					<img class="avatar-img rounded-circle border border-white border-3 shadow"
+					<img class="rounded-circle border border-white border-3 shadow"
                         @if ($admin->profile->avatar != null)
                         src="{{ asset('storage/dashboard/assets/images/avatar/' . $admin->profile->avatar) }}" 
                         @else
@@ -30,7 +30,9 @@
 					<h4 class="my-1">{{ $admin->f_name." ".$admin->l_name }} <i class="bi bi-patch-check-fill text-info small"></i></h4>
 					<ul class="list-inline">
 						<li class="list-inline-item"><i class="bi bi-person-fill me-1"></i> {{ ucfirst($admin->role) }}{{ $admin->role == 'owner'?" of the Back Tales blog":($admin->role == 'admin' || $admin->role == 'writer'? " at the Back Tales blog" : " in progress") }}</li>
-						<li class="list-inline-item"><i class="bi bi-geo-alt me-1"></i> {{ ucfirst($admin->profile->state) }}</li>
+						@if ($admin->profile->state)
+							<li class="list-inline-item"><i class="bi bi-geo-alt me-1"></i> {{ ucfirst($admin->profile->state) }}</li>
+						@endif
 					</ul>
 					<p class="m-0"></p>
 					</div>
@@ -123,13 +125,13 @@
                     <div class="mb-3 position-relative">
                       <p>Gender</p>
                       <div class="form-check">
-                        <input name="gender" @checked($admin->profile->gender == 'male' ) class="form-check-input" type="radio" id="flexRadioDefault1" value="1">
+                        <input name="gender" @checked($admin->profile->gender == 'male' ) class="form-check-input" type="radio" id="flexRadioDefault1" value=1>
                         <label class="form-check-label" for="flexRadioDefault1">
                           Male
                         </label>
                       </div>
                       <div class="form-check">
-                        <input name="gender"  @checked($admin->profile->gender == 'female' ) class="form-check-input" type="radio" id="flexRadioDefault2" value="0">
+                        <input name="gender"  @checked($admin->profile->gender == 'female' ) class="form-check-input" type="radio" id="flexRadioDefault2" value=0>
                         <label class="form-check-label" for="flexRadioDefault2">
                           Female
                         </label>

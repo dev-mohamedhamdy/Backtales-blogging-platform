@@ -12,7 +12,7 @@
             <div class="bg-primary bg-opacity-10 rounded p-4 p-sm-5">
                         <h2>Create Your New Password</h2>
                         <!-- Form START -->
-                        <form class="mt-4" method="POST" action="{{ route('reset.password') }}">
+                        <form class="mt-4" method="POST" action="{{ route('reset.password.process') }}">
                             @csrf
 
                             <!-- Password -->

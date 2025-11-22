@@ -2,8 +2,16 @@
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Foundation\Application;
+use App\Http\Middleware\AppLocaleMiddleware;
+use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Routing\Middleware\SubstituteBindings;
+use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
+use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
+use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
 return Application::configure(basePath: dirname(__DIR__))
 
@@ -15,7 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
         using: function () {
             // Group admin dashboard routes with prefix and middleware
             Route::middleware('admin')
-                ->prefix('dashboard')
+                ->prefix(LaravelLocalization::setLocale().'/dashboard')
                 ->group(base_path('routes/admin.php'));
         },
     )
@@ -46,6 +54,12 @@ return Application::configure(basePath: dirname(__DIR__))
             'owner.access.request'  => \App\Http\Middleware\Dashboard\Admins\OwnerAccessRequestMiddleware::class,
             'admin.status'  => \App\Http\Middleware\Dashboard\Admins\AdminStatusMiddleware::class,
             'admin.management'  => \App\Http\Middleware\Dashboard\Admins\AdminManagementMiddleware::class,
+            /**** OTHER MIDDLEWARE ALIASES ****/
+            'localize'                => \Mcamara\LaravelLocalization\Middleware\LaravelLocalizationRoutes::class,
+            'localizationRedirect'    => \Mcamara\LaravelLocalization\Middleware\LaravelLocalizationRedirectFilter::class,
+            'localeSessionRedirect'   => \Mcamara\LaravelLocalization\Middleware\LocaleSessionRedirect::class,
+            'localeCookieRedirect'    => \Mcamara\LaravelLocalization\Middleware\LocaleCookieRedirect::class,
+            'localeViewPath'          => \Mcamara\LaravelLocalization\Middleware\LaravelLocalizationViewPath::class,
         ]);
     })
 

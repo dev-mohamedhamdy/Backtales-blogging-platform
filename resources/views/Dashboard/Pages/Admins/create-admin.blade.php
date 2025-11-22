@@ -156,8 +156,5 @@
     <!-- Bootstrap JS -->
     <script src="{{ asset('assets/vendor/bootstrap/dist/js/bootstrap.bundle.min.js') }}"></script>
 
-    <!-- Vendors -->
-    <script src="{{ asset('assets/vendor/apexcharts/js/apexcharts.min.js') }}"></script>
-    <script src="{{ asset('assets/vendor/quill/js/quill.min.js') }}"></script>
 @endsection
 

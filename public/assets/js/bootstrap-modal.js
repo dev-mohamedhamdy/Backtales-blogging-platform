@@ -10,8 +10,8 @@ $('.btn-render-modal').on('click', function() {
 // Populate modal content when it is shown
 adminModal.addEventListener('show.bs.modal', function(event) {
     const button = event.relatedTarget; // Button that triggered the modal
-    const adminName = button.getAttribute('data-admin-name');
-    const adminId = button.getAttribute('data-admin-id');
+    const adminName = button.getAttribute('data-x-name');
+    const adminId = button.getAttribute('data-x-id');
     const messageText = button.getAttribute('data-message-modal');
     const headerText = button.getAttribute('data-header-modal');
     const btnClassAdd = button.getAttribute('data-btn-class-modal');
@@ -29,7 +29,7 @@ adminModal.addEventListener('show.bs.modal', function(event) {
     btnConfirm.classList.add(btnClassAdd);
     btnConfirm.classList.remove(btnClassRemove);
     btnConfirm.textContent = btnContent;
-    btnConfirm.setAttribute('data-admin-id', adminId);
+    btnConfirm.setAttribute('data-x-id', adminId);
 });
 
 // Close modal programmatically

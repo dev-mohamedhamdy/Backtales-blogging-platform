@@ -27,16 +27,18 @@
 
                             <!-- Password + Toggle -->
                             <div class="mb-3 position-relative">
-                                <label class="form-label" for="signInPassword1">Password</label>
-                                <div class="input-group show_pass_container" >
-                                <input name="password" type="password" class="form-control" id="signInPassword1" placeholder="*********">
-                                    <i  class="bi bi-eye btn_show_pass toggle-password"  tabindex="-1"></i>
-                                </div>
-                                @error('password')                                    
-                                    <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">
-                                        {{ $message }}
+                                <div class="w-100">
+                                    <label class="form-label" for="password">Password</label>
+                                    <div class="input-group show_pass_container" >
+                                    <input type="password" name="password" class="form-control" id="password" placeholder="*********">
+                                    <i  class="bi bi-eye btn_show_pass toggle-password" tabindex="-1"></i>
                                     </div>
-                                @enderror
+                                    @error('password')                                    
+                                        <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                </div>
                             </div>
 
                             <!-- Checkbox -->

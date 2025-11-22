@@ -10,7 +10,7 @@ document.querySelector(".btn-modal").onclick = function() {
     const delete_route = $('meta[name="admin-destroy"]').attr('content');
 
     // Get the admin ID from the button data attribute
-    const id = this.getAttribute('data-admin-id');
+    const id = this.getAttribute('data-x-id');
 
     // Make AJAX request to delete the admin
     $.ajax({
@@ -23,8 +23,8 @@ document.querySelector(".btn-modal").onclick = function() {
         success: function (response) {
             if(response){
                 // Reload the admin table and pagination
-                $("#adminsTableContainer").load("/dashboard/admin/list #adminsTableContainer > *");
-                $(".card-pagination").load("/dashboard/admin/list .card-pagination > *");
+                $("#adminsTableContainer").load(window.location.pathname + " #adminsTableContainer > *");
+                $(".card-pagination").load(window.location.pathname + " .card-pagination > *");
 
                 // Update the page parameter in URL after 1 second
                 setTimeout(() => {
@@ -52,7 +52,7 @@ $(document).ready(function() {
     $(document).on('change', '#update_status', function() {
         const update_status_route = $('meta[name="admin-update-status"]').attr('content');
         const status = this.checked;
-        const admin_id = this.getAttribute('data-admin-id');
+        const admin_id = this.getAttribute('data-x-id');
         let status_title = $(this).closest('tr').find('#status-title');
 
         // Update the text and classes of status label dynamically
@@ -74,7 +74,7 @@ $(document).ready(function() {
             success: function(response){
                 if(response){
                     // Reload the admin table and show notification
-                    $("#adminsTableContainer").load("/dashboard/admin/list #adminsTableContainer > *");
+                    $("#adminsTableContainer").load(window.location.pathname + " #adminsTableContainer > *");
                     laravelNotify(response.type, response.title, response.message)
                 }
             },

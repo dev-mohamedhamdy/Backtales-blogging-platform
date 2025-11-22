@@ -17677,15 +17677,22 @@ a.text-primary-hover:hover, button.text-primary-hover:hover {
 	}
 }
 
-
-
-
 @media (min-width: 992px) {
   .oversized-block {
     width: calc(100% + 140px - 20px + 140px - 20px);
     margin-left: -120px;
   }
 }
+
+#btn-search-reset{
+  z-index: 999 !important;
+  background-color: transparent;    
+  position: absolute;               
+  top: 50%;                     
+  right: 45px;       
+  transform: translateY(-50%);
+}
+
 [data-bs-theme=dark] {
   --bs-light: #202227;
   --bs-gray-100: #0f0f10;

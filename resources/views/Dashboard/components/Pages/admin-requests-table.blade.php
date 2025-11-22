@@ -39,26 +39,26 @@
                     <td>
                         <div class="d-flex gap-2 align-items-center">
                             <button data-bs-toggle="modal" data-bs-target="#generalModal" 
-                                data-admin-id="{{ $admin->id }}"
+                                data-x-id="{{ $admin->id }}"
                                 data-message-modal="Are you sure you added admin"
                                 data-header-modal="Accept admin"
                                 data-btn-class-modal="btn-success"
                                 data-btn-class-rem-modal="btn-danger"
                                 data-btn-content-modal="Accept"
                                 data-accept = "true"
-                                data-admin-name="{{ $admin->f_name." ".$admin->l_name }}" 
+                                data-x-name="{{ $admin->f_name." ".$admin->l_name }}" 
                                 data-bs-placement="top" 
                                 class="btn btn-sm btn-success-soft btn-render-modal me-1 mb-1 mb-lg-0 btn-admin-management">Accept
                             </button>
                             <button data-bs-toggle="modal" data-bs-target="#generalModal" 
-                                data-admin-id="{{ $admin->id }}"
+                                data-x-id="{{ $admin->id }}"
                                 data-message-modal="Are you sure you're rejecting admin"
                                 data-header-modal="Reject admin"
                                 data-btn-class-modal="btn-danger"
                                 data-btn-class-rem-modal="btn-success"
                                 data-btn-content-modal="Reject"
                                 data-reject="false"
-                                data-admin-name="{{ $admin->f_name." ".$admin->l_name }}" 
+                                data-x-name="{{ $admin->f_name." ".$admin->l_name }}" 
                                 data-bs-placement="top" 
                                 class="btn btn-sm btn-secondary-soft me-1 btn-render-modal mb-1 mb-lg-0 btn-admin-management">Reject
                             </button>

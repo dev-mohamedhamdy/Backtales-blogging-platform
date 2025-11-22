@@ -107,17 +107,14 @@
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/vendor/tiny-slider/tiny-slider.css') }}">
 	<!-- Theme CSS -->
 	<!-- <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/style-rtl.css') }}"> -->
-	<link rel="stylesheet" type="text/css" href="{{ asset('assets/css/style.css') }}">
+	<link rel="stylesheet" type="text/css" href="{{ request()->segment(1) == 'en'? asset('assets/css/style.css'):asset('assets/css/style-rtl.css') }}">
 	<!-- Bootstrap Icons -->
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 
 	<style>
-		html, body {
-  			overflow-x: hidden;
-		}
 		.notify{
 			z-index: 1111 !important;
 		}
 
 	</style> 
-</head>
+</head>`

@@ -50,31 +50,31 @@
                             </div>
 
                             <!-- Password -->
-                            <div class="mb-3 position-relative">
-                                <label class="form-label" for="signupPassword">Password</label>
-                                <div class="input-group show_pass_container">
-                                    <input name="password" type="password" class="form-control" id="signupPassword" placeholder="*********">
-                                    <i class="bi bi-eye btn_show_pass toggle-password" onclick="togglePassword()" tabindex="-1"></i>
-                                </div>
-                                @error('password')                                    
-                                    <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">
-                                        {{ $message }}
+                            <div class="mb-3 position-relative d-flex w-100 gap-2">
+                                <div class="w-100">
+                                    <label class="form-label" for="password">Password</label>
+                                    <div class="input-group show_pass_container" >
+                                    <input type="password" name="password" class="form-control" id="password" placeholder="*********">
+                                    <i  class="bi bi-eye btn_show_pass toggle-password" tabindex="-1"></i>
                                     </div>
-                                @enderror
-                            </div>
-
-                            <!-- Confirm Password -->
-                            <div class="mb-3 position-relative">
-                                <label class="form-label" for="signupConfirmPassword">Confirm Password</label>
-                                <div class="input-group show_pass_container">
-                                    <input name="password_confirmation" type="password" class="form-control" id="signupConfirmPassword" placeholder="*********">
-                                    <i class="bi bi-eye btn_show_pass toggle-password" onclick="togglePassword()" tabindex="-1"></i>
+                                    @error('password')                                    
+                                        <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
                                 </div>
-                                @error('password')                                    
-                                    <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">
-                                        {{ $message }}
-                                    </div>
-                                @enderror
+                                <div class="w-100">
+                                    <label class="form-label" for="confirmPassword">Confirm Password</label>
+                                    <div class="input-group show_pass_container" >
+                                    <input type="password" name="password_confirmation" class="form-control" id="confirmPassword" placeholder="*********">
+                                    <i  class="bi bi-eye btn_show_pass toggle-password" tabindex="-1"></i>
+                                    </div>                           
+                                    @error('password')                                    
+                                        <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                </div>
                             </div>
 
                             <!-- Checkbox -->

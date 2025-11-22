@@ -83,7 +83,7 @@ $(document).ready(function() {
     $(document).on('click', '.btn-modal', function(){
         const url = $('meta[name="admin-requests-management"]').attr('content');
         const token = $('meta[name="csrf-token"]').attr('content');
-        const adminId = $(this).attr('data-admin-id');
+        const adminId = $(this).attr('data-x-id');
         const hasAccepted = $(this).text().trim() === "Accept";
 
         $.ajax({
@@ -97,8 +97,8 @@ $(document).ready(function() {
             success: function(response) {
                 if(response){
                     // Reload table and pagination
-                    $("#adminRequestsTable tbody").load("/dashboard/admin/requests/list tbody > *");
-                    $(".card-pagination").load("/dashboard/admin/requests/list .card-pagination > *");
+                    $("#adminRequestsTable tbody").load(window.location.pathname + " tbody > *");
+                    $(".card-pagination").load(window.location.pathname + " .card-pagination > *");
 
                     // Update current page in URL
                     setTimeout(() => {

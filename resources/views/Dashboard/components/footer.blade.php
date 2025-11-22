@@ -12,14 +12,21 @@ Footer START -->
         </div>
         <div class="col-lg-6 d-sm-flex align-items-center justify-content-center justify-content-lg-end">
           <!-- Language switcher -->
+
+
           <div class="dropup me-0 me-sm-3 mt-3 mt-md-0 text-center text-sm-end">
             <a class="dropdown-toggle text-body" href="#" role="button" id="languageSwitcher" data-bs-toggle="dropdown" aria-expanded="false">
-              English Edition
+              {{ request()->segment(1) == 'en' ? "English" : "العربية" }}
             </a>
             <ul class="dropdown-menu min-w-auto" aria-labelledby="languageSwitcher">
-              <li><a class="dropdown-item" href="#">English</a></li>
-              <li><a class="dropdown-item" href="#">German </a></li>
-              <li><a class="dropdown-item" href="#">French</a></li>
+              <ul>
+                @foreach(LaravelLocalization::getSupportedLocales() as $localeCode => $properties)
+                    <li>
+                        <a rel="alternate" class="dropdown-item" hreflang="{{ $localeCode }}" href="{{ LaravelLocalization::getLocalizedURL($localeCode, null, [], true) }}">
+                            {{ $properties['native'] }}
+                        </a>
+                    </li>
+                @endforeach
             </ul>
           </div>
           <!-- Links -->
