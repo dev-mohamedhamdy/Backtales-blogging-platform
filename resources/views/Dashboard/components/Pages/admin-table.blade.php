@@ -88,6 +88,11 @@
                     </tbody>
                     <!-- Table body END -->
                 </table>
+                <div @class(['board-message', 'd-none' => $activeAdmins[0] != null])>
+                    <p class="h2">
+                        There is no admin with this information.
+                    </p>
+                </div>
             </div>
             <!-- Table END -->
         </div>

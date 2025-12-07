@@ -10265,19 +10265,70 @@ textarea.form-control-lg {
   z-index: 3 !important;
 }
 
-.admin-table{
+.admin-table , .table-height{
   height: 70vh;
 
 }
 
+
 .board-message{
-  height: 45vh;
+  height: 30vh;
   margin-top: 15vh;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
+.post-content pre.ql-syntax {
+	background: #011627;
+	color: #d6deeb;
+	padding: 14px;
+	border-radius: 8px;
+	overflow-x: auto;
+	font-size: 14px;
+	line-height: 1.4;
+  direction: ltr;    
+  text-align: left; 
+}
+
+.ql-syntax.ql-align-right{
+  direction: ltr;    
+  text-align: left; 
+
+}
+
+.ql-editor blockquote {
+  border-left: 4px solid #ccc;
+  margin-left: 0;
+  padding-left: 16px;
+  color: #666;
+}
+.ql-snow .ql-editor blockquote.ql-direction-rtl{
+  border-right: 4px solid #ccc;
+  border-left: none;
+  margin-bottom: 5px;
+  margin-top: 5px;
+  padding-right: 16px;
+  padding-left: 0;
+}
+.ql-editor iframe {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+    max-width: 100%;
+    display: block;
+}
+
+
+.ql-tooltip.ql-editing{
+  left: 50% !important;
+  transform: translateY(-50px) translatex(-50%) !important;
+}
+
+.post-content{
+  height: fit-content;
+  border-bottom: #d6deeb solid 1px;
+}
 .suspended-container {
     min-height: 70vh;
     display: flex;

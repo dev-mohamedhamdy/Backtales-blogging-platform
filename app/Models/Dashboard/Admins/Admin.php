@@ -7,6 +7,7 @@ use App\Models\Dashboard\Admins\AdminProfile;
 use App\Models\Dashboard\Admins\AdminSettings;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Models\Dashboard\Admins\AdminSecurityCode;
+use App\Models\Dashboard\Posts\Post;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
@@ -77,4 +78,15 @@ class Admin extends Authenticatable implements MustVerifyEmail
         return $this->hasOne(AdminSettings::class, 'admin_id');
     }
 
+    /**
+     * Get all posts created by the admin.
+     *
+     * Defines a one-to-many relationship with Post,
+     * indicating that an admin can have multiple posts.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function posts() {
+        return $this->hasMany(Post::class);
+    }
 }

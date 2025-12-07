@@ -204,7 +204,14 @@ return [
         ],
         'personal_info' => [
             'max' => 'Personal info may not be greater than :max characters.',
+        ],
+
+        'post' => [
+            'category_exists' => 'This is not a valid category.',
+            'required_multilang' => 'This field cannot be empty.',
+            'min_multilang'  => 'This field must be at least :min characters.'
         ]
+
     ],
 
     /*

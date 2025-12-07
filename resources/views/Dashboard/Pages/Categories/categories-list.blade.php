@@ -35,32 +35,57 @@
 							<div class="d-flex justify-content-between">
 								<!-- Total post -->
 								<div>
-									<h5 class="mb-0">657</h5>
+									<h5 class="mb-0">{{ count($category->posts) }}</h5>
 									<h6 class="mb-0 fw-light">Total posts</h6>
 								</div>
 
 								<!-- Avatar group -->
+								@if (count($category->posts) != 0)
+								<ul class="avatar-group mb-0">
+									@foreach ($category->posts->unique('admin_id')->take(3) as $post)
+										<li class="avatar avatar-xs">
+											<img class="avatar-img rounded-circle"
+												@if ($post->admin->profile->avatar)
+													src="{{ asset('storage/dashboard/assets/images/avatar/'.$post->admin->profile->avatar) }}"
+												@else
+													src="{{ asset('assets/images/avatar/default/' .
+														($post->admin->profile->gender == 'male'
+															? 'male.jpg'
+															: ($post->admin->profile->gender == 'female'
+																? 'female.jpg'
+																: 'default-avatar.png'))) }}"
+												@endif
+												alt="avatar">
+										</li>
+									@endforeach
+
+									<li class="avatar avatar-xs">
+										<div class="avatar-img rounded-circle bg-primary"><i class="fas fa-plus text-white position-absolute top-50 start-50 translate-middle"></i></div>
+									</li>
+								</ul>
+								@else									
 								<ul class="avatar-group mb-0">
 									<li class="avatar avatar-xs">
-										<img class="avatar-img rounded-circle" src="{{ asset('assets/images/avatar/07.jpg') }}" alt="avatar">
+										<div class="avatar-img rounded-circle bg-primary"><i class="fas fa-plus text-white position-absolute top-50 start-50 translate-middle"></i></div>
 									</li>
 									<li class="avatar avatar-xs">
-										<img class="avatar-img rounded-circle" src="{{ asset('assets/images/avatar/08.jpg') }}" alt="avatar">
+										<div class="avatar-img rounded-circle bg-primary"><i class="fas fa-plus text-white position-absolute top-50 start-50 translate-middle"></i></div>
 									</li>
 									<li class="avatar avatar-xs">
-										<img class="avatar-img rounded-circle" src="{{ asset('assets/images/avatar/09.jpg') }}" alt="avatar">
+										<div class="avatar-img rounded-circle bg-primary"><i class="fas fa-plus text-white position-absolute top-50 start-50 translate-middle"></i></div>
 									</li>
 									<li class="avatar avatar-xs">
 										<div class="avatar-img rounded-circle bg-primary"><i class="fas fa-plus text-white position-absolute top-50 start-50 translate-middle"></i></div>
 									</li>
 								</ul>
+								@endif		
 							</div>
 							
 						</div>
 						<!-- Card body END -->
 						<!-- Card footer -->
 						<div class="card-footer border-top text-center p-3 d-flex gap-2">
-							<a href="#" class="btn btn-primary-soft w-100 mb-0">View posts</a>
+							<a href="{{ route('category.single', $category) }}" class="btn btn-primary-soft w-100 mb-0">View posts</a>
 							<a href="{{ route('category.edit', $category) }}" class="btn btn-light-soft position-absolute top-0 end-0 btn-round m-1 " data-bs-placement="top" title="Edit" ><i class="bi bi-pencil-square"></i></a>							
 							<button class="btn btn-danger-soft w-100 mb-0"
                                         data-bs-toggle="modal" 

@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+@yield('html')
 <html lang="{{ request()->segment(1) }}" dir="{{ request()->segment(1) == 'en'?'ltr':'rtl' }}">
 @include('Dashboard.components.head')
 <body>

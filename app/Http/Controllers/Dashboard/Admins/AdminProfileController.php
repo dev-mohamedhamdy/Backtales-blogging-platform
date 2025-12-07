@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use App\Traits\Dashboard\Admins\AdminProfileTrait;
 use App\Http\Requests\Dashboard\Admins\AdminSettingsRequest;
+use Illuminate\Http\Request;
 
 class AdminProfileController extends Controller {
     use AdminProfileTrait;
@@ -19,9 +20,15 @@ class AdminProfileController extends Controller {
     }
 
     // Show the admin profile page
-    public function index(){
+    public function index(Request $request){
         $admin = $this->admin;
-        return view('Dashboard.Pages.Admins.admin-profile', compact('admin'));
+        $posts = $this->admin->posts()->latest()->paginate(9)->onEachSide(0);
+        return $request->ajax()
+            ? [
+                'body' => view('Dashboard/components/Pages/posts-profile', compact('posts'))->render(),
+                'isLastPage' => !$posts->hasMorePages(),
+            ]
+            : view('Dashboard.Pages.Admins.admin-profile', compact('admin', 'posts'));
     }
 
     // Show the admin profile settings page

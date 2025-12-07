@@ -3,6 +3,7 @@
 namespace App\Traits\Dashboard\Categories;
 
 use App\Models\Dashboard\Categories\Category;
+use App\Models\Dashboard\Posts\Post;
 use Illuminate\Support\Facades\Storage;
 
 trait DestroyCategoryTrait {
@@ -13,6 +14,9 @@ trait DestroyCategoryTrait {
 
         // Only allow deletion if the category exists and is not 'other'
         if ($category && $category->name !== 'other') {
+
+            // Move all related posts to the default category (ID = 1)
+            Post::where('category_id', $category->id)->update(['category_id' => 1]); 
 
             // Build the full path to the category image
             $categoryImagePath = 'dashboard/assets/images/categories/'.$category->image;

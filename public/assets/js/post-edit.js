@@ -1,73 +1,181 @@
-
+// Tag Input
 const tagBox = document.getElementById("tag-box");
 const input = document.getElementById("tag-input-field");
-const tags = [];
+let tags = [];
+
+document.addEventListener('DOMContentLoaded', () => {
+  tags = Array.from(tagBox.querySelectorAll('.tag'))
+    .map(el => el.textContent.replace('×', '').trim())
+    .filter(t => t.length);
+
+  renderTags();
+});
+
+// ---------- Sync hidden inputs (single source of truth) ----------
+function syncHiddenInputs() {
+  // Remove all existing hidden inputs for tags
+  tagBox.querySelectorAll('input[type="hidden"][name="tags[]"]').forEach(el => el.remove());
+
+  // If there are no tags, create one empty hidden input
+  // This allows Laravel to detect the field and run validation
+  if (tags.length === 0) {
+    const empty = document.createElement('input');
+    empty.type = 'hidden';
+    empty.name = 'tags[]';
+    empty.value = ''; // Empty value to trigger validation on backend
+    tagBox.appendChild(empty);
+    return;
+  }
+
+  // Otherwise, create one hidden input per tag
+  tags.forEach(tag => {
+    const hiddenInput = document.createElement("input");
+    hiddenInput.type  = "hidden";
+    hiddenInput.name  = "tags[]";
+    hiddenInput.value = tag;
+    tagBox.appendChild(hiddenInput);
+  });
+}
+
+// ---------- Render tags ----------
 function renderTags() {
-  tagBox.querySelectorAll(".tag").forEach(tag => tag.remove());
-  tags.forEach((tag, index) => {
+  // Clean invalid values from the array
+  tags = tags.filter(t => t && String(t).trim().length);
+
+  // Remove existing tag elements from UI
+  tagBox.querySelectorAll(".tag").forEach(el => el.remove());
+
+  // Rebuild tag UI elements
+  tags.forEach((tag) => {
     const tagEl = document.createElement("span");
     tagEl.className = "tag";
-    tagEl.innerHTML = `<span class="remove-tag" title="حذف">&times;</span>${tag}`;
-    tagEl.querySelector(".remove-tag").onclick = () => {
-      tags.splice(index, 1);
-      removeHiddenInput(tag);
-      renderTags();
-    };
+    tagEl.innerHTML = `<span class="remove-tag" title="Remove">&times;</span>${tag}`;
+
+    // Remove tag on click
+    tagEl.querySelector(".remove-tag").addEventListener('click', () => {
+      const realIndex = tags.indexOf(tag);
+      if (realIndex > -1) {
+        tags.splice(realIndex, 1);
+        syncHiddenInputs(); // Sync hidden inputs after removal
+        renderTags();
+      }
+    });
+
+    // Insert tag before the input field
     tagBox.insertBefore(tagEl, input);
   });
+
+  // Ensure the input always stays inside the tag box
+  if (!tagBox.contains(input)) tagBox.appendChild(input);
+
+  // Sync hidden inputs after rendering
+  syncHiddenInputs();
 }
-function addHiddenInput(tag) {
-  const hiddenInput = document.createElement('input');
-  hiddenInput.type = 'hidden';
-  hiddenInput.name = 'tags[]';
-  hiddenInput.value = tag;
-  tagBox.appendChild(hiddenInput);
-}
-function removeHiddenInput(tag) {
-  const inputs = tagBox.querySelectorAll('input[type="hidden"]');
-  inputs.forEach(input => {
-    if (input.value === tag) input.remove();
-  });
-}
+
+// ---------- Input filtering ----------
 input.addEventListener("input", function () {
-  this.value = this.value.replace(/[^a-zA-Z0-9_]/g, '');
+  // Allow only letters, numbers, and underscore
+  this.value = this.value.replace(/[^a-zA-Z0-9_]/g, '').slice(0, 50);
 });
+
+// ---------- Add tag on Enter or comma ----------
 input.addEventListener("keydown", function (e) {
-  if ((e.key === "Enter" || e.key === ",") && input.value.trim() !== "") {
+  if (e.key === "Enter" || e.key === ",") {
     e.preventDefault();
-    let newTag = input.value.trim().toLowerCase().replace(/,+$/, "");
-    if (newTag && !tags.includes(newTag) && tags.length < 14) {
-      tags.push(newTag);
-      addHiddenInput(newTag);
-      renderTags();
+
+    const newTag = input.value
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9_]/g, '')
+      .replace(/,+$/, '');
+
+    // Prevent empty, duplicate tags or exceeding the limit
+    if (!newTag || tags.includes(newTag) || tags.length >= 14) {
+      input.value = "";
+      return;
     }
+
+    tags.push(newTag);
     input.value = "";
+    renderTags(); // renderTags internally syncs hidden inputs
   }
 });
 
-document.querySelectorAll('#tag-box .tag').forEach(el => {
-  const tagText = el.textContent.replace('×', '').trim().toLowerCase();
-  if (tagText && !tags.includes(tagText)) {
-    tags.push(tagText);
-  }
-});
-renderTags();
+// ---------- On page load ----------
+document.addEventListener('DOMContentLoaded', () => {
+  // Remove any empty hidden input that may exist in Blade
+  tagBox.querySelectorAll('input[type="hidden"][name="tags[]"]').forEach(el => {
+    if (!el.value) el.remove();
+  });
 
-// editor
-var postForm = document.querySelector('#post-form');
+  // If you want to load old tags from Blade, example:
+  // const initial = JSON.parse(tagBox.getAttribute('data-initial-tags') || '[]');
+  // tags = Array.isArray(initial) ? initial.filter(t => t) : [];
+  // renderTags();
+
+  // Ensure input exists and initialize hidden inputs
+  if (!tagBox.contains(input)) tagBox.appendChild(input);
+  syncHiddenInputs();
+});
+
+
+// editor setting
+window.onload = function() {
+  var toolbarOptions = [
+      ['bold', 'italic', 'underline', 'strike'],       
+      ['blockquote', 'code-block'],                  
+      [{ 'header': 1 }, { 'header': 2 }, { 'header': 3 }],
+      [{ 'list': 'ordered'}, { 'list': 'bullet' }],     
+      [{ 'script': 'sub'}, { 'script': 'super' }],    
+      [{ 'indent': '-1'}, { 'indent': '+1' }],        
+      [{ 'direction': 'rtl' }], 
+      [{ 'header': [1, 2, 3, 4, 5, 6, false] }],       
+      [{ 'color': [] }, { 'background': [] }],         
+      [{ 'font': [] }],                                
+      [{ 'align': [] }],                             
+      ['clean'],                                     
+      ['link', 'video'],                    
+  ];
+
+  var quill = new Quill('#quilleditor-en', {
+      modules: {
+          syntax: true,
+          toolbar: toolbarOptions
+      },
+      theme: 'snow'
+  });
+
+  quill = new Quill('#quilleditor-ar', {
+      modules: {
+          syntax: true,
+          toolbar: toolbarOptions
+      },
+      theme: 'snow'
+  });
+};
+
+
+// Manage editor value correctly (Quill)
+const postForm = document.querySelector('#post-form');
 
 postForm.addEventListener('submit', function () {
-  var hiddenInputEn = document.querySelector('#hidden-input-en');
-  var hiddenInputAr = document.querySelector('#hidden-input-ar');
 
-  if (hiddenInputEn) {
-    hiddenInputEn.value = document.querySelector('#quilleditor-en').innerHTML;    
-  }
+    const hiddenInputEn = document.querySelector('#hidden-input-en');
+    const hiddenInputAr = document.querySelector('#hidden-input-ar');
 
-  if (hiddenInputAr) {
-    hiddenInputAr.value = document.querySelector('#quilleditor-ar').innerHTML;    
-  }
+    // EN content
+    const editorEn = document.querySelector('#quilleditor-en .ql-editor');
+    if (hiddenInputEn && editorEn) {
+        hiddenInputEn.value = editorEn.innerHTML.trim();
+    }
+
+    // AR content
+    const editorAr = document.querySelector('#quilleditor-ar .ql-editor');
+    if (hiddenInputAr && editorAr) {
+        hiddenInputAr.value = editorAr.innerHTML.trim();
+    }
 });
+
 
 // image Input  
 document.addEventListener("DOMContentLoaded", function () {

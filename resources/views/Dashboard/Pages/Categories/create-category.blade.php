@@ -41,13 +41,20 @@
                     <!-- Short description -->
                     <div class="col-12">
                       <div class="mb-3 mt-2">
-                        <ul class="nav nav-pills justify-content-start" id="pills-tab" role="tablist">
-                          <li class="nav-item" role="presentation">
+                        
+                        <ul class="nav nav-pills mb-3 justify-content-start" id="pills-tab" role="tablist">
+                          <li class="nav-item position-relative" role="presentation">
+                            @error('*.en')
+                              <span class="notif-badge animation-blink"></span>
+                            @enderror
                             <button class="nav-link active" id="pills-one-tab" data-bs-toggle="pill" data-bs-target="#pills-one" type="button" role="tab">
-                              English
+                              English 
                             </button>
                           </li>
-                          <li class="nav-item" role="presentation">
+                          <li class="nav-item position-relative" role="presentation">
+                            @error('*.ar')
+                              <span class="notif-badge animation-blink"></span>
+                            @enderror
                             <button class="nav-link" id="pills-two-tab" data-bs-toggle="pill" data-bs-target="#pills-two" type="button" role="tab">
                               Arabic
                             </button>
@@ -59,22 +66,22 @@
                           <div class="tab-pane fade show active" id="pills-one" role="tabpanel">
                             <label class="form-label">description </label>
                             <textarea class="form-control {{ request()->segment(1) == 'en'? 'text-start' : 'text-end' }}" name="description[en]" rows="3" placeholder="Add description">{{ old('description.en') }}</textarea>
+                            @error('description.en')                                    
+                            <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">
+                                {{ $message }}
+                            </div>
+                            @enderror
                           </div>
                           <!-- Arabic -->
                           <div class="tab-pane fade" id="pills-two" role="tabpanel">
                             <label class="form-label">الوصف</label>
                             <textarea class="form-control {{ request()->segment(1) == 'en'? 'text-end' : 'text-start' }}" name="description[ar]" rows="3" placeholder="اكتب وصق الصنف">{{ old('description.ar') }}</textarea>
+                            @error('description.ar')                                    
+                            <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">
+                                {{ $message }}
+                            </div>
+                            @enderror
                           </div>
-                          @error('description.en')                                    
-                          <div class="alert alert-danger p-0 px-1 ms_input_validate mt-3" role="alert">
-                              {{ $message }}
-                          </div>
-                          @enderror
-                          @error('description.ar')                                    
-                          <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">
-                              {{ $message }}
-                          </div>
-                          @enderror
                         </div>
 
                       </div>

@@ -48,5 +48,10 @@ class CategoriesController extends Controller
     public function destroy(Request $request) {
         return $this->destroyCategory($request); // Call the method from the trait
     }
-
+    
+    // Handle showing a single category page with its posts
+    public function category(Category $category) {
+        $posts = $category->posts()->latest()->paginate(10)->onEachSide(0);
+        return view('Dashboard.Pages.Categories.single-category', compact('category', 'posts'));
+    }
 }

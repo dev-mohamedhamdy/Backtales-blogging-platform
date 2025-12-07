@@ -96,7 +96,6 @@ var e = {
         e.enableIsotope(),
         e.zooming(),
         e.lazyLoading(),
-        e.quill(),
         e.videoPlyr()
         e.overlayScrollbars(),
         e.trafficsourcesChart(),
@@ -409,7 +408,7 @@ var e = {
     // START: 06 Sticky Bar
     stickyBar: function () {
         var sb = e.select('[data-sticky]');
-        if (e.isVariableDefined(sb)) {
+        if (e.isVariableDefined(sb) && typeof Sticky !== 'undefined') {
             var sticky = new Sticky('[data-sticky]');
         }
     },
@@ -500,13 +499,17 @@ var e = {
 
     // START: 12 GLightbox
     lightBox: function () {
-        var light = e.select('[data-glightbox]');
-        if (e.isVariableDefined(light)) {
-            var lb = GLightbox({
-                selector: '*[data-glightbox]',
-                openEffect: 'fade',
-                closeEffect: 'fade'
-            });
+        if (typeof GLightbox !== 'undefined') {
+            var light = e.select('[data-glightbox]');
+            if (e.isVariableDefined(light)) {
+                var lb = GLightbox({
+                    selector: '*[data-glightbox]',
+                    openEffect: 'fade',
+                    closeEffect: 'fade'
+                });
+            }
+        } else {
+            console.warn('GLightbox is not loaded. Skipping lightbox initialization.');
         }
     },
     // END: GLightbox
@@ -602,22 +605,6 @@ var e = {
     },
     // END: Lazy Load
 
-    // START: 16 Quill Editor
-    quill: function () {
-
-    const editors = document.querySelectorAll('.quilleditor');
-    editors.forEach(function(editorEl, index) {
-        const toolbar = editorEl.previousElementSibling; // Assuming toolbar comes just before editor
-        if (toolbar && editorEl) {
-        new Quill(editorEl, {
-            modules: { toolbar: toolbar },
-            theme: 'snow'
-        });
-        }
-    });
-    
-    },
-    // END: Quill Editor
 
 
   // START: 17 Video player

@@ -79,133 +79,14 @@
             <h2>The Latest from Louis Ferguson</h2>
         </div>
                 <!-- Main Post START -->
-                <div class="col-12">
-                    <div class="row gy-4">
-                        <!-- Card item START -->
-                        @if (false)    
-                        <div class="col-sm-6 col-lg-4">
-                            <div class="card">
-                                <!-- Card img -->
-                                <div class="position-relative">
-                                    <img class="card-img" src="assets/images/blog/4by3/13.jpg" alt="Card image">
-                                    <div class="card-img-overlay d-flex align-items-start flex-column p-3">
-                                        <!-- Card overlay bottom -->
-                                        <div class="w-100 mt-auto">
-                                            <!-- Card category -->
-                                            <a href="#" class="badge bg-primary mb-2"><i class="fas fa-circle me-2 small fw-bold"></i>Sports</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="card-body px-0 pt-3">
-                                    <h4 class="card-title"><a href="post-single-3.html" class="btn-link text-reset fw-bold">Around the web: 20 fabulous infographics about business</a></h4>
-                                    <p class="card-text">Projection favorable Mrs can be projecting own. Thirty it matter enable become admire in giving. See resolved goodness felicity shy civility domestic had but.</p>
-                                    <!-- Card info -->
-                                    <ul class="nav nav-divider align-items-center d-none d-sm-inline-block">
-                                        <li class="nav-item">
-                                            <div class="nav-link">
-                                                <div class="d-flex align-items-center position-relative">
-                                                    <div class="avatar avatar-xs">
-                                                        <img class="avatar-img rounded-circle" src="assets/images/avatar/04.jpg" alt="avatar">
-                                                    </div>
-                                                    <span class="ms-3">by <a href="#" class="stretched-link text-reset btn-link">Billy</a></span>
-                                                </div>
-                                            </div>
-                                        </li>
-                                        <li class="nav-item">Dec 29, 2022</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                        @endif
-                        <!-- Card item END -->
-                        <!-- Card item START -->
-                        @if (false)    
-                        <div class="col-sm-6 col-lg-4">
-                            <div class="card">
-                                <!-- Card img -->
-                                <div class="position-relative">
-                                    <img class="card-img" src="assets/images/blog/4by3/12.jpg" alt="Card image">
-                                    <div class="card-img-overlay d-flex align-items-start flex-column p-3">
-                                        <!-- Card overlay Top -->
-                                        <div class="w-100 mb-auto d-flex justify-content-end">
-                                            <div class="text-end ms-auto">
-                                                <!-- Card format icon -->
-                                                <div class="icon-md bg-white bg-opacity-10 bg-blur text-white rounded-circle" title="This post has audio"><i class="fas fa-volume-up"></i></div>
-                                            </div>
-                                        </div>
-                                        <!-- Card overlay bottom -->
-                                        <div class="w-100 mt-auto">
-                                            <!-- Card category -->
-                                            <a href="#" class="badge text-bg-info mb-2"><i class="fas fa-circle me-2 small fw-bold"></i>Marketing</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="card-body px-0 pt-3">
-                                    <h4 class="card-title"><a href="post-single-3.html" class="btn-link text-reset fw-bold">7 common mistakes everyone makes while traveling</a></h4>
-                                    <p class="card-text">Drawings offended yet answered Jennings perceive laughing six did far. Rooms oh fully taken by worse do. Points afraid but may end law lasted. </p>
-                                    <!-- Card info -->
-                                    <ul class="nav nav-divider align-items-center d-none d-sm-inline-block">
-                                        <li class="nav-item">
-                                            <div class="nav-link">
-                                                <div class="d-flex align-items-center position-relative">
-                                                    <div class="avatar avatar-xs">
-                                                        <img class="avatar-img rounded-circle" src="assets/images/avatar/05.jpg" alt="avatar">
-                                                    </div>
-                                                    <span class="ms-3">by <a href="#" class="stretched-link text-reset btn-link">Jacqueline</a></span>
-                                                </div>
-                                            </div>
-                                        </li>
-                                        <li class="nav-item">Nov 11, 2022</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                        @endif
-                        <!-- Card item END -->
-                        <!-- Card item START -->
-                        @if (false)    
-                        <div class="col-sm-6 col-lg-4">
-                            <div class="card">
-                                <!-- Card img -->
-                                <div class="position-relative">
-                                    <img class="card-img" src="assets/images/blog/4by3/11.jpg" alt="Card image">
-                                    <div class="card-img-overlay d-flex align-items-start flex-column p-3">
-                                        <!-- Card overlay bottom -->
-                                        <div class="w-100 mt-auto">
-                                            <!-- Card category -->
-                                            <a href="#" class="badge text-bg-danger mb-2"><i class="fas fa-circle me-2 small fw-bold"></i>Photography</a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="card-body px-0 pt-3">
-                                    <h4 class="card-title"><a href="post-single-3.html" class="btn-link text-reset fw-bold">5 investment doubts you should clarify</a></h4>
-                                    <p class="card-text">Was out laughter raptures returned outweigh. Luckily cheered colonel I do we attack highest enabled. Tried law yet style child. The bore of true of no be deal.</p>
-                                    <!-- Card info -->
-                                    <ul class="nav nav-divider align-items-center d-none d-sm-inline-block">
-                                        <li class="nav-item">
-                                            <div class="nav-link">
-                                                <div class="d-flex align-items-center position-relative">
-                                                    <div class="avatar avatar-xs">
-                                                        <img class="avatar-img rounded-circle" src="assets/images/avatar/06.jpg" alt="avatar">
-                                                    </div>
-                                                    <span class="ms-3">by <a href="#" class="stretched-link text-reset btn-link">Carolyn</a></span>
-                                                </div>
-                                            </div>
-                                        </li>
-                                        <li class="nav-item">Sep 01, 2022</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                        @endif
-                        <!-- Card item END -->
-                        <!-- Load more START -->
-                        <div class="col-12 text-center mt-5">
-                            <button type="button" class="btn btn-primary-soft">Load more post <i class="bi bi-arrow-down-circle ms-2 align-middle"></i></button>
-                        </div>
-                        <!-- Load more END -->
-                    </div>
+                <div class="col-12 posts-container">
+                    @include('Dashboard/components/Pages/posts-profile')
                 </div>
+                <!-- Load more START -->
+                <div class="col-12 text-center mt-5">
+                    <button type="button" class="btn btn-primary-soft {{ !$posts->hasMorePages() ? 'd-none' : '' }}" id="load-more">Load more post <i class="bi bi-arrow-down-circle ms-2 align-middle"></i></button>
+                </div>
+                <!-- Load more END -->
                 <!-- Main Post END -->
             </div> <!-- Row end -->
         </div>
@@ -224,5 +105,28 @@
 
     <!-- Bootstrap JS -->
     <script src="{{ asset('assets/vendor/bootstrap/dist/js/bootstrap.bundle.min.js') }}"></script>
+    <script>
+        page = 1;
+        $('#load-more').on('click', function(){
+            $(this).attr('disabled', true)
+            $.ajax({
+                url: window.location.href,
+                type: 'GET',
+                data: {
+                    page: ++page,
+                },
+                success: function(response){
+                    $('.posts-container').append(response.body);
+                    if(response.isLastPage){
+
+                        $('#load-more').addClass('d-none');
+                    }
+                    $('#load-more').attr('disabled', false);
+                    
+                }
+            })
+            
+        })
+    </script>
 @endsection
 

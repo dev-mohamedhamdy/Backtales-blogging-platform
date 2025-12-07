@@ -102,12 +102,16 @@
 	@notifyCss
 	<link rel="stylesheet" type="text/css" href="{{ asset('assets/vendor/font-awesome/css/all.min.css') }}">
 	<link rel="stylesheet" type="text/css" href="{{ asset('assets/vendor/apexcharts/css/apexcharts.css') }}">
-	<link rel="stylesheet" type="text/css" href="{{ asset('assets/vendor/quill/css/quill.snow.css') }}" />
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/night-owl.min.css">
+	<link rel="stylesheet" type="text/css" href="https://cdn.quilljs.com/1.3.7/quill.snow.css" />
 	<link rel="stylesheet" type="text/css" href="{{ asset('assets/vendor/overlay-scrollbar/css/OverlayScrollbars.min.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/vendor/tiny-slider/tiny-slider.css') }}">
 	<!-- Theme CSS -->
-	<!-- <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/style-rtl.css') }}"> -->
-	<link rel="stylesheet" type="text/css" href="{{ request()->segment(1) == 'en'? asset('assets/css/style.css'):asset('assets/css/style-rtl.css') }}">
+	@if (isset($ignoreTranslate))
+		<link rel="stylesheet" type="text/css" href="{{ asset('assets/css/style.css') }}">
+	@else
+		<link rel="stylesheet" type="text/css" href="{{ request()->segment(1) == 'en'? asset('assets/css/style.css'):asset('assets/css/style-rtl.css') }}">
+	@endif
 	<!-- Bootstrap Icons -->
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 
@@ -117,4 +121,4 @@
 		}
 
 	</style> 
-</head>`
+</head>

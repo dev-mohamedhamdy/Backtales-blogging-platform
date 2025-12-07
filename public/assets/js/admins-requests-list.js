@@ -1,85 +1,87 @@
-$(document).ready(function() {
+$(document).ready(function () {
 
-    //------ Admin Pagination Start -------//
-    $(document).on('click', '.pagination a', function(e){
-        e.preventDefault();
-        let pageUrl = $(this).attr('href');
+    /* =======================
+     * Helpers
+     ======================= */
+    function currentUrl() {
+        return new URL(window.location.href);
+    }
 
-        $.ajax({
-            url: pageUrl,
-            type: 'GET',
-            dataType: 'html',
-            success: function(response) {
-                $('#adminRequestsTable').html(response);
-                window.history.pushState(null, '', pageUrl); // Update URL without reload
-            },
-            error: function(xhr) {
-                console.log(xhr);
-            }
-        });
-    });
-    //------ Admin Pagination End -------//
-
-
-    //------ Admin Search Start -------//
-    let route = new URL(window.location.href);
-
-    function fetchAdmin(url, method, search_text){
+    function fetchRequests(url) {
         $.ajax({
             url: url,
-            type: method,
-            success: function(response) {
+            type: 'GET',
+            dataType: 'html',
+            success: function (response) {
                 $('#adminRequestsTable').html(response);
-
-                if(search_text){
-                    window.history.pushState(null, '', route.href);
-                } else {
-                    route.searchParams.delete('search');
-                    window.history.pushState(null, '', route);
-                    $('#btn-search-reset').addClass('d-none');
-                }
+                window.history.pushState(null, '', url);
             },
-            error: function(xhr) {
+            error: function (xhr) {
                 console.log(xhr);
             }
         });
     }
 
-    // Search button click
-    $(document).on('click', '#btn-search', function(e){
+    /* =======================
+     * Pagination (preserve search & page)
+     ======================= */
+    $(document).on('click', '.pagination a', function (e) {
         e.preventDefault();
-        let search_text = $('#admin-search').val().trim();
-        route.searchParams.set('search', search_text);
-        fetchAdmin(route.href, 'GET', search_text);
+        let page = new URL($(this).attr('href')).searchParams.get('page');
+        let url  = currentUrl();
+        url.searchParams.set('page', page);
+        fetchRequests(url.href);
+    });
+
+    /* =======================
+     * Search
+     ======================= */
+    const params = new URLSearchParams(window.location.search);
+
+    // Prefill search input
+    if (params.has('search')) {
+        $('#admin-search').val(params.get('search'));
+        $('#btn-search-reset').removeClass('d-none');
+    }
+
+    // Search button click
+    $(document).on('click', '#btn-search', function (e) {
+        e.preventDefault();
+        let url    = currentUrl();
+        let search = $('#admin-search').val().trim();
+
+        if (search !== '') {
+            url.searchParams.set('search', search);
+            $('#btn-search-reset').removeClass('d-none');
+        }
+
+        url.searchParams.delete('page'); // reset pagination
+        fetchRequests(url.href);
     });
 
     // Reset search
-    $(document).on('click', '#btn-search-reset', function(){
+    $(document).on('click', '#btn-search-reset', function () {
+        let url = currentUrl();
+        url.searchParams.delete('search');
+        url.searchParams.delete('page');
+
+        $('#admin-search').val('');
         $('#btn-search-reset').addClass('d-none');
-        route.searchParams.delete('search');
-        window.history.pushState(null, '', route);
-        fetchAdmin(route.href, 'GET', null);
+
+        fetchRequests(url.href);
     });
 
-    // Pre-fill search input from URL
-    const params = new URLSearchParams(window.location.search);
-    if(params.has('search')) $('#admin-search').val(params.get('search'));
-
-    // Toggle reset button visibility based on input
-    $(document).on('input', '#admin-search', function(){
+    // Show/hide reset button based on input value
+    $(document).on('input', '#admin-search', function () {
         const params = new URLSearchParams(window.location.search);
-        if(this.value.trim() === '' && !params.has('search')) {
-            $('#btn-search-reset').addClass('d-none');
-        } else {
-            $('#btn-search-reset').removeClass('d-none');
-        }
+        this.value.trim() == '' && params.has('search') == false 
+            ? $('#btn-search-reset').addClass('d-none') 
+            : $('#btn-search-reset').removeClass('d-none');
     });
 
-    if($('#admin-search').val().trim() !== '') $('#btn-search-reset').removeClass('d-none');
-    //------ Admin Search End -------//
-
-
-    //------ Admin Accept & Reject Start -------//
+    /* =======================
+     * Accept / Reject
+     ======================= */
     $(document).on('click', '.btn-modal', function(){
         const url = $('meta[name="admin-requests-management"]').attr('content');
         const token = $('meta[name="csrf-token"]').attr('content');
@@ -106,7 +108,8 @@ $(document).ready(function() {
                         url.searchParams.set('page', $('.pagination .page-item.active .page-link').first().text());
                         window.history.replaceState({}, '', url);
                     }, 1000);
-
+                    // refresh table (keeps current search/page)
+                    fetchRequests(window.location.href);
                     // Show notification
                     laravelNotify(response.type, response.title, response.message);
 
@@ -123,5 +126,4 @@ $(document).ready(function() {
 
         closeModal();
     });
-    //------ Admin Accept & Reject End -------//
 });

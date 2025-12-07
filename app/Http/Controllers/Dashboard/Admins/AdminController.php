@@ -24,7 +24,10 @@ class AdminController extends Controller {
         $activeAdmins = $this->activeAdmins($request);
         
         return $request->ajax()
-            ? view('Dashboard.components.Pages.admin-table', compact('activeAdmins'))->render()
+            ? [
+                'body' => view('Dashboard.components.Pages.admin-table', compact('activeAdmins'))->render(),
+                'hasAdminRequest' => $activeAdmins->total() == 0 
+            ]
             : view("dashboard.Pages.Admins.admin-list", compact('activeAdmins'));
     }
 

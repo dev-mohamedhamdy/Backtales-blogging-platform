@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Dashboard\Auth\SignOutController;
 use App\Http\Controllers\Dashboard\Auth\EmailVerificationController;
 use App\Http\Controllers\Dashboard\Categories\CategoriesController;
+use App\Http\Controllers\Dashboard\Posts\PostController;
 
 // ===================== Routes for Authenticated Admins ===================== //
 Route::group(['middleware' => 'auth:admin'], function () {
@@ -60,7 +61,40 @@ Route::group(['middleware' => 'auth:admin'], function () {
 
                 // Handle deleting a category
                 Route::delete("category/destroy", 'destroy')->name("category.destroy");
+
+                Route::get('category/{category}', 'category')->name('category.single');
             });
+
+            // Posts routes
+            Route::controller(PostController::class)->group(function (){
+
+                // Route to display a list of all posts
+                Route::get('/posts', 'index')->name('post.list');
+
+                // Group routes under 'post' prefix and 'post.' route name prefix
+                Route::group(['prefix'=>'post', 'as'=>'post.'], function (){
+
+                    // Route to show the form for adding a new post
+                    Route::get('/add', 'add')->name('add');
+
+                    // Route to handle the creation of a new post via POST request
+                    Route::post('/create', 'create')->name('create');
+
+                    // Route to show the form for editing an existing post
+                    // Protected by 'can.update.post' middleware for authorization
+                    Route::get('/edit/{post}', 'edit')->name('edit')->middleware('can.update.post');
+
+                    // Route to handle updating an existing post via PUT request
+                    Route::put('/update', 'update')->name('update');
+
+                    // Route to handle deleting a post via DELETE request
+                    Route::delete('/destroy', 'destroy')->name('destroy');
+
+                    // Route to display a single post by its ID or slug
+                    Route::get('/{post}', 'post')->name('single'); 
+                });
+            });
+
         });
         
         // Access-restricted pages for suspended/block statuses

@@ -2,6 +2,7 @@
 
 namespace App\Models\Dashboard\Categories;
 
+use App\Models\Dashboard\Posts\Post;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\Translatable\HasTranslations;
 
@@ -18,5 +19,17 @@ class Category extends Model
     // Use 'name' as the route key instead of the default 'id' for route model binding
     public function getRouteKeyName() {
         return 'name';
+    }
+
+    /**
+     * Get all posts that belong to this category.
+     *
+     * Defines a one-to-many relationship with Post,
+     * indicating that a category can have multiple posts.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function posts() {
+        return $this->hasMany(Post::class);
     }
 }
