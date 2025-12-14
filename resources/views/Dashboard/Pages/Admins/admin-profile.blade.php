@@ -15,13 +15,10 @@
 						<!-- Avatar -->
 						<div class="me-0 me-md-4">
 							<div class="avatar avatar-xxl">
-								<img class="avatar-img rounded-circle"
-                                    @if ($admin->profile->avatar != null)
-                                    src="{{ asset('storage/dashboard/assets/images/avatar/' . $admin->profile->avatar) }}" 
-                                    @else
-                                    src="{{ asset('assets/images/avatar/default/' . ($admin->profile->gender == 'male' ? 'male.jpg' : ($admin->profile->gender == 'female' ? 'female.jpg' : 'default-avatar.png'))) }}"
-                                    @endif
-								alt="avatar" />
+                                <img
+                                src="{{ avatar_url($admin, 'dashboard') }}"
+                                class="rounded-circle avatar-img"
+                                alt="avatar">
 							</div>
 							<!-- Post count -->
 							<div class="text-center mt-n3 position-relative">

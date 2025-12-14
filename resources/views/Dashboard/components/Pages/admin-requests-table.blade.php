@@ -22,9 +22,12 @@
                     <td>
                         <div class="d-flex align-items-center position-relative">
                             <!-- Image -->
-                            <div class="avatar avatar-md">
-                                <img src="{{ asset('assets/images/avatar/default/' . ($admin->profile->gender == 'male' ? 'male.jpg' : ($admin->profile->gender == 'female' ? 'female.jpg' : 'default-avatar.png'))) }}" class="rounded-circle" alt="">
-                            </div>
+							<div class="avatar avatar-md">
+								<img
+								src="{{ avatar_url($admin, 'dashboard') }}"
+								class="rounded-circle"
+								alt="avatar">
+							</div>
                             <div class="mb-0 ms-2">
                                 <!-- Title -->
                                 <h6 class="mb-0"><a href="{{ route('admin.details', $admin) }}" class="stretched-link">{{ $admin->f_name." ".$admin->l_name }}</a></h6>

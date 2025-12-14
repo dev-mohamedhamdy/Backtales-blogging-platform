@@ -44,18 +44,10 @@
 								<ul class="avatar-group mb-0">
 									@foreach ($category->posts->unique('admin_id')->take(3) as $post)
 										<li class="avatar avatar-xs">
-											<img class="avatar-img rounded-circle"
-												@if ($post->admin->profile->avatar)
-													src="{{ asset('storage/dashboard/assets/images/avatar/'.$post->admin->profile->avatar) }}"
-												@else
-													src="{{ asset('assets/images/avatar/default/' .
-														($post->admin->profile->gender == 'male'
-															? 'male.jpg'
-															: ($post->admin->profile->gender == 'female'
-																? 'female.jpg'
-																: 'default-avatar.png'))) }}"
-												@endif
-												alt="avatar">
+											<img
+											src="{{ avatar_url($post->admin, 'dashboard') }}"
+											class="avatar-img rounded-circle"
+											alt="avatar">
 										</li>
 									@endforeach
 

@@ -45,7 +45,7 @@ Header START -->
 						</li>
 
 						<!-- Nav item 4 Post -->
-						<li class="nav-item"><a class="nav-link" href="dashboard-user-list.html"><i class="bi bi-people me-1"></i>Users</a></li>
+						<li class="nav-item"><a class="nav-link" href="{{ route('users.list') }}"><i class="bi bi-people me-1"></i>Users</a></li>
 
 						<!-- Nav item 5 Pages -->
 						<li class="nav-item dropdown">
@@ -168,15 +168,10 @@ Header START -->
 				<div class="nav-item ms-2 ms-md-3 dropdown d-flex" id="nav-admin-info">
 					<!-- Avatar -->
 					<button class="avatar avatar-sm p-0" id="profileDropdown" role="button" data-bs-auto-close="outside" data-bs-display="static" data-bs-toggle="dropdown" aria-expanded="false">
-						
-							<img class="avatar-img rounded-circle shadow" 
-								@if (Auth::guard('admin')->user()?->profile->avatar != null)
-								src="{{ asset('storage/dashboard/assets/images/avatar/' . Auth::guard('admin')->user()->profile->avatar) }}" 
-								@else
-								src="{{ asset('assets/images/avatar/default/' . (Auth::guard('admin')->user()?->profile->gender == 'male' ? 'male.jpg' : (Auth::guard('admin')->user()?->profile->gender == 'female' ? 'female.jpg' : 'default-avatar.png'))) }}"
-								@endif
+							<img
+							src="{{ avatar_url(Auth::guard('admin')->user() ?? null, 'dashboard') }}"
+							class="rounded-circle avatar-img shadow"
 							alt="avatar">
-						
 					</button>
 
 					<!-- Profile dropdown START -->
@@ -189,15 +184,10 @@ Header START -->
 										<a href="{{ route('admin.profile') }}">
 											<!-- Avatar -->
 											<div class="avatar me-3">
-												
-												<img class="avatar-img rounded-circle shadow" 
-													@if (Auth::guard('admin')->user()->profile->avatar != null)
-													src="{{ asset('storage/dashboard/assets/images/avatar/' . Auth::guard('admin')->user()->profile->avatar) }}" 
-													@else
-													src="{{ asset('assets/images/avatar/default/' . (Auth::guard('admin')->user()->profile->gender == 'male' ? 'male.jpg' : (Auth::guard('admin')->user()->profile->gender == 'female' ? 'female.jpg' : 'default-avatar.png'))) }}"
-													@endif
-												alt="avatar">
-												
+												<img
+												src="{{ avatar_url(Auth::guard('admin')->user() ?? null, 'dashboard') }}"
+												class="rounded-circle avatar-img shadow"
+												alt="avatar">	
 											</div>
 											<div>
 												

@@ -22,13 +22,10 @@
                                 <div class="d-flex align-items-center">
                                     <!-- Avatar -->
                                     <div class="avatar avatar-lg">
-                                        <img class="avatar-img rounded-circle border border-white border-3 shadow" 
-                                            @if ($admin->profile->avatar != null)
-                                            src="{{ asset('storage/dashboard/assets/images/avatar/' . $admin->profile->avatar) }}" 
-                                            @else
-                                            src="{{ asset('assets/images/avatar/default/' . ($admin->profile->gender == 'male' ? 'male.jpg' : ($admin->profile->gender == 'female' ? 'female.jpg' : 'default-avatar.png'))) }}"
-                                            @endif
-                                        alt="">
+										<img
+										src="{{ avatar_url($admin, 'dashboard') }}"
+										class="rounded-circle"
+										alt="avatar">
                                     </div>
                                     <!-- Info -->
                                     <div class="ms-3">

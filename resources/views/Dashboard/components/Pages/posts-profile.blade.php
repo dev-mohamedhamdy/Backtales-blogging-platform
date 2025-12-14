@@ -33,15 +33,10 @@
 						<div class="nav-link">
 							<div class="d-flex align-items-center position-relative">
 								<div class="avatar avatar-xs">
-									<img 
-										class="avatar-img rounded-circle" 
-										@if ($post->admin->profile->avatar != null)
-										src="{{ asset('storage/dashboard/assets/images/avatar/' . $post->admin->profile->avatar) }}" 
-										@else
-										src="{{ asset('assets/images/avatar/default/' . ($post->admin->profile->gender == 'male' ? 'male.jpg' : ($post->admin->profile->gender == 'female' ? 'female.jpg' : 'default-avatar.png'))) }}"
-										@endif 
-										alt="avatar"
-									>
+									<img
+									src="{{ avatar_url($post->admin, 'dashboard') }}"
+									class="rounded-circle avatar-img"
+									alt="avatar">
 								</div>
 								<span class="ms-3">by <a href="{{ route('admin.details', $post->admin) }}" class="stretched-link text-reset btn-link">{{ $post->admin->f_name.' '.$post->admin->l_name }}</a></span>
 							</div>

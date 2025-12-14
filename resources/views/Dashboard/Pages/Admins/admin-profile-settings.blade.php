@@ -15,13 +15,10 @@
 				<!-- Avatar -->
 				<div class="col-sm-12 col-md-auto text-center text-md-start">
 					<div class="avatar avatar-xxl mt-n5">
-					<img class="rounded-circle border border-white border-3 shadow"
-                        @if ($admin->profile->avatar != null)
-                        src="{{ asset('storage/dashboard/assets/images/avatar/' . $admin->profile->avatar) }}" 
-                        @else
-                        src="{{ asset('assets/images/avatar/default/' . ($admin->profile->gender == 'male' ? 'male.jpg' : ($admin->profile->gender == 'female' ? 'female.jpg' : 'default-avatar.png'))) }}"
-                        @endif
-                    alt="avatar">
+						<img
+							src="{{ avatar_url($admin, 'dashboard') }}"
+							class="rounded-circle border border-white border-3 shadow"
+						alt="avatar">
 					</div>
 				</div>
 				<!-- Profile info -->
@@ -71,13 +68,11 @@
                             </div>
                             <!-- Avatar preview -->
                             <div class="avatar avatar-xl avatar-img">
-                            <img id="profilePreview" class="avatar-img rounded-circle border border-white border-3 shadow"
-                                @if ($admin->profile->avatar != null)
-								src="{{ asset('storage/dashboard/assets/images/avatar/' . $admin->profile->avatar) }}" 
-								@else
-								src="{{ asset('assets/images/avatar/default/' . ($admin->profile->gender == 'male' ? 'male.jpg' : ($admin->profile->gender == 'female' ? 'female.jpg' : 'default-avatar.png'))) }}"
-								@endif
-                            alt="avatar">
+								<img
+								src="{{ avatar_url($admin, 'dashboard') }}"
+								class="avatar-img rounded-circle border border-white border-3 shadow"
+								id="profilePreview"
+								alt="avatar">
                             </div>
                         </div>
 

@@ -65,3 +65,40 @@ if (! function_exists('categories_levels')) {
         return $result; // return the final array
     }
 }
+
+if (! function_exists('avatar_url')) {
+
+    /**
+     * Get the avatar image URL for a given record.
+     *
+     * This helper checks if the record has a profile and a custom avatar.
+     * If an avatar exists, it returns the stored avatar path.
+     * Otherwise, it falls back to a default avatar based on gender,
+     * or a generic default image if gender is not defined.
+     *
+     * @param  mixed   $record  The model instance that may have a related profile
+     * @param  string  $driver  The storage driver/folder name (e.g. web, dashboard)
+     * @return string           The full URL to the avatar image
+     */
+    function avatar_url($record, $driver): string {
+        return trim(
+            // If the record has a profile and a custom avatar, use it
+            $record && $record->profile && $record->profile->avatar
+                ? asset('storage/' . $driver . '/assets/images/avatar/' . $record->profile->avatar)
+
+                // Otherwise, use a default avatar based on gender
+                : asset(
+                    'assets/images/avatar/default/' .
+                    (
+                        optional($record?->profile)->gender === 'male'
+                            ? 'male.jpg'          // Default avatar for male
+                            : (
+                                optional($record?->profile)->gender === 'female'
+                                    ? 'female.jpg' // Default avatar for female
+                                    : 'default-avatar.png' // Generic default avatar
+                            )
+                    )
+                )
+        );
+    }
+}

@@ -8,6 +8,7 @@ use App\Http\Controllers\Dashboard\Auth\SignOutController;
 use App\Http\Controllers\Dashboard\Auth\EmailVerificationController;
 use App\Http\Controllers\Dashboard\Categories\CategoriesController;
 use App\Http\Controllers\Dashboard\Posts\PostController;
+use App\Http\Controllers\Dashboard\Users\UsersController;
 
 // ===================== Routes for Authenticated Admins ===================== //
 Route::group(['middleware' => 'auth:admin'], function () {
@@ -95,6 +96,25 @@ Route::group(['middleware' => 'auth:admin'], function () {
                 });
             });
 
+            // Users routes
+            Route::controller(UsersController::class)->group(function () {
+
+                // Show users list
+                Route::get('/users', 'index')->name('users.list');
+
+                // User-related routes
+                Route::group(['prefix' => '/user', 'as' => 'user.'], function () {
+
+                    // Delete a user
+                    Route::delete('/destroy', 'destroy')->name('destroy');
+
+                    // Ban or unban a user
+                    Route::put('/update/status', 'updateStatus')->name('update.status');
+
+                    // Show user details
+                    Route::get('/{user}', 'user')->name('details');
+                });
+            });
         });
         
         // Access-restricted pages for suspended/block statuses
