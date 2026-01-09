@@ -26,28 +26,28 @@
 							<ul class="list-inline">
 
 								<li class="list-inline-item">
-									<i class="bi bi-geo-alt me-1"></i> {{ $user->profile->state }}
+									<i class="bi bi-geo-alt me-1"></i> {{ $user->profile?->state }}
 								</li>
 							</ul>
 							
 							<p class="my-2">
-								{{ $user->profile->personal_info }}
+								{{ $user->profile?->personal_info }}
 							</p>
 							<!-- Social icons -->
 							<ul class="nav justify-content-center justify-content-md-start">
-								@if ($user->profile->facebook_url)
+								@if ($user->profile?->facebook_url)
 								<li class="nav-item">
-									<a class="nav-link ps-0 pe-2 fs-5" href="{{ $user->profile->facebook_url }}"><i class="fab fa-facebook-square"></i></a>
+									<a class="nav-link ps-0 pe-2 fs-5" href="{{ $user->profile?->facebook_url }}"><i class="fab fa-facebook-square"></i></a>
 								</li>
 								@endif
-								@if ($user->profile->twitter_url)
+								@if ($user->profile?->twitter_url)
 								<li class="nav-item">
-									<a class="nav-link px-2 fs-5" href="{{ $user->profile->twitter_url }}"><i class="fab fa-twitter-square"></i></a>
+									<a class="nav-link px-2 fs-5" href="{{ $user->profile?->twitter_url }}"><i class="fab fa-twitter-square"></i></a>
 								</li>
 								@endif
-								@if ($user->profile->linkedin_url)
+								@if ($user->profile?->linkedin_url)
 								<li class="nav-item">
-									<a class="nav-link px-2 fs-5" href="{{ $user->profile->linkedin_url }}"><i class="fab fa-linkedin"></i></a>
+									<a class="nav-link px-2 fs-5" href="{{ $user->profile?->linkedin_url }}"><i class="fab fa-linkedin"></i></a>
 								</li>
 								@endif
 							</ul>

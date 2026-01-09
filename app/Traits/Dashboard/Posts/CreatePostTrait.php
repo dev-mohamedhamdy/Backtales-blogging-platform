@@ -24,6 +24,7 @@ trait CreatePostTrait {
             'content' => $request->body,                  // Main post content
             'image' => $imageName,                        // Image filename
             'status' => $request->boolean('status') ? 'live' : 'draft', // Convert boolean to status string
+            'show_in_header' => $request->boolean('show_in_header'), // Show post in header section
             'post_slug' => Str::slug($request->title['en'], '-'), // Generate slug from English title
             'admin_id' => Auth::guard('admin')->user()->id, // Assign the currently logged-in admin ID
             'category_id' =>  $request->category,         // Category ID selected for the post

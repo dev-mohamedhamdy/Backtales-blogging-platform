@@ -11,7 +11,5 @@
 
 @include('Dashboard.components.global-scripts')
 
-@yield('scripts')
-
 </body>
 </html>

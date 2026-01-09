@@ -101,4 +101,33 @@ if (! function_exists('avatar_url')) {
                 )
         );
     }
+
+// Check if the function 'number_short' does not already exist to avoid redeclaration errors
+if (!function_exists('number_short')) {
+
+    /**
+     * Convert a large number into a shortened format with suffixes.
+     *
+     * Examples:
+     *  - 1500 becomes "1.5k"
+     *  - 2000000 becomes "2M"
+     *
+     * @param int|float $num The number to shorten
+     * @return string|int Shortened number with suffix or original number if below 1000
+     */
+    function number_short($num) {
+        // If number is 1 million or more, divide by 1,000,000 and append 'M'
+        if ($num >= 1000000) {
+            return round($num / 1000000, 1) . 'M';
+        } 
+        // If number is 1 thousand or more, divide by 1,000 and append 'k'
+        elseif ($num >= 1000) {
+            return round($num / 1000, 1) . 'k';
+        }
+        // Return the original number if less than 1000
+        return $num;
+    }
+}
+
+
 }

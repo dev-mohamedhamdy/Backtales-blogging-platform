@@ -224,9 +224,14 @@
                       </div>
                       </div>
                       <!-- Checkbox -->
-                    <div class="mb-3 position-relative">
+                    <div class="mb-4 position-relative">
                       <input name="status" type="checkbox" checked class="form-check-input" id="exampleCheck1">
                       <label class="form-check-label" for="exampleCheck1">The post was published directly on the blog.</label>
+                    </div>
+                      <!-- Checkbox -->
+                    <div class="mb-3 position-relative">
+                      <input name="show_in_header" type="checkbox" class="form-check-input" id="exampleCheck2">
+                      <label class="form-check-label" for="exampleCheck2">View post in header slider.</label>
                     </div>
                     <!-- Create post button -->
                     <div class="col-md-12 text-start">

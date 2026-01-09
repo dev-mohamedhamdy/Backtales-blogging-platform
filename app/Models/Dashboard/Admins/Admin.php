@@ -89,4 +89,23 @@ class Admin extends Authenticatable implements MustVerifyEmail
     public function posts() {
         return $this->hasMany(Post::class);
     }
+
+    /**
+     * Scope a query to only include users who are part of the team.
+     *
+     * This assumes the model has a relationship named 'profile' and
+     * checks the 'show_in_team' column in the related profile table.
+     *
+     * Usage:
+     *  User::team()->get();
+     *
+     * @param \Illuminate\Database\Eloquent\Builder $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeTeam($query) {
+        // Filter users where their related profile has 'show_in_team' set to true
+        return $query->whereHas('profile', function ($q) {
+            $q->where('show_in_team', true);
+        });
+    }
 }

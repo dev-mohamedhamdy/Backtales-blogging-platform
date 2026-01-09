@@ -408,7 +408,7 @@ var e = {
     // START: 06 Sticky Bar
     stickyBar: function () {
         var sb = e.select('[data-sticky]');
-        if (e.isVariableDefined(sb) && typeof Sticky !== 'undefined') {
+        if (e.isVariableDefined(sb)) {
             var sticky = new Sticky('[data-sticky]');
         }
     },
@@ -499,17 +499,13 @@ var e = {
 
     // START: 12 GLightbox
     lightBox: function () {
-        if (typeof GLightbox !== 'undefined') {
-            var light = e.select('[data-glightbox]');
-            if (e.isVariableDefined(light)) {
-                var lb = GLightbox({
-                    selector: '*[data-glightbox]',
-                    openEffect: 'fade',
-                    closeEffect: 'fade'
-                });
-            }
-        } else {
-            console.warn('GLightbox is not loaded. Skipping lightbox initialization.');
+        var light = e.select('[data-glightbox]');
+        if (e.isVariableDefined(light)) {
+            var lb = GLightbox({
+                selector: '*[data-glightbox]',
+                openEffect: 'fade',
+                closeEffect: 'fade'
+            });
         }
     },
     // END: GLightbox

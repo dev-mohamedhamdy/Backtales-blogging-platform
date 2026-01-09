@@ -44,6 +44,7 @@ trait UpdatePostTrait {
             'content' => $request->body, // Main content
             'image' => $request->hasFile('image') ? $newImageName : $post->image, // Use new image if uploaded
             'status' => $request->boolean('status') ? 'live' : 'draft', // Convert boolean to status
+            'show_in_header' => $request->boolean('show_in_header'), // Show post in header sectio
             'post_slug' => Str::slug($request->title['en'], '-'), // Generate slug from English title
             'category_id' => $request->category, // Update category
         ]);

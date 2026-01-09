@@ -1,0 +1,204 @@
+@extends('Dashboard.layout')
+@section('main')
+<!-- **************** MAIN CONTENT START **************** -->
+<main>
+	<!-- ======================= Main contain START -->
+	<section class="py-4">
+		<div class="container">
+			<div class="row g-4">
+
+				<div class="col-12">
+					<!-- Counter START -->
+					<div class="row g-4">
+						
+						<!-- Counter item -->
+						<div class="col-sm-6 col-lg-3">
+							<div class="card card-body border p-3">
+								<div class="d-flex align-items-center">
+									<!-- Icon -->
+									<div class="icon-xl fs-1 bg-success bg-opacity-10 rounded-3 text-success">
+										<i class="bi bi-eye"></i>
+									</div>
+									<!-- Content -->
+									<div class="ms-3">
+										<h3>{{ number_short($totalPostViews) }}</h3>
+										<h6 class="mb-0">Post views</h6>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<!-- Counter item -->
+						<div class="col-sm-6 col-lg-3">
+							<div class="card card-body border p-3">
+								<div class="d-flex align-items-center">
+									<!-- Icon -->
+									<div class="icon-xl fs-1 bg-primary bg-opacity-10 rounded-3 text-primary">
+										<i class="bi bi-file-earmark-text-fill"></i>
+									</div>
+									<!-- Content -->
+									<div class="ms-3">
+										<h3>{{ number_short($totalPosts) }}</h3>
+										<h6 class="mb-0">Posts</h6>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<!-- Counter item -->
+						<div class="col-sm-6 col-lg-3">
+							<div class="card card-body border p-3">
+								<div class="d-flex align-items-center">
+									<!-- Icon -->
+									<div class="icon-xl fs-1 bg-danger bg-opacity-10 rounded-3 text-danger">
+										<i class="bi bi-suit-heart-fill"></i>
+									</div>
+									<!-- Content -->
+									<div class="ms-3">
+										<h3>{{ number_short($totalPostLikes) }}</h3>
+										<h6 class="mb-0">Likes</h6>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<!-- Counter item -->
+						<div class="col-sm-6 col-lg-3">
+							<div class="card card-body border p-3">
+								<div class="d-flex align-items-center">
+									<!-- Icon -->
+									<div class="icon-xl fs-1 bg-info bg-opacity-10 rounded-3 text-info">
+										<i class="bi bi-people-fill"></i>
+									</div>
+									<!-- Content -->
+									<div class="ms-3">
+										<h3>{{ number_short($totalUsers) }}</h3>
+										<h6 class="mb-0">Users</h6>
+									</div>
+								</div>
+							</div>
+						</div>
+
+					</div>
+					<!-- Counter END -->
+				</div>
+
+				<div class="col-xl-12">
+					<!-- Chart START -->
+					<div class="card border h-100">
+
+						<!-- Card header -->
+						<div class="card-header p-3 border-bottom">
+							<h5 class="card-header-title mb-0">Traffic stats</h5>
+						</div>
+						<!-- Card body -->
+						<div class="card-body">
+							<!-- Apex chart -->
+							<div id="apexChartTrafficStats" class="mt-2"
+								stats='{{ json_encode(array_values($usersPerMonth)) }}'
+								months='{{ json_encode(array_keys($usersPerMonth)) }}'>
+							</div>
+						</div>
+					</div>
+					<!-- Chart END -->
+				</div>
+
+				<div class="col-md-6 col-xxl-4">
+					<!-- Latest blog START -->
+					<div class="card border h-100">
+						<!-- Card header -->
+						<div class="card-header border-bottom p-3">
+							<h5 class="card-header-title mb-0">Latest post</h5>
+						</div>
+
+						<!-- Card body START -->
+						<div class="card-body p-3">
+
+							<div class="row">
+								@foreach ($latestPosts as $post)
+								<!-- Blog item -->
+								<div class="col-12">
+									<div class="d-flex align-items-center position-relative">
+										<img class="w-60 rounded" src="{{ asset('storage/dashboard/assets/images/posts/'.$post->image) }}" alt="product">
+										<div class="ms-3">
+											<a href="{{ route('post.single', $post) }}" class="h6 stretched-link">{{ $post->title }}</a>
+											<p class="small mb-0">{{ date("d M Y", strtotime($post->created_at->toDateString())) }}</p>
+										</div>
+									</div>
+								</div>
+								<!-- Divider -->
+								<hr class="my-3">
+								@endforeach
+
+							</div>
+						</div>
+						<!-- Card body END -->
+
+						<!-- Card footer -->
+						<div class="card-footer border-top text-center p-3">
+							<a href="{{ route('post.list') }}">View all Posts</a>
+						</div>
+
+					</div>
+					<!-- Latest blog END -->
+				</div>
+
+				<div class="col-md-6 col-xxl-4">
+					<!-- Recent comment START -->
+					<div class="card border h-100">
+						<!-- Card header -->
+						<div class="card-header border-bottom p-3">
+							<h5 class="card-header-title mb-0">Highest Rated Comments</h5>
+						</div>
+
+						<!-- Card body START -->
+						<div class="card-body p-3">
+
+							<div class="row">
+								@foreach ($highestRatedComments as $user)
+								<!-- Comment item -->
+								<div class="col-12">
+									<div class="d-flex align-items-center position-relative">
+										<!-- Avatar -->
+										<div class="avatar avatar-lg flex-shrink-0">
+											<img class="avatar-img rounded-2" src="{{ avatar_url($user, 'web') }}" alt="avatar">
+										</div>
+										<!-- Info -->
+										<div class="ms-3">
+											<p class="mb-1"> <a class="h6 fw-normal" href="#"> Supposing so be resolving breakfast am or perfectly.. </a></p>
+											<div class="d-flex justify-content-between">
+												<span class="">by <a href="{{ route('user.details', $user) }}" class="text-reset btn-link">{{ $user->f_name.' '.$user->l_name }}</a></span>
+											</div>
+										</div>
+									</div>
+								</div>
+								<!-- Divider -->
+								<hr class="my-3">
+								@endforeach
+							</div>
+						</div>
+						<!-- Card body END -->
+					</div>
+					<!-- Recent comment END -->
+				</div>
+			</div>
+		</div>
+	</section>
+	<!-- ======================= Main contain END -->
+</main>
+<!-- **************** MAIN CONTENT END **************** -->
+@endsection
+
+
+@section('scripts')
+    <!-- =======================
+    JS libraries, plugins and custom scripts -->
+    <!-- Bootstrap JS -->
+    <!-- Vendors -->
+	@section('first-scripts')
+    	<script src="{{ asset('assets/vendor/bootstrap/dist/js/bootstrap.bundle.min.js') }}"></script>
+		<script src="{{ asset('assets/vendor/apexcharts/js/apexcharts.min.js') }}"></script>
+		<script src="{{ asset('assets/vendor/overlay-scrollbar/js/OverlayScrollbars.min.js') }}"></script>
+	@endsection
+@endsection
+

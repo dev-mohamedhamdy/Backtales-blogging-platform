@@ -22,8 +22,9 @@ Header START -->
 
 						<!-- Nav item 1 Pages -->
 						<li class="nav-item dropdown">
-							<a class="nav-link dropdown-toggle" href="#" id="pagesMenu" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="bi bi-shield-lock me-1"></i>Admins</a>
+							<a class="nav-link dropdown-toggle" href="#" id="pagesMenu" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="bi bi-shield-lock me-1"></i>Management</a>
 							<ul class="dropdown-menu" aria-labelledby="pagesMenu">
+								<li> <a class="dropdown-item" href="{{ route('dashboard') }}">Dashboard</a></li>
 								<li> <a class="dropdown-item" href="{{ route('admin.list') }}">Admin List</a></li>
 								@if (auth()->guard('admin')->user()->role == "owner")
 									<li> <a class="dropdown-item" href="{{ route('admin.requests') }}">Admins Requests</a></li>
@@ -49,12 +50,12 @@ Header START -->
 
 						<!-- Nav item 5 Pages -->
 						<li class="nav-item dropdown">
-							<a class="nav-link dropdown-toggle" href="#" id="pagesMenu" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="bi bi-globe2 me-1"></i>Manage Pages</a>
+							<a class="nav-link dropdown-toggle" href="#" id="pagesMenu" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="bi bi-globe2 me-1"></i>Website Pages</a>
 							<ul class="dropdown-menu" aria-labelledby="pagesMenu">
-								<li> <a class="dropdown-item" href="dashboard-author-list.html">Home</a></li>
-								<li> <a class="dropdown-item" href="dashboard-author-single.html">Contact</a></li>
-								<li> <a class="dropdown-item" href="dashboard-edit-profile.html">About</a></li>
-								<li> <a class="dropdown-item" href="dashboard-reviews.html">Website Info</a></li>
+								<li> <a class="dropdown-item" href="{{ route('setting.home') }}">Home</a></li>
+								<li> <a class="dropdown-item" href="{{ route('setting.contact') }}">Contact</a></li>
+								<li> <a class="dropdown-item" href="{{ route('setting.about') }}">About</a></li>
+								<li> <a class="dropdown-item" href="{{ route('setting.web') }}">Website Info</a></li>
 							</ul>
 						</li>
 					</ul>

@@ -1,11 +1,5 @@
-
-
 // image Input  
-document.addEventListener("DOMContentLoaded", function () {
-  const triggerBtn = document.getElementById('trigger-upload');
-  const imageInput = document.getElementById('image-input');
-  const previewImg = document.getElementById('preview-img');
-
+function viewImage(triggerBtn, imageInput, previewImg){
   triggerBtn.addEventListener('click', function (e) {
     e.preventDefault();
     imageInput.click();
@@ -23,6 +17,20 @@ document.addEventListener("DOMContentLoaded", function () {
       reader.readAsDataURL(file);
     }
   });
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  viewImage(
+    document.getElementById('trigger-upload'),
+    document.getElementById('image-input'),
+    document.getElementById('preview-img')
+  );
+
+  viewImage(
+    document.getElementById('trigger-upload-light'),
+    document.getElementById('image-input-light'),
+    document.getElementById('preview-img-light')
+  );
 });
 
 // checkbox social media

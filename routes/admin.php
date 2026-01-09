@@ -1,14 +1,20 @@
 <?php
 
-use App\Http\Controllers\Dashboard\Admins\AdminAccessController;
-use App\Http\Controllers\Dashboard\Admins\AdminController;
-use App\Http\Controllers\Dashboard\Admins\AdminProfileController;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Dashboard\Auth\SignOutController;
-use App\Http\Controllers\Dashboard\Auth\EmailVerificationController;
-use App\Http\Controllers\Dashboard\Categories\CategoriesController;
 use App\Http\Controllers\Dashboard\Posts\PostController;
 use App\Http\Controllers\Dashboard\Users\UsersController;
+use App\Http\Controllers\Dashboard\Admins\AdminController;
+use App\Http\Controllers\Dashboard\Auth\SignOutController;
+use App\Http\Controllers\Dashboard\Admins\AdminAccessController;
+use App\Http\Controllers\Dashboard\Admins\AdminProfileController;
+use App\Http\Controllers\Dashboard\Settings\HomeSettingController;
+use App\Http\Controllers\Dashboard\Categories\CategoriesController;
+use App\Http\Controllers\Dashboard\Auth\EmailVerificationController;
+use App\Http\Controllers\Dashboard\Main\Dashboard;
+use App\Http\Controllers\Dashboard\Settings\AboutSettingController;
+use App\Http\Controllers\Dashboard\Settings\ContactSettingController;
+use App\Http\Controllers\Dashboard\Settings\webSettingController;
 
 // ===================== Routes for Authenticated Admins ===================== //
 Route::group(['middleware' => 'auth:admin'], function () {
@@ -115,6 +121,36 @@ Route::group(['middleware' => 'auth:admin'], function () {
                     Route::get('/{user}', 'user')->name('details');
                 });
             });
+
+            // Settings routes
+            Route::group(['prefix'=>'settings', 'as'=>'setting.'], function(){
+                // Home Page Settings
+                // GET: Show the home page settings form
+                Route::get('/home', [HomeSettingController::class, 'index'])->name('home');
+                // POST: Update the home page settings
+                Route::post('/home/store', [HomeSettingController::class, 'update_setting'])->name('home.store');
+
+                // Contact Page Settings
+                // GET: Show the contact page settings form
+                Route::get('/contact', [ContactSettingController::class, 'index'])->name('contact');
+                // POST: Update the contact page settings
+                Route::post('/contact/store', [ContactSettingController::class, 'update_setting'])->name('contact.store');
+
+                // About Page Settings
+                // GET: Show the about page settings form
+                Route::get('/about', [AboutSettingController::class, 'index'])->name('about');
+                // POST: Update the about page settings
+                Route::post('/about/store', [AboutSettingController::class, 'update_setting'])->name('about.store');
+
+                // Website Global Settings
+                // GET: Show the website settings form
+                Route::get('/website', [WebSettingController::class, 'index'])->name('web');
+                // POST: Update the website global settings
+                Route::post('/website/store', [WebSettingController::class, 'update_setting'])->name('web.store');
+            });
+
+            // Dashboard route
+            Route::get('/', [Dashboard::class, 'index'])->name('dashboard');
         });
         
         // Access-restricted pages for suspended/block statuses
