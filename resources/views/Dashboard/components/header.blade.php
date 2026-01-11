@@ -5,7 +5,7 @@ Header START -->
 	<nav class="navbar navbar-expand-xl">
 		<div class="container">
 			<!-- Logo START -->
-			<a class="navbar-brand me-3" href="index.html">
+			<a class="navbar-brand me-3" href="{{ route('dashboard') }}">
 				<img class="navbar-brand-item light-mode-item" src="{{ asset('assets/images/logo.svg') }}" alt="logo">			
 				<img class="navbar-brand-item dark-mode-item" src="{{ asset('assets/images/logo-light.svg') }}" alt="logo">			
 			</a>
@@ -62,12 +62,33 @@ Header START -->
 					
 					<!-- Search dropdown START -->
 					<div class="nav my-3 my-xl-0 px-4 px-lg-1 flex-nowrap align-items-center">
-						<div class="nav-item w-100">
-							<form class="position-relative">
-								<input class="form-control pe-5 bg-transparent" type="search" placeholder="Search" aria-label="Search">
-								<button class="btn bg-transparent border-0 px-2 py-0 position-absolute top-50 end-0 translate-middle-y" type="submit"><i class="fas fa-search fs-6 "></i></button>
-							</form>
-						</div>
+						<div class="nav-item w-100 position-relative">
+						<form class="position-relative" action="{{ route('search.result') }}" method="GET">
+							<input 
+								class="form-control pe-5 bg-transparent" 
+								type="search" 
+								name="search"
+								autocomplete="off"
+								placeholder="Search" 
+								aria-label="Search"
+								data-route="{{ route('search.bar') }}"
+								data-csrf="{{ csrf_token() }}"
+								id="general-search"
+								value="{{ $_GET['search'] ?? null }}"
+							>
+							<button 
+								class="btn bg-transparent border-0 py-0 position-absolute top-50 end-0 translate-middle-y" 
+								type="submit"
+							>
+								<i class="fas fa-search fs-6"></i>
+							</button>
+						</form>
+
+						<ul class="list-group position-absolute w-100 mt-1 shadow-sm search-results z-50 bg-blur">
+							{{-- ajax --}}
+						</ul>
+					</div>
+
 					</div>
 					<!-- Search dropdown END -->
 				</div>

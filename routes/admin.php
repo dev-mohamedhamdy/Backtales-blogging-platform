@@ -12,9 +12,11 @@ use App\Http\Controllers\Dashboard\Settings\HomeSettingController;
 use App\Http\Controllers\Dashboard\Categories\CategoriesController;
 use App\Http\Controllers\Dashboard\Auth\EmailVerificationController;
 use App\Http\Controllers\Dashboard\Main\Dashboard;
+use App\Http\Controllers\Dashboard\Main\SearchController;
 use App\Http\Controllers\Dashboard\Settings\AboutSettingController;
 use App\Http\Controllers\Dashboard\Settings\ContactSettingController;
 use App\Http\Controllers\Dashboard\Settings\webSettingController;
+use ProtoneMedia\LaravelCrossEloquentSearch\Search;
 
 // ===================== Routes for Authenticated Admins ===================== //
 Route::group(['middleware' => 'auth:admin'], function () {
@@ -151,6 +153,13 @@ Route::group(['middleware' => 'auth:admin'], function () {
 
             // Dashboard route
             Route::get('/', [Dashboard::class, 'index'])->name('dashboard');
+
+            // Search routes
+            // Displays the main search results page after submitting a search query
+            Route::get('/search/result', [SearchController::class, 'searchResult'])->name('search.result');
+
+            // Handles live search requests from the search bar (AJAX), returns partial HTML
+            Route::post('/search/bar', [SearchController::class, 'searchBar'])->name('search.bar');
         });
         
         // Access-restricted pages for suspended/block statuses

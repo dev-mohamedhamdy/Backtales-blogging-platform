@@ -781,6 +781,26 @@ document.querySelectorAll('.toggle-password').forEach(button => {
 });
 
 
+let generalSearch = document.getElementById('general-search');
+if(generalSearch){
+    generalSearch.oninput = function(){        
+        $.ajax({
+            type: 'POST',
+            url: $(this).attr('data-route'),
+            data: {
+                _token: $(this).attr('data-csrf'),
+                search: this.value
+            },
+            success: function(response){                
+                $('.search-results').html(response);
+            },
+            error: function(Xhr){
+                console.log(Xhr);
+            }
+        });
+    }
+}
+
 
 
 

@@ -19,7 +19,6 @@ Footer START -->
               {{ request()->segment(1) == 'en' ? "English" : "العربية" }}
             </a>
             <ul class="dropdown-menu min-w-auto" aria-labelledby="languageSwitcher">
-              <ul>
                 @foreach(LaravelLocalization::getSupportedLocales() as $localeCode => $properties)
                     <li>
                         <a rel="alternate" class="dropdown-item" hreflang="{{ $localeCode }}" href="{{ LaravelLocalization::getLocalizedURL($localeCode, null, [], true) }}">
