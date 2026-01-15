@@ -25,11 +25,13 @@ class AdminStatusMiddleware {
 
         // Block access for pages that should not be accessed by non-suspended admins
         if($check == 'block'){
-            if(Auth::guard('admin')->user()->status != 'suspended'){
+            $admin = Auth::guard('admin')->user();
+            if($admin->status != 'suspended'){
                 // If coming from suspended or verification notice pages, redirect to admin list
                 // Otherwise, go back to previous page
                 return url()->previous() == route('admin.suspended') || url()->previous() == route('admin.verification.notice')
-                    ? redirect()->route('admin.list')
+                    // Redirect the admin based on their role
+                    ? ($admin->role == 'owner'? redirect()->route('dashboard') : ($admin->role == 'admin'? redirect()->route('admin.list') : redirect()->route('post.list')))
                     : redirect()->back();
             }
         }

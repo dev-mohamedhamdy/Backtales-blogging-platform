@@ -39,7 +39,7 @@ class SignInController extends Controller
             // The email will be sent after a 10-second delay
             SendEmailJob::dispatch($admin, new LoginNotification($admin))->delay(now()->addSeconds(10));
         }
-
-        return redirect()->route('admin.list');
+        // Redirect the admin based on their role
+        return $admin->role == 'owner'? redirect()->route('dashboard') : ($admin->role == 'admin'? redirect()->route('admin.list') : redirect()->route('post.list') );
     }
 }

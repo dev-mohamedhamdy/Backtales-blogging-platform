@@ -5,7 +5,18 @@ Header START -->
 	<nav class="navbar navbar-expand-xl">
 		<div class="container">
 			<!-- Logo START -->
-			<a class="navbar-brand me-3" href="{{ route('dashboard') }}">
+			<a class="navbar-brand me-3" 
+			@if (auth()->guard('admin')->user()->can('owner.access'))
+				href="{{ route('dashboard') }}"
+			@endif
+			@if (auth()->guard('admin')->user()->can('admin.access'))
+				href="{{ route('admin.list') }}"
+			@endif
+			@if (! auth()->guard('admin')->user()->can('admin.access'))
+				href="{{ route('post.list') }}"
+			@endif
+			
+			>
 				<img class="navbar-brand-item light-mode-item" src="{{ asset('assets/images/logo.svg') }}" alt="logo">			
 				<img class="navbar-brand-item dark-mode-item" src="{{ asset('assets/images/logo-light.svg') }}" alt="logo">			
 			</a>
@@ -18,15 +29,30 @@ Header START -->
 
 				<!-- Main navbar START -->
 				<div class="collapse navbar-collapse" id="navbarCollapse">
-					<ul class="navbar-nav navbar-nav-scroll mx-auto">
+					@if (! auth()->guard('admin')->user()->can('admin.access'))	
+						<ul class="navbar-nav navbar-nav-scroll mx-auto">
+							<!-- Nav item 2 Post -->
+							<li class="nav-item">
+								<a class="nav-link" href="{{ route('post.list') }}">Post List</a> </li>
+							</li>
+							<!-- Nav item 2 Post -->
+							<li class="nav-item">
+								<a class="nav-link" href="{{ route('categories') }}">Post Categories</a> </li>
+							</li>
+						</ul>
+					@endif
 
+					@if (auth()->guard('admin')->user()->can('admin.access'))	
+					<ul class="navbar-nav navbar-nav-scroll mx-auto">
 						<!-- Nav item 1 Pages -->
 						<li class="nav-item dropdown">
 							<a class="nav-link dropdown-toggle" href="#" id="pagesMenu" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="bi bi-shield-lock me-1"></i>Management</a>
 							<ul class="dropdown-menu" aria-labelledby="pagesMenu">
-								<li> <a class="dropdown-item" href="{{ route('dashboard') }}">Dashboard</a></li>
+								@if (auth()->guard('admin')->user()->can('owner.access'))
+									<li> <a class="dropdown-item" href="{{ route('dashboard') }}">Dashboard</a></li>
+								@endif
 								<li> <a class="dropdown-item" href="{{ route('admin.list') }}">Admin List</a></li>
-								@if (auth()->guard('admin')->user()->role == "owner")
+								@if (auth()->guard('admin')->user()->can('owner.access'))
 									<li> <a class="dropdown-item" href="{{ route('admin.requests') }}">Admins Requests</a></li>
 								@endif
 								<li> <a class="dropdown-item" href="{{ route('admin.add') }}">Add New Admin</a></li>
@@ -49,6 +75,7 @@ Header START -->
 						<li class="nav-item"><a class="nav-link" href="{{ route('users.list') }}"><i class="bi bi-people me-1"></i>Users</a></li>
 
 						<!-- Nav item 5 Pages -->
+						@if (auth()->guard('admin')->user()->can('owner.access'))	
 						<li class="nav-item dropdown">
 							<a class="nav-link dropdown-toggle" href="#" id="pagesMenu" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="bi bi-globe2 me-1"></i>Website Pages</a>
 							<ul class="dropdown-menu" aria-labelledby="pagesMenu">
@@ -58,8 +85,9 @@ Header START -->
 								<li> <a class="dropdown-item" href="{{ route('setting.web') }}">Website Info</a></li>
 							</ul>
 						</li>
+						@endif
 					</ul>
-					
+					@endif
 					<!-- Search dropdown START -->
 					<div class="nav my-3 my-xl-0 px-4 px-lg-1 flex-nowrap align-items-center">
 						<div class="nav-item w-100 position-relative">

@@ -56,7 +56,7 @@
                     <!-- Email -->
                     <div class="mb-3">
                       <label class="form-label">Email</label>
-                      <input  value="{{ old('email') ?? $admin->email  }}" name="email" class="form-control" type="text" placeholder="example@gmail.com" @readonly(Auth::guard('admin')->user()->role != "owner")> 
+                      <input  value="{{ old('email') ?? $admin->email  }}" name="email" class="form-control" type="text" placeholder="example@gmail.com" @readonly(! auth()->guard('admin')->user()->can('owner.access'))> 
                       @error('email')                                    
                           <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">
                               {{ $message }}
@@ -65,16 +65,14 @@
                     </div>
 
                     <!-- Role -->
-                    @if (Auth::guard('admin')->user()->role == "owner")    
+                    @if (auth()->guard('admin')->user()->can('owner.access') && $admin->role != 'owner')    
                     <div class="mb-3 position-relative">
                       <div class="mb-3">
                         <label class="form-label">Role</label>
-                        <select class="form-select roles" aria-label="Default select example" name="role" {{ Auth::guard('admin')->user()->role != "owner" || $admin->role == "owner" ? "hidden":"" }}>
+                        <select class="form-select roles" aria-label="Default select example" name="role">
                           <option value="0" @selected(old('role', array_search($admin->role, config('admins.role')) ) == 0)>Writer</option>
-                          <option value="1" @selected(old('role', array_search($admin->role, config('admins.role')) ) == 1)>Administrator</option>
-                          @if (!has_owner() || auth()->guard('admin')->user()->role == 'owner')
-                            <option value="2" @selected(old('role', array_search($admin->role, config('admins.role')) ) == 2)>Owner</option>
-                          @endif
+                          <option value="1" @selected(old('role', array_search($admin->role, config('admins.role')) ) == 1)>Administrator</option>                            
+                          <option value="2" @selected(old('role', array_search($admin->role, config('admins.role')) ) == 2)>Owner</option>
                         </select>
                         @error('role')                                    
                             <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">

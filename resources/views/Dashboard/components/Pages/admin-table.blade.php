@@ -58,8 +58,7 @@
                             
                                     <button class="btn btn-light btn-round mb-0"
                                         data-bs-toggle="modal" 
-                                        @disabled(auth()->guard('admin')->user()->role != 'owner') 
-                                        @disabled($admin->role == 'owner') 
+                                        @disabled(! auth()->guard('admin')->user()->can('owner.access') || $admin->role == 'owner') 
                                         data-bs-target="#generalModal" 
                                         data-x-id="{{ $admin->id }}" 
                                         data-x-name="{{ $admin->f_name." ".$admin->l_name }}"
@@ -73,7 +72,7 @@
                                     </button>
 
                                     <label class="switch">
-                                    <input type="checkbox" id="update_status" data-x-id={{ $admin->id }} @checked($admin->status == 'active') @disabled($admin->role == 'owner' || auth()->guard('admin')->user()->role != 'owner') >
+                                    <input type="checkbox" id="update_status" data-x-id={{ $admin->id }} @checked($admin->status == 'active') @disabled(! auth()->guard('admin')->user()->can('owner.access') || $admin->role == 'owner') >
                                     <span class="slider"></span>
                                     </label>
                                 </div>

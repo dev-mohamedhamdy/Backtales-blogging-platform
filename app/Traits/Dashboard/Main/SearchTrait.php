@@ -2,10 +2,12 @@
 
 namespace App\Traits\Dashboard\Main;
 
-use App\Models\Dashboard\Admins\Admin;
-use App\Models\Dashboard\Categories\Category;
 use App\Models\Dashboard\Posts\Post;
 use App\Models\Dashboard\Users\User;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
+use App\Models\Dashboard\Admins\Admin;
+use App\Models\Dashboard\Categories\Category;
 
 trait SearchTrait {
     /**
@@ -31,18 +33,24 @@ trait SearchTrait {
         $keywordLike = "%{$request->search}%";
 
         // 1) Search in admins table
-        $admins = Admin::whereRaw("CONCAT(f_name,' ',l_name) LIKE ?", [$keywordLike])
-            ->orWhere('f_name', 'LIKE', $keywordLike)
-            ->orWhere('l_name', 'LIKE', $keywordLike)
-            ->orWhere('email', 'LIKE', $keywordLike)
-            ->get();
-
+        $users = collect();
         // 2) Search in users table
-        $users = User::whereRaw("CONCAT(f_name,' ',l_name) LIKE ?", [$keywordLike])
-            ->orWhere('email', 'LIKE', $keywordLike)
-            ->orWhere('f_name', 'LIKE', $keywordLike)
-            ->orWhere('l_name', 'LIKE', $keywordLike)
-            ->get();
+        $admins = collect();
+
+        // Allow searching admins and users only if the admin has admin-level access
+        if (Gate::forUser(Auth::guard('admin')->user())->allows('admin.access')) {
+            $admins = Admin::whereRaw("CONCAT(f_name,' ',l_name) LIKE ?", [$keywordLike])
+                ->orWhere('f_name', 'LIKE', $keywordLike)
+                ->orWhere('l_name', 'LIKE', $keywordLike)
+                ->orWhere('email', 'LIKE', $keywordLike)
+                ->get();
+
+            $users = User::whereRaw("CONCAT(f_name,' ',l_name) LIKE ?", [$keywordLike])
+                ->orWhere('email', 'LIKE', $keywordLike)
+                ->orWhere('f_name', 'LIKE', $keywordLike)
+                ->orWhere('l_name', 'LIKE', $keywordLike)
+                ->get();
+        }
 
         // 3) Search in categories table
         $categories = Category::where('name', 'LIKE', $keywordLike)->get();

@@ -40,8 +40,8 @@ trait EmailVerificationTrait {
             $this->admin->update(['email_verified_at' => now()]);                           // Mark email as verified
             $this->admin->securityCodes()->where('type','email_verification')->delete();    // Delete the used email verification code
             $this->authMailService->endSession();                                           // Clear session flag
-
-            return redirect()->route('admin.list'); // Redirect to admin list
+        // Redirect the admin based on their role
+        return $this->admin->role == 'owner'? redirect()->route('dashboard') : ($this->admin->role == 'admin'? redirect()->route('admin.list') : redirect()->route('post.list') );
         }
     }
 }

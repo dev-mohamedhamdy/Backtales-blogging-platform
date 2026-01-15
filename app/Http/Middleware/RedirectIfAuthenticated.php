@@ -12,11 +12,12 @@ class RedirectIfAuthenticated
     public function handle(Request $request, Closure $next, ...$guards): Response
     {
         $guards = empty($guards) ? [null] : $guards;
-
+        $admin = Auth::guard('admin')->user();
         foreach ($guards as $guard) {
             if (Auth::guard($guard)->check()) {
                 return match ($guard) {
-                    'admin' => redirect()->route("admin.list"),
+                    // Redirect the admin based on their role
+                    'admin' => $admin->role == 'owner'? redirect()->route('dashboard') : ($admin->role == 'admin'? redirect()->route('admin.list') : redirect()->route('post.list') ),
                     'web'   => redirect('/home'),
                     default => redirect('/'),
                 };

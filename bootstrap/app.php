@@ -50,7 +50,6 @@ return Application::configure(basePath: dirname(__DIR__))
             'guest'  => \App\Http\Middleware\RedirectIfAuthenticated::class,
             'verified'  => \App\Http\Middleware\EnsureEmailIsVerified::class,
             'email.not.verified'  => \App\Http\Middleware\Dashboard\Auth\EnsureEmailNotVerified::class,
-            'owner.access.request'  => \App\Http\Middleware\Dashboard\Admins\OwnerAccessRequestMiddleware::class,
             'admin.status'  => \App\Http\Middleware\Dashboard\Admins\AdminStatusMiddleware::class,
             'admin.management'  => \App\Http\Middleware\Dashboard\Admins\AdminManagementMiddleware::class,
             /**** OTHER MIDDLEWARE ALIASES ****/
@@ -60,7 +59,6 @@ return Application::configure(basePath: dirname(__DIR__))
             'localeCookieRedirect'    => \Mcamara\LaravelLocalization\Middleware\LocaleCookieRedirect::class,
             'localeViewPath'          => \Mcamara\LaravelLocalization\Middleware\LaravelLocalizationViewPath::class,
             /**** OTHER MIDDLEWARE ALIASES END ****/
-            'can.update.post' => \App\Http\Middleware\Dashboard\Posts\AuthorizePostUpdate::class,
         ]);
     })
 

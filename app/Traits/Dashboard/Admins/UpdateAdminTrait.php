@@ -106,7 +106,7 @@ trait UpdateAdminTrait {
                 'email_verified_at' => $oldRequest->email != $admin->email ? null : $admin->email_verified_at,
             ]) &&
             $admin?->profile()?->update([
-                'gender' => config('admins.gender.' . $oldRequest->gender),
+                'gender' => config('admins.gender.' . $oldRequest?->gender),
                 'show_in_team' => property_exists($oldRequest, 'show_in_team'),
             ]);
     

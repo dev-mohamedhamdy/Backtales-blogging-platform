@@ -235,6 +235,10 @@
                           @enderror
                       </div>
                       </div>
+                      <!-- admin id hidden -->
+                    <div class="mb-4 position-relative">
+                      <input name="admin_id" value="{{ $post->admin->id }}" type="hidden" >
+                    </div>
                       <!-- Checkbox -->
                     <div class="mb-4 position-relative">
                       <input name="status" type="checkbox" @checked(! empty(old()) ? old('status') != null : $post->status == 'live') class="form-check-input" id="exampleCheck1">

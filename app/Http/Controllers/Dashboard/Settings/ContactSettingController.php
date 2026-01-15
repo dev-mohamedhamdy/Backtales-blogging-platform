@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Dashboard\Settings;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Dashboard\Settings\ContactSettingRequest;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 use App\Models\Dashboard\Settings\ContactSetting;
 use App\Traits\Dashboard\Settings\ContactSettingTrait;
+use App\Http\Requests\Dashboard\Settings\ContactSettingRequest;
 
 /**
  * Controller responsible for handling Contact settings in the Dashboard.
@@ -24,6 +26,10 @@ class ContactSettingController extends Controller {
      * @return \Illuminate\View\View
      */
     public function index() {
+        // Check if the admin has owner-level access using Gate
+        if(! Gate::forUser(Auth::guard('admin')->user())->allows('owner.access')){
+            return abort(403);
+        }
         $contactSetting = ContactSetting::first(); // Fetch the first (and likely only) contact setting record
         return view('Dashboard.Pages.Settings.contact-setting', compact('contactSetting'));
     }
@@ -38,6 +44,10 @@ class ContactSettingController extends Controller {
      * @return \Illuminate\Http\RedirectResponse
      */
     public function update_setting(ContactSettingRequest $request) {
+        // Check if the admin has owner-level access using Gate
+        if(! Gate::forUser(Auth::guard('admin')->user())->allows('owner.access')){
+            return abort(403);
+        }
         $this->contactSettingUpdate($request); // Perform update using trait logic
         return redirect()->route('dashboard'); // Redirect back to dashboard after successful update
     }

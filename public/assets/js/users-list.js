@@ -97,6 +97,12 @@ $(document).ready(function(){
                 id: user_id,
                 status
             },
+            success: function(response){
+                if(response){
+                    // Show notification to the user
+                    laravelNotify(response.type, response.title, response.message);
+                }
+            },
             error: function (xhr) {
                 console.log(xhr);
             }

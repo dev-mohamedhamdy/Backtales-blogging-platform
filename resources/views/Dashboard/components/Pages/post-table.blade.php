@@ -50,7 +50,7 @@
                             <button 
                                 class="btn btn-light btn-round mb-0"
                                 data-bs-toggle="modal" 
-                                @disabled(auth()->guard('admin')->user()->role != 'owner' && auth()->guard('admin')->user()->id != $post->admin_id)
+                                @disabled(! auth()->guard('admin')->user()->can('post.actions', $post))
                                 data-bs-target="#generalModal" 
                                 data-x-id="{{ $post->id }}" 
                                 data-x-name="{{ $post->title }}"
@@ -62,7 +62,7 @@
                                 data-bs-placement="top" 
                                 ><i class="bi bi-trash"></i>
                             </button>
-                            <a href="{{ route('post.edit', $post) }}" class="btn btn-light btn-round mb-0 {{ auth()->guard('admin')->user()->role != 'owner' && $post->admin_id != auth()->guard('admin')->user()->id ? 'disabled' : '' }}"  data-bs-placement="top" title="Edit"><i class="bi bi-pencil-square"></i></a>
+                            <a href="{{ route('post.edit', $post) }}" class="btn btn-light btn-round mb-0 {{ ! auth()->guard('admin')->user()->can('post.actions', $post)? 'disabled':'' }}"  data-bs-placement="top" title="Edit"><i class="bi bi-pencil-square"></i></a>
                             </div>
                         </td>
                     </tr>

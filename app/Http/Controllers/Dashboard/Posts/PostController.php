@@ -13,6 +13,8 @@ use App\Http\Requests\Dashboard\Posts\CreatePostRequest;
 use App\Http\Requests\Dashboard\Posts\UpdatePostRequest;
 use App\Traits\Dashboard\Posts\DestroyPostTrait;
 use App\Traits\Dashboard\Posts\ViewPostTrait;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class PostController extends Controller
 {
@@ -51,6 +53,10 @@ class PostController extends Controller
      * Show the edit form for an existing post.
      */
     public function edit(Post $post){
+        // Check if the admin is allowed to perform actions on this post using Gate
+        if(! Gate::forUser(Auth::guard('admin')->user())->allows('post.actions', $post)){
+           abort(403); 
+        }
         $categories = Category::all();
         return view('Dashboard.Pages.Posts.update-post', compact('categories', 'post'));
     }
@@ -59,6 +65,10 @@ class PostController extends Controller
      * Handle updating an existing post.
      */
     public function update(UpdatePostRequest $request){
+        // Check if the admin is allowed to perform actions on this post using Gate
+        if(! Gate::forUser(Auth::guard('admin')->user())->allows('post.actions', $request)){
+           return abort(403); 
+        }
         $this->updatePost($request);
         return redirect()->route('post.list');
     }
@@ -67,6 +77,15 @@ class PostController extends Controller
      * Delete a post.
      */
     public function destroy(Request $request){
+        // Check if the admin is allowed to perform actions on this post using Gate
+        if(! Gate::forUser(Auth::guard('admin')->user())->allows('post.actions', $request)){
+            // Return a JSON response indicating permission denied
+            return response()->json([
+                'type'    => 'error',
+                'title'   => 'Permission Denied',
+                'message' => 'You do not have permission to delete this post.'
+            ]); 
+        }
         return $this->destroyPost($request);
     }
 

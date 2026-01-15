@@ -10,8 +10,10 @@
 				<div class="col-12">
 				<!-- Title -->
 					<div class="d-flex justify-content-between align-items-center">
-						<h1 class="mb-2 mb-sm-0 h2">Categories <span class="badge bg-primary bg-opacity-10 text-primary">{{ sprintf("%02d", count($categories)) }}</span></h1>			
+						<h1 class="mb-2 mb-sm-0 h2">Categories <span class="badge bg-primary bg-opacity-10 text-primary">{{ sprintf("%02d", count($categories)) }}</span></h1>	
+						@if (auth()->guard('admin')->user()->can('admin.access'))
 						<a href="{{ route('category.add') }}" class="btn btn-sm btn-primary mb-0"><i class="fas fa-plus me-2"></i>Add new category</a>
+						@endif		
 					</div>
 				</div>
 			</div>
@@ -78,22 +80,24 @@
 						<!-- Card footer -->
 						<div class="card-footer border-top text-center p-3 d-flex gap-2">
 							<a href="{{ route('category.single', $category) }}" class="btn btn-primary-soft w-100 mb-0">View posts</a>
+							@if (auth()->guard('admin')->user()->can('admin.access'))	
 							<a href="{{ route('category.edit', $category) }}" class="btn btn-light-soft position-absolute top-0 end-0 btn-round m-1 " data-bs-placement="top" title="Edit" ><i class="bi bi-pencil-square"></i></a>							
 							<button class="btn btn-danger-soft w-100 mb-0"
-                                        data-bs-toggle="modal" 
-                                        @disabled($category->name == 'other')
-                                        data-bs-target="#generalModal" 
-                                        data-x-id="{{ $category->id }}" 
-                                        data-x-name="{{ $category->name }}"
-                                        data-message-modal="Deleting this category will move all its posts to another category. Do you want to delete "
-                                        data-header-modal="Delete Category"
-                                        data-btn-class-modal="btn-danger"
-                                        data-btn-class-rem-modal="btn-success"
-                                        data-btn-content-modal="Delete" 
-                                        data-bs-placement="top" 
-                                        title="Delete">
-										Delete
-                                    </button>
+                                data-bs-toggle="modal" 
+                                @disabled($category->name == 'other')
+                                data-bs-target="#generalModal" 
+                                data-x-id="{{ $category->id }}" 
+                                data-x-name="{{ $category->name }}"
+                                data-message-modal="Deleting this category will move all its posts to another category. Do you want to delete "
+                                data-header-modal="Delete Category"
+                                data-btn-class-modal="btn-danger"
+                                data-btn-class-rem-modal="btn-success"
+                                data-btn-content-modal="Delete" 
+                                data-bs-placement="top" 
+                                title="Delete">
+								Delete
+                            </button>
+							@endif
 						</div>
 					</div>
 					<!-- Category item END -->

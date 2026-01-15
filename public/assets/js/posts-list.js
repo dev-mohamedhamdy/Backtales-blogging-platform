@@ -38,12 +38,13 @@ $(document).ready(function () {
         closeModal();
 
         const route = $('meta[name="post-destroy"]').attr('content');
+        const adminId = $('meta[name="admin-id"]').attr('content');
         const postId = $(this).attr('data-x-id');
 
         $.ajax({
             url: route,
             type: 'DELETE',
-            data: { _token: token, id: postId },
+            data: { _token: token, id: postId, admin_id: adminId },
             success: function (response) {
                 if (response?.type === 'success') {
                     fetchPosts(window.location.href);

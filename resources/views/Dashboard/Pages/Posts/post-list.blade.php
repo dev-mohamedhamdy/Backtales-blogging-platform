@@ -61,6 +61,7 @@
     <!-- ======================= Main contain END -->
     @include('notify::components.notify')
 	@include('Dashboard.components.bootstrap-modal')
+	<meta name="admin-id" content="{{ auth()->guard('admin')->user()->id }}">
 	<meta name="post-destroy" content="{{ route('post.destroy') }}">
 	<meta name="csrf-token" content="{{ csrf_token() }}">
 </main>

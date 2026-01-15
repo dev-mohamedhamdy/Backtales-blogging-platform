@@ -74,8 +74,8 @@ trait ResetPasswordTrait {
                 // The email will be sent after a 10-second delay
                 SendEmailJob::dispatch($this->admin, new PasswordChangeNotification($this->admin))->delay(now()->addSeconds(10));
             }
-                            
-            return redirect()->route('admin.list');    // Redirect to admin list
+        // Redirect the admin based on their role               
+        return $this->admin->role == 'owner'? redirect()->route('dashboard') : ($this->admin->role == 'admin'? redirect()->route('admin.list') : redirect()->route('post.list') );
         }  
     }
 }

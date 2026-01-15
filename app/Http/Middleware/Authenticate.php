@@ -115,7 +115,7 @@ class Authenticate implements AuthenticatesRequests
     protected function redirectTo(Request $request): ?string
     {
         if (! $request->expectsJson()) {
-            if ($request->is('*/dashboard/*')) {
+            if ($request->is('*/dashboard/*') || $request->is('*/dashboard')) {
                 return route('signin');
             }
 

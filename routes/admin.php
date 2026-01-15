@@ -1,22 +1,20 @@
 <?php
 
-use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Dashboard\Posts\PostController;
+use App\Http\Controllers\Dashboard\Main\SearchController;
 use App\Http\Controllers\Dashboard\Users\UsersController;
 use App\Http\Controllers\Dashboard\Admins\AdminController;
 use App\Http\Controllers\Dashboard\Auth\SignOutController;
+use App\Http\Controllers\Dashboard\Main\DashboardController;
 use App\Http\Controllers\Dashboard\Admins\AdminAccessController;
 use App\Http\Controllers\Dashboard\Admins\AdminProfileController;
+use App\Http\Controllers\Dashboard\Settings\WebSettingController;
 use App\Http\Controllers\Dashboard\Settings\HomeSettingController;
 use App\Http\Controllers\Dashboard\Categories\CategoriesController;
-use App\Http\Controllers\Dashboard\Auth\EmailVerificationController;
-use App\Http\Controllers\Dashboard\Main\Dashboard;
-use App\Http\Controllers\Dashboard\Main\SearchController;
 use App\Http\Controllers\Dashboard\Settings\AboutSettingController;
+use App\Http\Controllers\Dashboard\Auth\EmailVerificationController;
 use App\Http\Controllers\Dashboard\Settings\ContactSettingController;
-use App\Http\Controllers\Dashboard\Settings\webSettingController;
-use ProtoneMedia\LaravelCrossEloquentSearch\Search;
 
 // ===================== Routes for Authenticated Admins ===================== //
 Route::group(['middleware' => 'auth:admin'], function () {
@@ -30,8 +28,8 @@ Route::group(['middleware' => 'auth:admin'], function () {
                 // Admin management routes (CRUD, requests, verification)
                 Route::controller(AdminController::class)->group(function(){
                     Route::get("/list", 'index')->name("list"); // List all admins
-                    Route::get("/requests/list", 'requests')->name("requests")->middleware('owner.access.request'); // Admin requests
-                    Route::put("/requests/management", 'requestsManagement')->name("requests-management")->middleware('owner.access.request'); // Accept/Reject requests
+                    Route::get("/requests/list", 'requests')->name("requests"); // Admin requests
+                    Route::put("/requests/management", 'requestsManagement')->name("requests-management"); // Accept/Reject requests
                     Route::get("/add", 'add')->name("add"); // Add admin form
                     Route::post("/register", 'register')->name("register"); // Register admin
                     Route::get("/edit/{admin}", 'edit')->name("edit"); // Edit admin form
@@ -90,8 +88,7 @@ Route::group(['middleware' => 'auth:admin'], function () {
                     Route::post('/create', 'create')->name('create');
 
                     // Route to show the form for editing an existing post
-                    // Protected by 'can.update.post' middleware for authorization
-                    Route::get('/edit/{post}', 'edit')->name('edit')->middleware('can.update.post');
+                    Route::get('/edit/{post}', 'edit')->name('edit');
 
                     // Route to handle updating an existing post via PUT request
                     Route::put('/update', 'update')->name('update');
@@ -152,7 +149,7 @@ Route::group(['middleware' => 'auth:admin'], function () {
             });
 
             // Dashboard route
-            Route::get('/', [Dashboard::class, 'index'])->name('dashboard');
+            Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
             // Search routes
             // Displays the main search results page after submitting a search query

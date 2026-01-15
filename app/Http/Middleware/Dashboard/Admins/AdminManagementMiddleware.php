@@ -24,11 +24,13 @@ class AdminManagementMiddleware {
 
         // Block access for certain pages based on role
         if($check == 'block'){
-            if(Auth::guard('admin')->user()->role != 'request'){
+            $admin = Auth::guard('admin')->user();
+            if($admin->role != 'request'){
                 // If coming from loading-request or verification notice, redirect to admin list
                 // Otherwise, go back to previous page
                 return url()->previous() == route('admin.loading-request') || url()->previous() == route('admin.verification.notice')
-                    ? redirect()->route('admin.list')
+                    // Redirect the admin based on their role
+                    ?  ($admin->role == 'owner'? redirect()->route('dashboard') : ($admin->role == 'admin'? redirect()->route('admin.list') : redirect()->route('post.list')))
                     : redirect()->back();
             }
         }

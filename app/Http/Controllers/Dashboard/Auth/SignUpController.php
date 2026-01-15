@@ -50,7 +50,7 @@ class SignUpController extends Controller
             Auth::guard('admin')->login($admin, $request->boolean('remember_me'));
         }
 
-        // Redirect to the admin dashboard
-        return redirect()->route('admin.list');
+        // Redirect the admin based on their role
+        return $admin->role == 'owner'? redirect()->route('dashboard') : ($admin->role == 'admin'? redirect()->route('admin.list') : redirect()->route('post.list') );
     }
 }
