@@ -3,7 +3,10 @@
 namespace App\Providers;
 
 use App\Models\Dashboard\Admins\Admin;
+use App\Models\Dashboard\Settings\WebSetting;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -38,6 +41,11 @@ class AppServiceProvider extends ServiceProvider
             }
 
             return $admin->id == $post->admin_id;
+        });
+
+        View::composer('*', function($view){
+            $webSettings = WebSetting::first();
+            $view->with('webSettings', $webSettings);
         });
     }
 }

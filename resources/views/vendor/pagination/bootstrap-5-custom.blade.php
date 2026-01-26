@@ -2,7 +2,7 @@
     <div class="d-sm-flex justify-content-sm-between align-items-sm-center mt-4 mt-sm-3">
         <!-- Content -->
         <p class="mb-sm-0 text-center text-sm-start">
-            Showing {{ $paginator->firstItem() }} to {{ $paginator->lastItem() }} of {{ $paginator->total() }} entries
+            {{ __('pagination.showing') }} {{ $paginator->firstItem() }} {{ __('pagination.to') }} {{ $paginator->lastItem() }} {{ __('pagination.of') }} {{ $paginator->total() }} {{ __('pagination.entries') }}
         </p>
 
         <!-- Pagination -->
@@ -12,11 +12,11 @@
                 {{-- Previous Page Link --}}
                 @if ($paginator->onFirstPage())
                     <li class="page-item disabled">
-                        <span class="page-link">Prev</span>
+                        <span class="page-link">{{ __('pagination.prev') }}</span>
                     </li>
                 @else
                     <li class="page-item">
-                        <a class="page-link" href="{{ $paginator->previousPageUrl() }}" rel="prev">Prev</a>
+                        <a class="page-link" href="{{ $paginator->previousPageUrl() }}" rel="prev">{{ __('pagination.prev') }}</a>
                     </li>
                 @endif
 
@@ -51,12 +51,12 @@
                                 @endif
                             </li>
                         @endfor
-                        <li class="page-item disabled"><span class="page-link">..</span></li>
+                        <li class="page-item disabled"><span class="page-link">{{ __('pagination.ellipsis') }}</span></li>
                         <li class="page-item"><a class="page-link" href="{{ $paginator->url($last) }}">{{ $last }}</a></li>
                     @elseif ($current > $last - 3)
                         {{-- Near the end --}}
                         <li class="page-item"><a class="page-link" href="{{ $paginator->url(1) }}">1</a></li>
-                        <li class="page-item disabled"><span class="page-link">..</span></li>
+                        <li class="page-item disabled"><span class="page-link">{{ __('pagination.ellipsis') }}</span></li>
                         @for ($page = $last - 4; $page <= $last; $page++)
                             <li class="page-item {{ $page == $current ? 'active' : '' }}">
                                 @if ($page == $current)
@@ -69,7 +69,7 @@
                     @else
                         {{-- In the middle --}}
                         <li class="page-item"><a class="page-link" href="{{ $paginator->url(1) }}">1</a></li>
-                        <li class="page-item disabled"><span class="page-link">..</span></li>
+                        <li class="page-item disabled"><span class="page-link">{{ __('pagination.ellipsis') }}</span></li>
                         @for ($page = $current - 1; $page <= $current + 1; $page++)
                             <li class="page-item {{ $page == $current ? 'active' : '' }}">
                                 @if ($page == $current)
@@ -79,7 +79,7 @@
                                 @endif
                             </li>
                         @endfor
-                        <li class="page-item disabled"><span class="page-link">..</span></li>
+                        <li class="page-item disabled"><span class="page-link">{{ __('pagination.ellipsis') }}</span></li>
                         <li class="page-item"><a class="page-link" href="{{ $paginator->url($last) }}">{{ $last }}</a></li>
                     @endif
                 @endif
@@ -87,11 +87,11 @@
                 {{-- Next Page Link --}}
                 @if ($paginator->hasMorePages())
                     <li class="page-item">
-                        <a class="page-link" href="{{ $paginator->nextPageUrl() }}" rel="next">Next</a>
+                        <a class="page-link" href="{{ $paginator->nextPageUrl() }}" rel="next">{{ __('pagination.next') }}</a>
                     </li>
                 @else
                     <li class="page-item disabled">
-                        <span class="page-link">Next</span>
+                        <span class="page-link">{{ __('pagination.next') }}</span>
                     </li>
                 @endif
 

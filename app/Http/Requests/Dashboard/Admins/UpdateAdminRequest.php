@@ -25,10 +25,10 @@ class UpdateAdminRequest extends FormRequest
     {
         return [
             // First name is required, must be a string, max length 50
-            'f_name'   => 'required|string|max:50',
+            'f_name'   => 'required|string|max:50|min:3',
 
             // Last name is required, must be a string, max length 50
-            'l_name'   => 'required|string|max:50',
+            'l_name'   => 'required|string|max:50|min:3',
 
             // Email must be unique except for the current admin
             'email'    => [

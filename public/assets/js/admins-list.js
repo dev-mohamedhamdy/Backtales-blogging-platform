@@ -76,12 +76,15 @@ $(document).ready(function () {
         const status = this.checked;
         const admin_id = this.getAttribute('data-x-id');
         let status_title = $(this).closest('tr').find('#status-title');
+        let lang = window.location.pathname.split('/')[1];
+        let activeText = lang == 'en' ? 'Active' : 'نشط';
+        let suspendedText = lang == 'en' ? 'Suspended' : 'موقوف';
 
         // Update the text and classes of status label dynamically
         if(status === true){
-            status_title.text('Active').removeClass('bg-danger text-danger').addClass('bg-success text-success');
+            status_title.text(activeText).removeClass('bg-danger text-danger').addClass('bg-success text-success');
         } else {
-            status_title.text('Suspended').removeClass('bg-success text-success').addClass('bg-danger text-danger');
+            status_title.text(suspendedText).removeClass('bg-success text-success').addClass('bg-danger text-danger');
         }
 
         // Send AJAX request to update status in the backend

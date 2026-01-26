@@ -6,7 +6,7 @@
     <section class="p-0">
       <div class="container-fluid">
         <div class="alert alert-info mb-0 " role="alert">
-          To show an article here, go to Articles, edit it, and check "Display the article in the header".
+          {{ __('dashboard/settings.home-setting.header_article_notice') }}
         </div>
         <div class="row g-0">
           <div class="col-xxl-10 mx-auto rounded-3 overflow-hidden">
@@ -49,12 +49,18 @@
                                 <div class="avatar avatar-sm">
                                   <img class="avatar-img rounded-circle" src="{{ avatar_url($post->admin, 'dashboard') }}" alt="avatar">
                                 </div>
-                                <span class="ms-3">by <a href="{{ route('admin.details', $post->admin) }}" class="stretched-link text-reset btn-link">{{ $post->admin->f_name.' '.$post->admin->l_name }}</a></span>
+                                <span class="ms-3">{{ __('dashboard/settings.home-setting.by') }} <a href="{{ route('admin.details', $post->admin) }}" class="stretched-link text-reset btn-link">{{ $post->admin->f_name.' '.$post->admin->l_name }}</a></span>
                               </div>
                             </div>
                           </li>
-                          <li class="nav-item">{{ date("d M Y", strtotime($post->created_at->toDateString())) }}</li>
-                          <li class="nav-item">{{ $post->reading_time ?? 0 }} min read</li>
+                          <li class="nav-item">
+                            {{ 
+                              request()->is('en/dashboard/*') 
+                              ? \Carbon\Carbon::parse($post->created_at)->format('d M Y') 
+                              : \Carbon\Carbon::parse($post->created_at)->translatedFormat('d M Y') 
+                            }}
+                          </li>
+                          <li class="nav-item">{{ $post->reading_time ?? 0 }} {{ __('dashboard/settings.home-setting.min_read') }}</li>
                         </ul>
                       </div>
                     </div>
@@ -80,7 +86,7 @@
             <div class="alert alert-info mb-0 " role="alert">
             <div class="form-check form-switch">
               <input name="is_latest_articles" @checked($homeSetting->is_latest_articles) class="form-check-input" type="checkbox" id="showLatest">
-              <label class="form-check-label" for="showLatest">Show/hide "Latest articles" section.</label>
+              <label class="form-check-label" for="showLatest">{{ __('dashboard/settings.home-setting.toggle_latest_articles') }}</label>
             </div>
         </div>
       </div>
@@ -89,8 +95,8 @@
           <div class="col-md-12">
             <!-- Title -->
             <div class="mb-4">
-              <h2 class="m-0"><i class="bi bi-megaphone"></i> Latest articles </h2>
-              <p class="m-0">Everything new in the world of programming</p>
+              <h2 class="m-0"><i class="bi bi-megaphone"></i> {{ __('dashboard/settings.home-setting.latest_articles_title') }} </h2>
+              <p class="m-0">{{ __('dashboard/settings.home-setting.latest_articles_subtitle') }}</p>
             </div>
             @if (count($latestPosts) > 0) 
             <div class="tiny-slider arrow-hover arrow-blur arrow-dark arrow-round mt-3">
@@ -116,7 +122,7 @@
                         <div class="w-100 mb-auto d-flex justify-content-end">
                           <div class="text-end ms-auto">
                             <!-- Card format icon -->
-                            <div class="icon-md bg-white bg-opacity-10 bg-blur text-white fw-bold rounded-circle" title="8.5 rating">{{ $post->reading_time ?? 0 }}</div>
+                            <div class="icon-md bg-white bg-opacity-10 bg-blur text-white fw-bold rounded-circle" title="{{ __('dashboard/settings.home-setting.rating_title') }}">{{ $post->reading_time ?? 0 }}</div>
                           </div>
                         </div>
                         <!-- Card overlay bottom -->
@@ -141,11 +147,17 @@
                               <div class="avatar avatar-xs">
                                 <img class="avatar-img rounded-circle" src="{{ avatar_url($post->admin, 'dashboard') }}" alt="avatar">
                               </div>
-                              <span class="ms-3">by <a href="{{ route('admin.details', $post->admin) }}" class="stretched-link text-reset btn-link">{{ $post->admin->f_name }}</a></span>
+                              <span class="ms-3">{{ __('dashboard/settings.home-setting.by') }} <a href="{{ route('admin.details', $post->admin) }}" class="stretched-link text-reset btn-link">{{ $post->admin->f_name }}</a></span>
                             </div>
                           </div>
                         </li>
-                        <li class="nav-item">{{ date("d M Y", strtotime($post->created_at->toDateString())) }}</li>
+                        <li class="nav-item">
+                          {{ 
+                              request()->is('en/dashboard/*') 
+                              ? \Carbon\Carbon::parse($post->created_at)->format('d M Y') 
+                              : \Carbon\Carbon::parse($post->created_at)->translatedFormat('d M Y') 
+                          }}
+                        </li>
                       </ul>
                     </div>
                   </div>
@@ -166,14 +178,14 @@
       <div class="container-fluid">
           <div class="alert alert-info mb-0 " role="alert">
           <div class="form-check form-switch">
-            <input name="is_quote" @checked($homeSetting->is_quote) class="form-check-input" type="checkbox" id="showLatest">
-            <label class="form-check-label" for="showLatest">Show/hide "Quote of the day" section.</label>
+            <input name="is_quote" @checked($homeSetting->is_quote) class="form-check-input" type="checkbox" id="quote">
+            <label class="form-check-label" for="quote">{{ __('dashboard/settings.home-setting.toggle_quote') }}</label>
           </div>
       </div>
       <div class="container mt-1 {{ !$homeSetting->is_quote ? 'hidden':'' }}">
         @if ($homeSetting->quote_image == null)    
           <div class="alert alert-warning mb-1 " role="alert">
-            Please select an image that conforms to these dimensions to display on the website.
+            {{ __('dashboard/settings.home-setting.quote_image_warning') }}
           </div>
         @endif
         <div class="row">
@@ -209,8 +221,8 @@
           <div class="container-fluid">
             <div class="alert alert-info mb-0 mt-2" role="alert">
             <div class="form-check form-switch">
-              <input name="is_categorise" @checked($homeSetting->is_categorise) class="form-check-input" type="checkbox" id="showLatest">
-              <label class="form-check-label" for="showLatest">Show/hide "Explore Topics by Category" section.</label>
+              <input name="is_categorise" @checked($homeSetting->is_categorise) class="form-check-input" type="checkbox" id="categories">
+              <label class="form-check-label" for="categories">{{ __('dashboard/settings.home-setting.toggle_categories') }}</label>
             </div>
         </div>
         </div>
@@ -219,8 +231,8 @@
           <div class="col-12 bg-light p-2 p-sm-4 rounded-3">
             <!-- Title -->
             <div class="d-sm-flex justify-content-between align-items-center mb-4">
-              <h2 class="m-0">Explore Topics by Category</h2>
-              <a href="{{ route('categories') }}" class="text-body text-primary-hover"><u>View all categories</u></a>
+              <h2 class="m-0">{{ __('dashboard/settings.home-setting.categories_title') }}</h2>
+              <a href="{{ route('categories') }}" class="text-body text-primary-hover"><u>{{ __('dashboard/buttons.view_all_categories') }}</u></a>
             </div>
             <!-- Slider -->
             <div class="tiny-slider arrow-hover arrow-dark arrow-blur arrow-round">
@@ -265,8 +277,8 @@
         <div class="container-fluid">
           <div class="alert alert-info mb-0 " role="alert">
             <div class="form-check form-switch">
-              <input name="is_week_top_highlights" @checked($homeSetting->is_week_top_highlights) class="form-check-input" type="checkbox" id="showLatest">
-              <label class="form-check-label" for="showLatest">Show/hide "last weeks top highlights" section.</label>
+              <input name="is_week_top_highlights" @checked($homeSetting->is_week_top_highlights) class="form-check-input" type="checkbox" id="topHighlights">
+              <label class="form-check-label" for="topHighlights">{{ __('dashboard/settings.home-setting.toggle_top_highlights') }}</label>
             </div>
           </div>
         </div>
@@ -275,8 +287,8 @@
           <div class="col">
             <!-- Title -->
             <div class="mb-4">
-              <h2 class="m-0"><i class="bi bi-bookmark-star me-2"></i>Last week top highlights</h2>
-              <p class="m-0">Check last weeks top highlights, news, stories and headline news</p>
+              <h2 class="m-0"><i class="bi bi-bookmark-star me-2"></i>{{ __('dashboard/settings.home-setting.top_highlights_title') }}</h2>
+              <p class="m-0">{{ __('dashboard/settings.home-setting.top_highlights_subtitle') }}</p>
             </div>
             @if (count($weeklyTopPosts) != 0)
             <div class="row gy-4">
@@ -304,12 +316,18 @@
                                 <div class="avatar avatar-sm">
                                   <img class="avatar-img rounded-circle" src="{{ avatar_url($weeklyTopPosts[0]->admin, 'dashboard') }}" alt="avatar">
                                 </div>
-                                <span class="ms-3">by <a href="{{ route('admin.details', $post->admin) }}" class="stretched-link text-reset btn-link">{{ $weeklyTopPosts[0]->admin->f_name }}</a></span>
+                                <span class="ms-3">{{ __('dashboard/settings.home-setting.by') }} <a href="{{ route('admin.details', $post->admin) }}" class="stretched-link text-reset btn-link">{{ $weeklyTopPosts[0]->admin->f_name }}</a></span>
                               </div>
                             </div>
                           </li>
-                          <li class="nav-item">{{ date("d M Y", strtotime($weeklyTopPosts[0]->created_at->toDateString())) }}</li>
-                          <li class="nav-item">{{ $weeklyTopPosts[0]->reading_time ?? 0 }} min read</li>
+                          <li class="nav-item">
+                            {{ 
+                              request()->is('en/dashboard/*') 
+                              ? \Carbon\Carbon::parse($weeklyTopPosts[0]->created_at)->format('d M Y') 
+                              : \Carbon\Carbon::parse($weeklyTopPosts[0]->created_at)->translatedFormat('d M Y') 
+                            }}
+                          </li>
+                          <li class="nav-item">{{ $weeklyTopPosts[0]->reading_time ?? 0 }} {{ __('dashboard/settings.home-setting.min_read') }}</li>
                         </ul>
                       </div>
                     </div>
@@ -343,11 +361,17 @@
                               <div class="avatar avatar-sm">
                                 <img class="avatar-img rounded-circle" src="{{ avatar_url($post->admin, 'dashboard') }}" alt="avatar">
                               </div>
-                              <span class="ms-3">by <a href="{{ route('admin.details', $post->admin) }}" class="stretched-link text-reset btn-link">{{ $post->admin->f_name }}</a></span>
+                              <span class="ms-3">{{ __('dashboard/settings.home-setting.by') }} <a href="{{ route('admin.details', $post->admin) }}" class="stretched-link text-reset btn-link">{{ $post->admin->f_name }}</a></span>
                             </div>
                           </div>
                         </li>
-                        <li class="nav-item">{{ date("d M Y", strtotime($post->created_at->toDateString())) }}</li>
+                        <li class="nav-item">
+                          {{ 
+                              request()->is('en/dashboard/*') 
+                              ? \Carbon\Carbon::parse($post->created_at)->format('d M Y') 
+                              : \Carbon\Carbon::parse($post->created_at)->translatedFormat('d M Y') 
+                          }}
+                        </li>
                       </ul>
                     </div>
                   </div>
@@ -371,8 +395,8 @@
         <div class="container-fluid">
           <div class="alert alert-info mb-0 " role="alert">
             <div class="form-check form-switch">
-              <input name="is_followed_posts" @checked($homeSetting->is_followed_posts) class="form-check-input" type="checkbox" id="showLatest">
-              <label class="form-check-label" for="showLatest">Show/hide "Followed Writers’ Posts" section.</label>
+              <input name="is_followed_posts" @checked($homeSetting->is_followed_posts) class="form-check-input" type="checkbox" id="followedPosts">
+              <label class="form-check-label" for="followedPosts">{{ __('dashboard/settings.home-setting.toggle_followed_posts') }}</label>
             </div>
           </div>
         </div>
@@ -381,7 +405,7 @@
           <!-- Title -->
           <div class="col-md-12">
             <div class="mb-4 d-md-flex justify-content-between align-items-center">
-              <h2 class="m-0"><i class="bi bi-megaphone me-2"></i> Followed Writers’ Posts </h2>
+              <h2 class="m-0"><i class="bi bi-megaphone me-2"></i> {{ __('dashboard/settings.home-setting.followed_posts_title') }} </h2>
             </div>
           </div>
         </div>
@@ -410,11 +434,17 @@
                         <div class="avatar avatar-xs">
                           <img class="avatar-img rounded-circle" src="{{ avatar_url($post->admin, 'dashboard') }}" alt="avatar">
                         </div>
-                        <span class="ms-3">by <a href="{{ route('admin.details', $post->admin) }}" class="stretched-link text-reset btn-link">{{ $post->admin->f_name }}</a></span>
+                        <span class="ms-3">{{ __('dashboard/settings.home-setting.by') }} <a href="{{ route('admin.details', $post->admin) }}" class="stretched-link text-reset btn-link">{{ $post->admin->f_name }}</a></span>
                       </div>
                     </div>
                   </li>
-                  <li class="nav-item">{{ date("d M Y", strtotime($post->created_at->toDateString())) }}</li>
+                  <li class="nav-item">
+                    {{ 
+                      request()->is('en/dashboard/*') 
+                      ? \Carbon\Carbon::parse($post->created_at)->format('d M Y') 
+                      : \Carbon\Carbon::parse($post->created_at)->translatedFormat('d M Y') 
+                    }}
+                  </li>
                 </ul>
               </div>
             </div>
@@ -434,8 +464,8 @@
         <div class="container-fluid">
           <div class="alert alert-info mb-0 " role="alert">
             <div class="form-check form-switch">
-              <input name="is_newsletter" @checked($homeSetting->is_newsletter) class="form-check-input" type="checkbox" id="showLatest">
-              <label class="form-check-label" for="showLatest">Show/hide "News letter" section.</label>
+              <input name="is_newsletter" @checked($homeSetting->is_newsletter) class="form-check-input" type="checkbox" id="newsletter">
+              <label class="form-check-label" for="newsletter">{{ __('dashboard/settings.home-setting.toggle_newsletter') }}</label>
             </div>
           </div>
         </div>
@@ -456,18 +486,18 @@
               <div class="row">
                 <div class="col-md-8 col-lg-6 mx-auto text-center py-5 position-relative">
                   <!-- Title -->
-                  <h2 class="display-5 text-white">Never miss a story!</h2>
-                  <p class="text-white">Get the freshest headlines and updates sent uninterrupted to your inbox.</p>
+                  <h2 class="display-5 text-white">{{ __('dashboard/settings.home-setting.newsletter_title') }}</h2>
+                  <p class="text-white">{{ __('dashboard/settings.home-setting.newsletter_subtitle') }}</p>
                   <!-- Form -->
                   <div class="row g-2 align-items-center justify-content-center mt-3">
                     <div class="col-12">
-                      <input disabled type="email" class="form-control form-control-lg" placeholder="Enter your email address">
+                      <input disabled type="email" class="form-control form-control-lg" placeholder="{{ __('dashboard/settings.home-setting.newsletter_email_placeholder') }}">
                     </div>
                     <div class="col-12">
-                      <button disabled class="btn btn-primary btn-lg mt-3">Subscribe</button>
+                      <button disabled class="btn btn-primary btn-lg mt-3">{{ __('dashboard/buttons.subscribe_btn') }}</button>
                     </div>
-                    <div class="form-text text-white opacity-6 mt-2">By subscribing you agree to our 
-                      <p class="text-decoration-underline text-reset d-inline">Privacy Policy</p>
+                    <div class="form-text text-white opacity-6 mt-2">{{ __('dashboard/settings.home-setting.newsletter_privacy_text') }} 
+                      <p class="text-decoration-underline text-reset d-inline">{{ __('dashboard/settings.home-setting.privacy_policy') }}</p>
                     </div>
                   </div>
                 </div>
@@ -483,8 +513,8 @@
     
     <!-- Crate post button -->
     <div class="col-md-12 text-center m-3">
-      <button class="btn btn-primary" type="submit">Save change</button>
-      <a class="btn btn-danger" href="{{ route('admin.list') }}">Cansel</a>
+      <button class="btn btn-primary" type="submit">{{ __('dashboard/buttons.save_changes') }}</button>
+      <a class="btn btn-danger" href="{{ route('admin.list') }}">{{ __('dashboard/buttons.cancel_btn') }}</a>
     </div>
   </form>
 

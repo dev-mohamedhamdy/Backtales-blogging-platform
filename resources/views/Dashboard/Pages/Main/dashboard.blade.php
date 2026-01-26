@@ -22,7 +22,7 @@
 									<!-- Content -->
 									<div class="ms-3">
 										<h3>{{ number_short($totalPostViews) }}</h3>
-										<h6 class="mb-0">Post views</h6>
+										<h6 class="mb-0">{{ __('dashboard/main.dashboard.post_views') }}</h6>
 									</div>
 								</div>
 							</div>
@@ -39,7 +39,7 @@
 									<!-- Content -->
 									<div class="ms-3">
 										<h3>{{ number_short($totalPosts) }}</h3>
-										<h6 class="mb-0">Posts</h6>
+										<h6 class="mb-0">{{ __('dashboard/main.dashboard.posts') }}</h6>
 									</div>
 								</div>
 							</div>
@@ -56,7 +56,7 @@
 									<!-- Content -->
 									<div class="ms-3">
 										<h3>{{ number_short($totalPostLikes) }}</h3>
-										<h6 class="mb-0">Likes</h6>
+										<h6 class="mb-0">{{ __('dashboard/main.dashboard.likes') }}</h6>
 									</div>
 								</div>
 							</div>
@@ -73,7 +73,7 @@
 									<!-- Content -->
 									<div class="ms-3">
 										<h3>{{ number_short($totalUsers) }}</h3>
-										<h6 class="mb-0">Users</h6>
+										<h6 class="mb-0">{{ __('dashboard/main.dashboard.users') }}</h6>
 									</div>
 								</div>
 							</div>
@@ -89,14 +89,19 @@
 
 						<!-- Card header -->
 						<div class="card-header p-3 border-bottom">
-							<h5 class="card-header-title mb-0">Traffic stats</h5>
+							<h5 class="card-header-title mb-0">{{ __('dashboard/main.dashboard.traffic_stats') }}</h5>
 						</div>
 						<!-- Card body -->
 						<div class="card-body">
-							<!-- Apex chart -->
+							<!-- Apex chart --> 
 							<div id="apexChartTrafficStats" class="mt-2"
 								stats='{{ json_encode(array_values($usersPerMonth)) }}'
-								months='{{ json_encode(array_keys($usersPerMonth)) }}'>
+								@if (request()->is('en/dashboard'))
+								months='{{ json_encode(array_keys($usersPerMonth)) }}'
+								@else
+								months='{{ json_encode(translateMonthsToArabic(array_keys($usersPerMonth))) }}'
+								@endif
+								>
 							</div>
 						</div>
 					</div>
@@ -108,7 +113,7 @@
 					<div class="card border h-100">
 						<!-- Card header -->
 						<div class="card-header border-bottom p-3">
-							<h5 class="card-header-title mb-0">Latest post</h5>
+							<h5 class="card-header-title mb-0">{{ __('dashboard/main.dashboard.latest_post') }}</h5>
 						</div>
 
 						<!-- Card body START -->
@@ -119,10 +124,16 @@
 								<!-- Blog item -->
 								<div class="col-12">
 									<div class="d-flex align-items-center position-relative">
-										<img class="w-60 rounded" src="{{ asset('storage/dashboard/assets/images/posts/'.$post->image) }}" alt="product">
+										<img class="w-60 rounded" src="{{ asset('storage/dashboard/assets/images/posts/'.$post->image) }}" alt="{{ __('dashboard/main.dashboard.post_image_alt') }}">
 										<div class="ms-3">
 											<a href="{{ route('post.single', $post) }}" class="h6 stretched-link">{{ $post->title }}</a>
-											<p class="small mb-0">{{ date("d M Y", strtotime($post->created_at->toDateString())) }}</p>
+											<p class="small mb-0">
+												{{ 
+													request()->is('en/dashboard/*') 
+                                                    ? \Carbon\Carbon::parse($post->created_at)->format('d M Y') 
+                                                    : \Carbon\Carbon::parse($post->created_at)->translatedFormat('d M Y') 
+                                                }}
+											</p>
 										</div>
 									</div>
 								</div>
@@ -136,7 +147,7 @@
 
 						<!-- Card footer -->
 						<div class="card-footer border-top text-center p-3">
-							<a href="{{ route('post.list') }}">View all Posts</a>
+							<a href="{{ route('post.list') }}">{{ __('dashboard/buttons.view-all-posts') }}</a>
 						</div>
 
 					</div>
@@ -148,7 +159,7 @@
 					<div class="card border h-100">
 						<!-- Card header -->
 						<div class="card-header border-bottom p-3">
-							<h5 class="card-header-title mb-0">Highest Rated Comments</h5>
+							<h5 class="card-header-title mb-0">{{ __('dashboard/main.dashboard.highest_rated_comments') }}</h5>
 						</div>
 
 						<!-- Card body START -->
@@ -161,13 +172,13 @@
 									<div class="d-flex align-items-center position-relative">
 										<!-- Avatar -->
 										<div class="avatar avatar-lg flex-shrink-0">
-											<img class="avatar-img rounded-2" src="{{ avatar_url($user, 'web') }}" alt="avatar">
+											<img class="avatar-img rounded-2" src="{{ avatar_url($user, 'web') }}" alt="{{ __('dashboard/main.dashboard.user_avatar') }}">
 										</div>
 										<!-- Info -->
 										<div class="ms-3">
-											<p class="mb-1"> <a class="h6 fw-normal" href="#"> Supposing so be resolving breakfast am or perfectly.. </a></p>
+											<p class="mb-1"> <a class="h6 fw-normal" href="#">Supposing so be resolving breakfast am or perfectly..</a></p>
 											<div class="d-flex justify-content-between">
-												<span class="">by <a href="{{ route('user.details', $user) }}" class="text-reset btn-link">{{ $user->f_name.' '.$user->l_name }}</a></span>
+												<span class="">{{ __('dashboard/main.dashboard.by') }} <a href="{{ route('user.details', $user) }}" class="text-reset btn-link">{{ $user->f_name.' '.$user->l_name }}</a></span>
 											</div>
 										</div>
 									</div>
@@ -185,6 +196,7 @@
 		</div>
 	</section>
 	<!-- ======================= Main contain END -->
+	@include('notify::components.notify')
 </main>
 <!-- **************** MAIN CONTENT END **************** -->
 @endsection

@@ -25,10 +25,10 @@ class CreateAdminRequest extends FormRequest
     {
         return [
             // First name is required, must be a string, max length 50
-            'f_name'   => 'required|string|max:50',
+            'f_name'   => 'required|string|max:50|min:3',
 
             // Last name is required, must be a string, max length 50
-            'l_name'   => 'required|string|max:50',
+            'l_name'   => 'required|string|max:50|min:3',
 
             // Email is required, must be valid, max length 150, and unique in admins table
             'email'    => 'required|email|max:150|unique:admins,email',

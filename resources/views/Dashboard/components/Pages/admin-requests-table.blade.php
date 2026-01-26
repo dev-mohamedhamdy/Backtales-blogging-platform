@@ -6,10 +6,10 @@
             <!-- Table head -->
             <thead class="table-dark">
                 <tr>
-                    <th scope="col" class="border-0 rounded-start"><p class="text-nowrap d-inline">Admin</p></th>
-                    <th scope="col" class="border-0" ><p class="text-nowrap d-inline">Apply date</p></th>
-                    <th scope="col" class="border-0" ><p class="text-nowrap d-inline">Email</p></th>
-                    <th scope="col" class="border-0" ><p class="text-nowrap d-inline">Action</p></th>
+                    <th scope="col" class="border-0 rounded-start"><p class="text-nowrap d-inline">{{ __('dashboard/admins.admin-general.admin') }}</p></th>
+                    <th scope="col" class="border-0" ><p class="text-nowrap d-inline">{{ __('dashboard/admins.admin-requests.apply_date') }}</p></th>
+                    <th scope="col" class="border-0" ><p class="text-nowrap d-inline">{{ __('dashboard/admins.admin-general.email') }}</p></th>
+                    <th scope="col" class="border-0" ><p class="text-nowrap d-inline">{{ __('dashboard/admins.admin-general.action') }}</p></th>
                 </tr>
             </thead>
 
@@ -43,29 +43,36 @@
                         <div class="d-flex gap-2 align-items-center">
                             <button data-bs-toggle="modal" data-bs-target="#generalModal" 
                                 data-x-id="{{ $admin->id }}"
-                                data-message-modal="Are you sure you added admin"
-                                data-header-modal="Accept admin"
+                                data-x-submit="accept" 
+                                data-message-modal="{{ __('dashboard/admins.admin-requests.accept_message') }}"
+                                data-header-modal="{{ __('dashboard/admins.admin-requests.accept_header') }}"
                                 data-btn-class-modal="btn-success"
                                 data-btn-class-rem-modal="btn-danger"
-                                data-btn-content-modal="Accept"
-                                data-accept = "true"
-                                data-x-name="{{ $admin->f_name." ".$admin->l_name }}" 
+                                data-btn-content-modal="{{ __('dashboard/buttons.accept_btn') }}"
+                                data-accept="true"
+                                data-x-name="{{ $admin->f_name.' '.$admin->l_name }}" 
                                 data-bs-placement="top" 
-                                class="btn btn-sm btn-success-soft btn-render-modal me-1 mb-1 mb-lg-0 btn-admin-management">Accept
+                                class="btn btn-sm btn-success-soft btn-render-modal me-1 mb-1 mb-lg-0 btn-admin-management">
+                                {{ __('dashboard/buttons.accept_btn') }}
                             </button>
                             <button data-bs-toggle="modal" data-bs-target="#generalModal" 
                                 data-x-id="{{ $admin->id }}"
-                                data-message-modal="Are you sure you're rejecting admin"
-                                data-header-modal="Reject admin"
+                                data-x-submit="reject" 
+                                data-message-modal="{{ __('dashboard/admins.admin-requests.reject_message') }}"
+                                data-header-modal="{{ __('dashboard/admins.admin-requests.reject_header') }}"
                                 data-btn-class-modal="btn-danger"
                                 data-btn-class-rem-modal="btn-success"
-                                data-btn-content-modal="Reject"
+                                data-btn-content-modal="{{ __('dashboard/buttons.reject_btn') }}"
                                 data-reject="false"
-                                data-x-name="{{ $admin->f_name." ".$admin->l_name }}" 
+                                data-x-name="{{ $admin->f_name.' '.$admin->l_name }}" 
                                 data-bs-placement="top" 
-                                class="btn btn-sm btn-secondary-soft me-1 btn-render-modal mb-1 mb-lg-0 btn-admin-management">Reject
+                                class="btn btn-sm btn-secondary-soft me-1 btn-render-modal mb-1 mb-lg-0 btn-admin-management">
+                                {{ __('dashboard/buttons.reject_btn') }}
                             </button>
-                            <a href="{{ route('admin.details', $admin) }}" class="btn btn-sm btn-primary-soft me-1 mb-0">View App</a>
+
+                            <a href="{{ route('admin.details', $admin) }}" class="btn btn-sm btn-primary-soft me-1 mb-0">
+                                {{ __('dashboard/buttons.view_app_btn') }}
+                            </a>
                         </div>
                     </td>
                 </tr>
@@ -76,7 +83,7 @@
 
         <div @class(['board-message', 'd-none' => $pendingAdmins[0] != null])>
             <p class="h2">
-                No administraitive requests yet
+                {{ __('dashboard/admins.admin-requests.no_admin') }}
             </p>
         </div>
 

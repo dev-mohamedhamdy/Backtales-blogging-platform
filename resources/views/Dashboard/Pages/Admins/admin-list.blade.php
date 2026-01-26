@@ -11,12 +11,18 @@
             <div class="row g-4 pb-4">
                 <div class="col-12">
                     <div class="d-flex justify-content-between align-items-center">
-                        <h1 class="mb-sm-0 h2">Admins list</h1>			
-                        <a href="{{ route('admin.add') }}" class="btn btn-sm btn-primary mb-0"><i class="fas fa-plus me-2"></i>Add new Admin</a>
+                        <h1 class="mb-sm-0 h2">
+                            {{ __('dashboard/admins.admin-list.title') }}
+                        </h1>			
+                        <a href="{{ route('admin.add') }}" class="btn btn-sm btn-primary mb-0">
+                            <i class="fas fa-plus me-2"></i>
+                            {{ __('dashboard/buttons.add_new_admin') }}
+                        </a>
                     </div>
                 </div>
             </div>
-            <!-- Author list title START -->
+            <!-- Author list title END -->
+
             <div class="row g-4">
                 <div class="col-12">
                     <!-- Card START -->
@@ -27,12 +33,29 @@
                             <div class="row g-3 align-items-center justify-content-between">
                                 <!-- Search bar -->
                                 <div class="input-group mb-3">
-                                <div class="col-md-8 col-sm-12 col-12">
-                                    <form class="rounded position-relative">
-                                        <input class="form-control bg-transparent" id="admin-search" type="text" placeholder="Search" aria-label="Search">
-                                        <button id="btn-search-reset" class="btn search-reset d-none" type="reset"><i class=" bi bi-x-lg fs-6 "></i></button>
-                                        <button id="btn-search" class="btn bg-success h-100 border-0  py-0 position-absolute top-50 end-0 translate-middle-y" type="submit"><i class="fas fa-search fs-6 text-light "></i></button>
-                                    </form>
+                                    <div class="col-md-8 col-sm-12 col-12">
+                                        <form class="rounded position-relative">
+                                            <input 
+                                                class="form-control bg-transparent" 
+                                                id="admin-search" 
+                                                type="text" 
+                                                placeholder="{{ __('dashboard/admins.admin-list.search_placeholder') }}" 
+                                                aria-label="{{ __('dashboard/admins.admin-list.search_aria') }}"
+                                            >
+
+                                            <button id="btn-search-reset" class="btn search-reset d-none" type="reset">
+                                                <i class="bi bi-x-lg fs-6"></i>
+                                            </button>
+
+                                            <button 
+                                                id="btn-search" 
+                                                class="btn bg-success h-100 border-0 py-0 position-absolute top-50 end-0 translate-middle-y" 
+                                                type="submit"
+                                            >
+                                                <i class="fas fa-search fs-6 text-light"></i>
+                                            </button>
+                                        </form>
+                                    </div>
                                 </div>
                             </div>
                             <!-- Search and select END -->
@@ -76,4 +99,3 @@
     <script src="{{ asset('assets/js/bootstrap-modal.js') }}"></script>
     <script src="{{ asset('assets/js/admins-list.js') }}"></script>
 @endsection
-

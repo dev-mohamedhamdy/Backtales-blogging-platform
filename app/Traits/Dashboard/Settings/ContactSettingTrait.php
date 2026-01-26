@@ -30,13 +30,13 @@ trait ContactSettingTrait {
         $isUpdated
             ? connectify(
                 'success',
-                'Settings Updated',
-                'Contact page settings have been updated successfully.'
+                __('dashboard/popup-messages.contact-setting.settings_updated_title'),
+                __('dashboard/popup-messages.contact-setting.settings_updated_message')
             )
             : connectify(
                 'error',
-                'Update Failed',
-                'Failed to update contact page settings. Please try again.'
+                __('dashboard/popup-messages.contact-setting.update_failed_title'),
+                __('dashboard/popup-messages.contact-setting.update_failed_message')
             );
     }
 }

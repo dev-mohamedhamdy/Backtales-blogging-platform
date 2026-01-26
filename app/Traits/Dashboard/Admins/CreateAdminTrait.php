@@ -18,8 +18,8 @@ trait CreateAdminTrait {
         if(has_owner() && $request->role == 2){ 
             return connectify(
                 'error',
-                'Admin Creation Failed',
-                'The admin account could not be created. Please try again.'
+                __('dashboard/popup-messages.create-admin.creation_failed_title'),
+                __('dashboard/popup-messages.create-admin.creation_failed_message')
             );
         }
 
@@ -45,7 +45,7 @@ trait CreateAdminTrait {
 
         // Return success or error message
         return $adminRegister && $adminProfile && $adminSettings
-            ? connectify('success', 'Admin Created', 'The admin account has been created successfully.')
-            : connectify('error', 'Admin Creation Failed', 'The admin account could not be created. Please try again.');
+            ? connectify('success', __('dashboard/popup-messages.create-admin.created_title'), __('dashboard/popup-messages.create-admin.created_message'))
+            : connectify('error', __('dashboard/popup-messages.create-admin.creation_failed_title'), __('dashboard/popup-messages.create-admin.creation_failed_message'));
     }
 }

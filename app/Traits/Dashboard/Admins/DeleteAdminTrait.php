@@ -21,8 +21,8 @@ trait DeleteAdminTrait {
         if(Auth::guard('admin')->user()->role != 'owner'){
             return response()->json([
                 'type' => 'error',
-                'title' => 'Permission Denied',
-                'message' => 'Only the owner can delete an admin.'
+                'title' => __('dashboard/popup-messages.delete-admin.permission_denied_title'),
+                'message' => __('dashboard/popup-messages.delete-admin.permission_denied_message')
             ]);
         }
 
@@ -30,8 +30,8 @@ trait DeleteAdminTrait {
         if(! $admin){
             return response()->json([
                 'type' => 'error',
-                'title' => 'Admin Not Found',
-                'message' => 'The specified admin does not exist.'
+                'title' => __('dashboard/popup-messages.delete-admin.not_found_title'),
+                'message' => __('dashboard/popup-messages.delete-admin.not_found_message')
             ]);
         }
 
@@ -39,8 +39,8 @@ trait DeleteAdminTrait {
         if($admin->role == 'owner'){
             return response()->json([
                 'type' => 'error',
-                'title' => 'Action Blocked',
-                'message' => 'You cannot delete the owner account.'
+                'title' => __('dashboard/popup-messages.delete-admin.action_blocked_title'),
+                'message' => __('dashboard/popup-messages.delete-admin.action_blocked_message')
             ]);
         }
 
@@ -50,8 +50,8 @@ trait DeleteAdminTrait {
         // Return success response
         return response()->json([
             'type' => 'success',
-            'title' => 'Admin Deleted',
-            'message' => 'The admin account has been deleted successfully.'
+            'title' => __('dashboard/popup-messages.delete-admin.deleted_title'),
+            'message' => __('dashboard/popup-messages.delete-admin.deleted_message')
         ]);
     }
 }

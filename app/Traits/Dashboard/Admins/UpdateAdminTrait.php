@@ -18,7 +18,7 @@ trait UpdateAdminTrait {
      */
     public function viewUpdate($admin) {
         if ($admin->role == 'owner' && Auth::guard('admin')->user()->role != 'owner') {
-            connectify('error', 'Access Denied', 'You are not authorized to edit this admin.');
+            connectify('error', __('dashboard/popup-messages.update-admin.access_denied_title'), __('dashboard/popup-messages.update-admin.access_denied_message'));
             return redirect()->back();
         }
 
@@ -38,13 +38,13 @@ trait UpdateAdminTrait {
     public function processSinstivData($admin, $request){
         // Only owner can update sensitive data
         if (Auth::guard('admin')->user()->role != "owner") {
-            connectify('error', 'Permission Denied', 'Sensitive admin data can only be updated by the system owner.');
+            connectify('error', __('dashboard/popup-messages.update-admin.permission_denied_title'), __('dashboard/popup-messages.update-admin.permission_denied_message'));
             return redirect()->back();
         }
 
         // Owner cannot change their own role
         if ($admin->role == "owner" && $request->role != 2) {
-            connectify('error', 'Action Blocked', 'Owners cannot modify their own role. You may assign ownership to another admin instead.');
+            connectify('error', __('dashboard/popup-messages.update-admin.action_blocked_title'), __('dashboard/popup-messages.update-admin.action_blocked_message'));
             return redirect()->back();
         }
 
@@ -73,8 +73,8 @@ trait UpdateAdminTrait {
         ]);
 
         return $adminUpdated
-            ? connectify('success', 'Admin Updated', 'The admin account has been updated successfully.')
-            : connectify('error', 'Update Failed', 'The admin account could not be updated. Please try again.');
+            ? connectify('success', __('dashboard/popup-messages.update-admin.updated_title'), __('dashboard/popup-messages.update-admin.updated_message'))
+            : connectify('error', __('dashboard/popup-messages.update-admin.update_failed_title'), __('dashboard/popup-messages.update-admin.update_failed_message'));
     } 
 
     /**
@@ -92,7 +92,7 @@ trait UpdateAdminTrait {
         $owner = Auth::guard('admin')->user();
 
         // If the original role was owner, downgrade the current owner
-        if($oldRequest->role == 2){
+        if($oldRequest->role == 2 && $admin->id != $owner->id){
             Admin::find($owner->id)->update(['role'=>'admin']);
         }
         
@@ -111,8 +111,8 @@ trait UpdateAdminTrait {
             ]);
     
             return $adminUpdated
-                ? connectify('success', 'Admin Updated', 'The admin account has been updated successfully.')
-                : connectify('error', 'Update Failed', 'The admin account could not be updated. Please try again.');
+                ? connectify('success', __('dashboard/popup-messages.update-admin.updated_title'), __('dashboard/popup-messages.update-admin.updated_message'))
+                : connectify('error', __('dashboard/popup-messages.update-admin.update_failed_title'), __('dashboard/popup-messages.update-admin.update_failed_message'));
         }
     } 
 }

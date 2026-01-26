@@ -119,6 +119,16 @@
 		.notify{
 			z-index: 1111 !important;
 		}
-
 	</style> 
+
+	@if (request()->is('ar/*'))
+		<style>
+		.notify .items-start {
+			gap:15px
+		}
+		.notify .items-start .ml-4 {
+			margin-left: 0 !important;
+		}
+		</style>
+	@endif
 </head>

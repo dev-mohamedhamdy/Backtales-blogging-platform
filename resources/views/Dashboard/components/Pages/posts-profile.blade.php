@@ -38,11 +38,16 @@
 									class="rounded-circle avatar-img"
 									alt="avatar">
 								</div>
-								<span class="ms-3">by <a href="{{ route('admin.details', $post->admin) }}" class="stretched-link text-reset btn-link">{{ $post->admin->f_name.' '.$post->admin->l_name }}</a></span>
+								<span class="ms-3">{{ __('dashboard/admins.admin-general.by') }}<a href="{{ route('admin.details', $post->admin) }}" class="stretched-link text-reset btn-link">{{ $post->admin->f_name.' '.$post->admin->l_name }}</a></span>
 							</div>
 						</div>
 					</li>
-					<li class="nav-item">{{ date('d M Y',strtotime($post->created_at)) }}</li>
+					<li class="nav-item">
+						{{ request()->is('en/dashboard/*') 
+							? \Carbon\Carbon::parse($admin->created_at)->format('d M Y') 
+							: \Carbon\Carbon::parse($admin->created_at)->translatedFormat('d M Y') 
+						}}
+					</li>
 				</ul>
 			</div>
 		</div>

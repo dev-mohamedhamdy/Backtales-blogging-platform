@@ -129,7 +129,9 @@ class AdminController extends Controller {
         if(! Gate::forUser(Auth::guard('admin')->user())->allows('admin.access')){
             return abort(403);
         }
-        return view('Dashboard.Pages.Admins.admin-details', compact('admin'));
+
+        $popularPosts = $admin->posts()->orderByDesc('views_count')->take(5)->get();
+        return view('Dashboard.Pages.Admins.admin-details', compact('admin', 'popularPosts'));
     }
 
     //  ============= CRUD operations END =============  //

@@ -117,17 +117,49 @@ if (!function_exists('number_short')) {
      */
     function number_short($num) {
         // If number is 1 million or more, divide by 1,000,000 and append 'M'
+        $m = request()->is('en/*') ? 'M' : ' مليون';
+        $k = request()->is('en/*') ? 'K' : ' الف';
         if ($num >= 1000000) {
-            return round($num / 1000000, 1) . 'M';
+            return round($num / 1000000, 1) . $m;
         } 
         // If number is 1 thousand or more, divide by 1,000 and append 'k'
         elseif ($num >= 1000) {
-            return round($num / 1000, 1) . 'k';
+            return round($num / 1000, 1) . $k;
         }
         // Return the original number if less than 1000
         return $num;
     }
 }
 
+if (!function_exists('translateMonthsToArabic')) {
+    function translateMonthsToArabic(array $monthsEn): array {
+        $monthsAr = [
+            "Jan" => "يناير",
+            "Feb" => "فبراير",
+            "Mar" => "مارس",
+            "Apr" => "أبريل",
+            "May" => "مايو",
+            "Jun" => "يونيو",
+            "Jul" => "يوليو",
+            "Aug" => "أغسطس",
+            "Sep" => "سبتمبر",
+            "Oct" => "أكتوبر",
+            "Nov" => "نوفمبر",
+            "Dec" => "ديسمبر",
+        ];
+
+        return array_map(function ($value) use ($monthsAr) {
+            if (preg_match('/^([A-Za-z]{3})-(\d{4})$/', $value, $matches)) {
+                $monthEn = $matches[1];
+                $year = $matches[2];
+
+                $monthAr = $monthsAr[$monthEn] ?? $monthEn;
+                return $monthAr . '-' . $year;
+            }
+
+            return $monthsAr[$value] ?? $value;
+        }, $monthsEn);
+    }
+}
 
 }

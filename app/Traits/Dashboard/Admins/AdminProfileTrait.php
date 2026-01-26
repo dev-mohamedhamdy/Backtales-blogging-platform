@@ -44,13 +44,13 @@ trait AdminProfileTrait {
         return $updateAdminProfile
             ? response()->json([
                 'type' => 'success',
-                'title' => 'Profile Updated',
-                'message' => 'Your profile updated successfully.'
+                'title' => __('dashboard/popup-messages.admin-profile.updated_title'),
+                'message' => __('dashboard/popup-messages.admin-profile.updated_message')
             ])
             : response()->json([
                 'type' => 'error',
-                'title' => 'Update Failed',
-                'message' => 'There was an error updating your profile. Try again later.'
+                'title' => __('dashboard/popup-messages.admin-profile.update_failed_title'),
+                'message' => __('dashboard/popup-messages.admin-profile.update_failed_message')
             ]);
     }
 
@@ -69,13 +69,13 @@ trait AdminProfileTrait {
         return $updateAdminPersonalInfo
             ? response()->json([
                 'type' => 'success',
-                'title' => 'Information Updated',
-                'message' => 'Your personal information has been updated successfully.'
+                'title' => __('dashboard/popup-messages.admin-profile.info_updated_title'),
+                'message' => __('dashboard/popup-messages.admin-profile.info_updated_message')
             ])
             : response()->json([
                 'type' => 'error',
-                'title' => 'Update Failed',
-                'message' => 'Unable to update your personal information. Please try again later.'
+                'title' => __('dashboard/popup-messages.admin-profile.update_failed_title'),
+                'message' => __('dashboard/popup-messages.admin-profile.info_update_failed_message')
             ]);
     }
 
@@ -95,13 +95,13 @@ trait AdminProfileTrait {
         return $updateAdminSocialLinks
             ? response()->json([
                 'type' => 'success',
-                'title' => 'Social Links Updated',
-                'message' => 'Your social media links have been updated successfully.'
+                'title' => __('dashboard/popup-messages.admin-profile.social_updated_title'),
+                'message' => __('dashboard/popup-messages.admin-profile.social_updated_message')
             ])
             : response()->json([
                 'type' => 'error',
-                'title' => 'Update Failed',
-                'message' => 'Unable to update your social media links. Please try again later.'
+                'title' => __('dashboard/popup-messages.admin-profile.update_failed_title'),
+                'message' => __('dashboard/popup-messages.admin-profile.social_update_failed_message')
             ]);
     }
 
@@ -122,16 +122,16 @@ trait AdminProfileTrait {
 
             return response()->json([
                 'type'    => 'success',
-                'title'   => 'Password Updated',
-                'message' => 'Your password has been updated successfully.'
+                'title'   => __('dashboard/popup-messages.admin-profile.password_updated_title'),
+                'message' => __('dashboard/popup-messages.admin-profile.password_updated_message')
             ]);
         }
 
         // Return error if verification fails
         return response()->json([
             'type'    => 'error',
-            'title'   => 'Operation Failed',
-            'message' => 'Something went wrong while processing your request. Please try again.'
+            'title'   => __('dashboard/popup-messages.admin-profile.operation_failed_title'),
+            'message' => __('dashboard/popup-messages.admin-profile.operation_failed_message')
         ]);
     }
 }

@@ -3,15 +3,14 @@
 namespace App\Traits\Dashboard\Categories;
 
 use Illuminate\Support\Facades\Storage;
-use App\Models\Dashboard\Categories\Category;
 
 trait UpdateCategoryTrait {
     // Trait method to handle updating a category
-    Public function updateCategory($request, $category){
+    public function updateCategory($request, $category){
 
         // Prevent changing the name of the default 'other' category
         if($category->name == 'other' && $request->name != 'other'){
-            return connectify('error', 'Update Failed', 'You cannot edit the default category name other.');
+            return connectify('error', __('dashboard/popup-messages.update-category.update_failed_title'), __('dashboard/popup-messages.update-category.default_other_name_message'));
         }
 
         // Handle image upload if a new image is provided
@@ -37,7 +36,7 @@ trait UpdateCategoryTrait {
 
         // Show success or error notification based on the update result
         $hasUpdated
-        ? connectify('success', 'Category Updated', 'The category has been updated successfully.')
-        : connectify('error', 'Update Failed', 'The category could not be updated. Please try again.');
+            ? connectify('success', __('dashboard/popup-messages.update-category.updated_title'), __('dashboard/popup-messages.update-category.updated_message'))
+            : connectify('error', __('dashboard/popup-messages.update-category.update_failed_title'), __('dashboard/popup-messages.update-category.update_failed_message'));
     }
 }

@@ -54,7 +54,7 @@ trait UpdatePostTrait {
 
         // Provide feedback to the user using notifications
         $postUpdated && $tagUpdated
-            ? connectify('success', 'Post Updated', 'The post has been updated successfully.')
-            : connectify('error', 'Update Failed', 'The post could not be updated.');        
+            ? connectify('success', __('dashboard/popup-messages.update-post.updated_title'), __('dashboard/popup-messages.update-post.updated_message'))
+            : connectify('error', __('dashboard/popup-messages.update-post.update_failed_title'), __('dashboard/popup-messages.update-post.update_failed_message'));        
     }
 }

@@ -35,7 +35,7 @@ trait CreatePostTrait {
 
         // Provide user feedback using connectify notifications
         $post && $tagCreated
-            ? connectify('success', 'Post Created', 'The post has been created successfully.')
-            : connectify('error', 'Creation Failed', 'The post could not be created. Please try again.');
+            ? connectify('success', __('dashboard/popup-messages.create-post.created_title'), __('dashboard/popup-messages.create-post.created_message'))
+            : connectify('error', __('dashboard/popup-messages.create-post.creation_failed_title'), __('dashboard/popup-messages.create-post.creation_failed_message'));
     }
 }

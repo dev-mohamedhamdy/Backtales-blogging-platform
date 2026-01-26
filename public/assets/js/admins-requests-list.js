@@ -86,7 +86,7 @@ $(document).ready(function () {
         const url = $('meta[name="admin-requests-management"]').attr('content');
         const token = $('meta[name="csrf-token"]').attr('content');
         const adminId = $(this).attr('data-x-id');
-        const hasAccepted = $(this).text().trim() === "Accept";
+        const hasAccepted = $(this).attr('data-x-submit') == "accept";
 
         $.ajax({
             url,

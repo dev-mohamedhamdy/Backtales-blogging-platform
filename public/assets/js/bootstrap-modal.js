@@ -12,6 +12,7 @@ adminModal.addEventListener('show.bs.modal', function(event) {
     const button = event.relatedTarget; // Button that triggered the modal
     const adminName = button.getAttribute('data-x-name');
     const adminId = button.getAttribute('data-x-id');
+    const actionSubmit = button.getAttribute('data-x-submit');
     const messageText = button.getAttribute('data-message-modal');
     const headerText = button.getAttribute('data-header-modal');
     const btnClassAdd = button.getAttribute('data-btn-class-modal');
@@ -30,6 +31,7 @@ adminModal.addEventListener('show.bs.modal', function(event) {
     btnConfirm.classList.remove(btnClassRemove);
     btnConfirm.textContent = btnContent;
     btnConfirm.setAttribute('data-x-id', adminId);
+    btnConfirm.setAttribute('data-x-submit', actionSubmit);
 });
 
 // Close modal programmatically

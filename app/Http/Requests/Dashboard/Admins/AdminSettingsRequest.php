@@ -37,7 +37,7 @@ class AdminSettingsRequest extends FormRequest {
                 ],
                 'f_name'        => 'required|string|max:50',
                 'l_name'        => 'required|string|max:50',
-                'personal_info' => 'nullable|string|max:1000',
+                'personal_info' => 'nullable|string|max:300',
                 'gender'        => 'nullable',
             ];
         }
@@ -51,7 +51,7 @@ class AdminSettingsRequest extends FormRequest {
                     'max:255',
                     'regex:/^[^\d]+$/' // No numbers allowed in address
                 ],
-                'state'   => 'required|string|max:100'
+                'state'   => 'nullable|string|max:100'
             ];
         }
         

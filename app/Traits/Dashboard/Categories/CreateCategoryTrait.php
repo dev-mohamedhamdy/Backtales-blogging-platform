@@ -6,7 +6,7 @@ use App\Models\Dashboard\Categories\Category;
 
 trait CreateCategoryTrait {
     // Trait method to handle creating a new category
-    Public function createCategory($request){
+    public function createCategory($request){
         // Generate a unique image name using timestamp and random number
         $imageName = time().rand(1000,9999).'.'.$request->image->extension();
         // Store the uploaded image in the specified path
@@ -21,7 +21,7 @@ trait CreateCategoryTrait {
 
         // Show a success or error notification based on the creation result
         $hasCreated
-            ? connectify('success', 'Category Created', 'The category has been created successfully.')
-            : connectify('error', 'Creation Failed', 'The category could not be created. Please try again.');
+            ? connectify('success', __('dashboard/popup-messages.create-category.created_title'), __('dashboard/popup-messages.create-category.created_message'))
+            : connectify('error', __('dashboard/popup-messages.create-category.creation_failed_title'), __('dashboard/popup-messages.create-category.creation_failed_message'));
     }
 }

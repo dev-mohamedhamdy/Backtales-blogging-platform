@@ -10,12 +10,12 @@
 					<!-- Table head -->
 					<thead class="table-dark">
 						<tr>
-							<th scope="col" class="border-0" ><p class="text-nowrap d-inline">User</p></th>
-							<th scope="col" class="border-0" ><p class="text-nowrap d-inline">Join date</p></th>
-							<th scope="col" class="border-0" ><p class="text-nowrap d-inline">Email</p></th>
-							<th scope="col" class="border-0" ><p class="text-nowrap d-inline">Reports</p></th>
-							<th scope="col" class="border-0" ><p class="text-nowrap d-inline">Status</p></th>
-							<th scope="col" class="border-0" ><p class="text-nowrap d-inline">Action</p></th>
+							<th scope="col" class="border-0"><p class="text-nowrap d-inline">{{ __('dashboard/users.user-list.user') }}</p></th>
+							<th scope="col" class="border-0"><p class="text-nowrap d-inline">{{ __('dashboard/users.user-list.join_date') }}</p></th>
+							<th scope="col" class="border-0"><p class="text-nowrap d-inline">{{ __('dashboard/users.user-list.email') }}</p></th>
+							<th scope="col" class="border-0"><p class="text-nowrap d-inline">{{ __('dashboard/users.user-list.reports') }}</p></th>
+							<th scope="col" class="border-0"><p class="text-nowrap d-inline">{{ __('dashboard/users.user-list.status') }}</p></th>
+							<th scope="col" class="border-0"><p class="text-nowrap d-inline">{{ __('dashboard/users.user-list.action') }}</p></th>
 						</tr>
 					</thead>
 
@@ -32,41 +32,61 @@
 										<img
 										src="{{ avatar_url($user, 'web') }}"
 										class="rounded-circle"
-										alt="avatar">
+										alt="{{ __('dashboard/users.user-list.avatar_alt') }}">
 									</div>
 									<div class="mb-0 ms-2">
 										<!-- Title -->
-										<h6 class="mb-0"><a href="{{ route('user.details', $user) }}" class="stretched-link">{{ $user->f_name." ".$user->l_name }}</a></h6>
+										<h6 class="mb-0">
+											<a href="{{ route('user.details', $user) }}" class="stretched-link">
+												{{ $user->f_name." ".$user->l_name }}
+											</a>
+										</h6>
 									</div>
 								</div>
 							</td>
 							<!-- Table data -->
-							<td>{{ date('d M Y', strtotime($user->created_at->toDateString())) }}</td>
+							<td>
+								{{ 
+                                  request()->is('en/dashboard/*') 
+                                  ? \Carbon\Carbon::parse($user	->created_at)->format('d M Y') 
+                                  : \Carbon\Carbon::parse($user	->created_at)->translatedFormat('d M Y') 
+                                }}
+							</td>
 							<!-- Table data -->
 							<td>{{ $user->email }}</td>
 							<!-- Table data -->
 							<td>0</td>
 							<!-- Table data -->
 							<td>
-                                   <span id="status-title" class="badge {{ $user->status == 'unban'? 'bg-success text-success' : 'bg-danger text-danger' }} bg-opacity-10  mb-2">{{ ucfirst($user->status) }}</span>
-                                   {{-- <span id="status-title" class="badge bg-success text-success bg-opacity-10  mb-2">{{ ucfirst('Unban') }}</span> --}}
-                               </td>
+                                <span id="status-title" class="badge {{ $user->status == 'unban'? 'bg-success text-success' : 'bg-danger text-danger' }} bg-opacity-10 mb-2">
+                                    {{ __('dashboard/users.user-list.user_status.'.$user->status) }}
+                                </span>
+                            </td>
 							<!-- Table data -->
 							<td>
 								<div class="d-flex gap-2 align-items-center">
-									<button class="btn btn-light btn-round mb-0" id="update-status" data-x-id="{{ $user->id }}" data-x-status="{{ $user->status }}" data-bs-placement="top" title="{{ $user->status == 'ban' ? 'Unban' : 'Ban' }}"><i class="bi {{ $user->status == 'ban' ? 'text-danger bi-ban-fill' : 'bi-slash-circle' }}" id="status-icon"></i></button>
+									<button class="btn btn-light btn-round mb-0" 
+										id="update-status" 
+										data-x-id="{{ $user->id }}" 
+										data-x-status="{{ $user->status }}" 
+										data-bs-placement="top" 
+										title="{{ $user->status == 'ban' ? __('dashboard/users.user-list.unban') : __('dashboard/users.user-list.ban') }}">
+										<i class="bi {{ $user->status == 'ban' ? 'text-danger bi-ban-fill' : 'bi-slash-circle' }}" id="status-icon"></i>
+									</button>
+
                                     <button class="btn btn-light btn-round mb-0"
                                         data-bs-toggle="modal" 
                                         data-bs-target="#generalModal" 
                                         data-x-id="{{ $user->id }}" 
                                         data-x-name="{{ $user->f_name." ".$user->l_name }}"
-                                        data-message-modal="Are you sure you want to delete user"
-                                        data-header-modal="Delete user"
+                                        data-message-modal="{{ __('dashboard/users.user-list.delete_confirm_message') }}"
+                                        data-header-modal="{{ __('dashboard/users.user-list.delete_user') }}"
                                         data-btn-class-modal="btn-danger"
                                         data-btn-class-rem-modal="btn-success"
-                                        data-btn-content-modal="Delete" 
+                                        data-btn-content-modal="{{ __('dashboard/buttons.delete_btn') }}" 
                                         data-bs-placement="top" 
-                                        title="Delete"><i class="bi bi-trash btn-render-modal"></i>
+                                        title="{{ __('dashboard/buttons.delete_btn') }}">
+										<i class="bi bi-trash btn-render-modal"></i>
                                     </button>
 								</div>
 							</td>
@@ -75,9 +95,10 @@
 					</tbody>
 					<!-- Table body END -->
 				</table>
+
                 <div @class(['board-message', 'd-none' => $users[0] != null])>
                     <p class="h2">
-                        There are no users here.
+                        {{ __('dashboard/users.user-list.no_users') }}
                     </p>
                 </div>
 			</div>

@@ -27,8 +27,8 @@ trait DestroyPostTrait {
         // Return a JSON response indicating success
         return response()->json([
             'type'    => 'success',
-            'title'   => 'Post Deleted',
-            'message' => 'The post has been deleted successfully.'
+            'title'   => __('dashboard/popup-messages.delete-post.deleted_title'),
+            'message' => __('dashboard/popup-messages.delete-post.deleted_message')
         ]);     
     }
 }

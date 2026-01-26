@@ -24,14 +24,14 @@ trait EmailVerificationTrait {
         // If the code does not match → return error
         if (! $verify_code) {
             return back()->withErrors([
-                'message' => 'The verification code you entered is incorrect.',
+                'message' => __('auth.code_incorrect'),
             ]);
         }
 
         // If the code is expired → return error
         if (! $verify_expire_date) {
             return back()->withErrors([
-                'message' => 'The verification code has expired. Please request a new one.',
+                'message' => __('auth.code_expired'),
             ]);
         }
 

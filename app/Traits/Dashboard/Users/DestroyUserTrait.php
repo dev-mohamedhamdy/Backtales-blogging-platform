@@ -25,8 +25,8 @@ trait DestroyUserTrait {
         if (! $user) {
             return response()->json([
                 'type'    => 'error',
-                'title'   => 'User Not Found',
-                'message' => 'The specified user does not exist.',
+                'title'   => __('dashboard/users.user-delete.not_found_title'),
+                'message' => __('dashboard/users.user-delete.not_found_message'),
             ]);
         }
 
@@ -36,8 +36,8 @@ trait DestroyUserTrait {
         // Return a success JSON response
         return response()->json([
             'type'    => 'success',
-            'title'   => 'User Deleted',
-            'message' => 'The user account has been deleted successfully.',
+            'title'   => __('dashboard/users.user-delete.deleted_title'),
+            'message' => __('dashboard/users.user-delete.deleted_message'),
         ]);
     }
 }

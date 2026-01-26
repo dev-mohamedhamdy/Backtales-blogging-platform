@@ -11,7 +11,7 @@
 				<div class="col-12">
 					<!-- Author info START -->
 					<div class="profile_card bg-primary bg-opacity-10 d-md-flex p-3 p-sm-4 my-3 text-center text-md-start rounded ">
-						<a href="{{ route('admin.profile.settings') }}" class="btn btn-xs btn-primary-soft btn_pofile_setting" >Settings</a>
+						<a href="{{ route('admin.profile.settings') }}" class="btn btn-xs btn-primary-soft btn_pofile_setting" >{{ __('dashboard/buttons.settings') }}</a>
 						<!-- Avatar -->
 						<div class="me-0 me-md-4">
 							<div class="avatar avatar-xxl">
@@ -22,7 +22,7 @@
 							</div>
 							<!-- Post count -->
 							<div class="text-center mt-n3 position-relative">
-								<span class="badge bg-danger fs-6">{{ ucfirst($admin->role) }} <i class="bi bi-person-circle"></i></span>
+								<span class="badge bg-danger fs-6">{{ __("dashboard/admins.admin-roles.".$admin->role) }} <i class="bi bi-person-circle"></i></span>
 							</div>
 						</div>
 						<!-- Info -->
@@ -72,16 +72,16 @@
     <section class="position-relative pt-0">
         <div class="container">
             <div class="row">
-        <div class="col-12 mb-3">
-            <h2>The Latest from Louis Ferguson</h2>
-        </div>
+                <div class="col-12 mb-3">
+                    <h2>{{ __("dashboard/admins.admin-profile.latest_from")." ".$admin->f_name }}</h2>
+                </div>
                 <!-- Main Post START -->
                 <div class="col-12 posts-container">
                     @include('Dashboard/components/Pages/posts-profile')
                 </div>
                 <!-- Load more START -->
                 <div class="col-12 text-center mt-5">
-                    <button type="button" class="btn btn-primary-soft {{ !$posts->hasMorePages() ? 'd-none' : '' }}" id="load-more">Load more post <i class="bi bi-arrow-down-circle ms-2 align-middle"></i></button>
+                    <button type="button" class="btn btn-primary-soft {{ !$posts->hasMorePages() ? 'd-none' : '' }}" id="load-more">{{ __("dashboard/buttons.load_more_post") }} <i class="bi bi-arrow-down-circle ms-2 align-middle"></i></button>
                 </div>
                 <!-- Load more END -->
                 <!-- Main Post END -->

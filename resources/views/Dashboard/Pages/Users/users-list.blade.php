@@ -5,11 +5,11 @@
 	<!-- ======================= Author list START -->
 	<section class="py-4">
 		<div class="container">
-		<!-- Author list title START -->
+			<!-- Author list title START -->
 			<div class="row g-4 pb-4">
 				<div class="col-12">
 					<div class="d-sm-flex justify-content-between align-items-center">
-						<h1 class="mb-sm-0 h2">Users list</h1>			
+						<h1 class="mb-sm-0 h2">{{ __('dashboard/users.user-list.users_list') }}</h1>			
 					</div>
 				</div>
 			</div>
@@ -24,19 +24,29 @@
 							<div class="row g-3 align-items-center justify-content-between">
 								<!-- Search bar -->
 								<div class="col-md-8 col-sm-12 col-12">
-                                    <form class="rounded position-relative">
-                                        <input class="form-control bg-transparent" id="admin-search" type="text" placeholder="Search" aria-label="Search">
-                                        <button id="btn-search-reset" class="btn search-reset d-none" type="reset"><i class=" bi bi-x-lg fs-6 "></i></button>
-                                        <button id="btn-search" class="btn bg-success h-100 border-0  py-0 position-absolute top-50 end-0 translate-middle-y" type="submit"><i class="fas fa-search fs-6 text-light "></i></button>
-                                    </form>
-                                </div>
+									<form class="rounded position-relative">
+										<input 
+											class="form-control bg-transparent" 
+											id="admin-search" 
+											type="text" 
+											placeholder="{{ __('dashboard/users.user-list.search_placeholder') }}" 
+											aria-label="{{ __('dashboard/users.user-list.search_aria') }}"
+										>
+										<button id="btn-search-reset" class="btn search-reset d-none" type="reset">
+											<i class=" bi bi-x-lg fs-6 "></i>
+										</button>
+										<button id="btn-search" class="btn bg-success h-100 border-0 py-0 position-absolute top-50 end-0 translate-middle-y" type="submit">
+											<i class="fas fa-search fs-6 text-light "></i>
+										</button>
+									</form>
+								</div>
 							</div>
 							<!-- Search and select END -->
 						</div>
 						<!-- Card header END -->
-                        <div id="users-table">
-                            @include('Dashboard.components.Pages.user-table')
-                        </div>
+						<div id="users-table">
+							@include('Dashboard.components.Pages.user-table')
+						</div>
 					</div>
 					<!-- Card END -->
 				</div>

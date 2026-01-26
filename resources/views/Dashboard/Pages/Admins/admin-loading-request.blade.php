@@ -4,11 +4,11 @@
     <div class="container suspended-container">
         <div class="d-flex content">
             <div class="img-box">
-                <img src="{{ asset('assets/images/blog/pages/loading.png') }}" alt="access-denied.png">
+                <img src="{{ asset('assets/images/blog/pages/loading.png') }}" alt="loading.png">
             </div>
             <div class="text-box">
-                <h1>I received your request</h1>
-                <p>The owner will review your request as soon as possible. Have a nice day.</p>
+                <h1>{{ __('dashboard/admins.admin-loading-request.title') }}</h1>
+                <p>{{ __('dashboard/admins.admin-loading-request.content') }}</p>
             </div>
         </div>
     </div>

@@ -47,13 +47,13 @@ trait AboutSettingTrait {
         $isUpdated
             ? connectify(
                 'success',
-                'Settings Updated',
-                'About page settings have been updated successfully.'
+                __('dashboard/popup-messages.about-setting.settings_updated_title'),
+                __('dashboard/popup-messages.about-setting.settings_updated_message')
             )
             : connectify(
                 'error',
-                'Update Failed',
-                'Failed to update about page settings. Please try again.'
+                __('dashboard/popup-messages.about-setting.update_failed_title'),
+                __('dashboard/popup-messages.about-setting.update_failed_message')
             );
     }
 }

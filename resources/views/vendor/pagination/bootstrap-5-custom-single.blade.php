@@ -6,11 +6,11 @@
                 {{-- Previous Page Link --}}
                 @if ($paginator->onFirstPage())
                     <li class="page-item disabled">
-                        <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Prev</a>
+                        <a class="page-link" href="#" tabindex="-1" aria-disabled="true">{{ __('pagination.prev') }}</a>
                     </li>
                 @else
                     <li class="page-item">
-                        <a class="page-link" href="{{ $paginator->previousPageUrl() }}" rel="prev">Prev</a>
+                        <a class="page-link" href="{{ $paginator->previousPageUrl() }}" rel="prev">{{ __('pagination.prev') }}</a>
                     </li>
                 @endif
 
@@ -46,13 +46,13 @@
                             </li>
                         @endfor
 
-                        <li class="page-item disabled"><span class="page-link">..</span></li>
+                        <li class="page-item disabled"><span class="page-link">{{ __('pagination.ellipsis') }}</span></li>
                         <li class="page-item"><a class="page-link" href="{{ $paginator->url($last) }}">{{ $last }}</a></li>
 
                     @elseif ($current > $last - 3)
                         {{-- Near the end --}}
                         <li class="page-item"><a class="page-link" href="{{ $paginator->url(1) }}">1</a></li>
-                        <li class="page-item disabled"><span class="page-link">..</span></li>
+                        <li class="page-item disabled"><span class="page-link">{{ __('pagination.ellipsis') }}</span></li>
 
                         @for ($page = $last - 4; $page <= $last; $page++)
                             <li class="page-item {{ $page == $current ? 'active' : '' }}">
@@ -67,7 +67,7 @@
                     @else
                         {{-- In the middle --}}
                         <li class="page-item"><a class="page-link" href="{{ $paginator->url(1) }}">1</a></li>
-                        <li class="page-item disabled"><span class="page-link">..</span></li>
+                        <li class="page-item disabled"><span class="page-link">{{ __('pagination.ellipsis') }}</span></li>
 
                         @for ($page = $current - 1; $page <= $current + 1; $page++)
                             <li class="page-item {{ $page == $current ? 'active' : '' }}">
@@ -79,7 +79,7 @@
                             </li>
                         @endfor
 
-                        <li class="page-item disabled"><span class="page-link">..</span></li>
+                        <li class="page-item disabled"><span class="page-link">{{ __('pagination.ellipsis') }}</span></li>
                         <li class="page-item"><a class="page-link" href="{{ $paginator->url($last) }}">{{ $last }}</a></li>
                     @endif
                 @endif
@@ -87,11 +87,11 @@
                 {{-- Next Page Link --}}
                 @if ($paginator->hasMorePages())
                     <li class="page-item">
-                        <a class="page-link" href="{{ $paginator->nextPageUrl() }}" rel="next">Next</a>
+                        <a class="page-link" href="{{ $paginator->nextPageUrl() }}" rel="next">{{ __('pagination.next') }}</a>
                     </li>
                 @else
                     <li class="page-item disabled">
-                        <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Next</a>
+                        <a class="page-link" href="#" tabindex="-1" aria-disabled="true">{{ __('pagination.next') }}</a>
                     </li>
                 @endif
 

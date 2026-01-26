@@ -78,12 +78,15 @@ $(document).ready(function(){
         let tr = $(this).closest('tr');
 
         // Update the text and classes of status elements dynamically 
+        let lang = window.location.pathname.split('/')[1];
+        let banText = lang == 'en' ? 'Ban' : 'حظر';
+        let unbanText = lang == 'en' ? 'Unban' : 'إلغاء الحظر'; 
         if(status === 'ban'){
-            tr.find('#status-title').text('Unban').removeClass('bg-danger text-danger').addClass('bg-success text-success');
+            tr.find('#status-title').text(unbanText).removeClass('bg-danger text-danger').addClass('bg-success text-success');
             tr.find('#update-status').attr('data-x-status', 'unban')
             tr.find('#status-icon').removeClass('text-danger bi-ban-fill').addClass('bi-slash-circle');
         } else {
-            tr.find('#status-title').text('Ban').removeClass('bg-success text-success').addClass('bg-danger text-danger');
+            tr.find('#status-title').text(banText).removeClass('bg-success text-success').addClass('bg-danger text-danger');
             tr.find('#update-status').attr('data-x-status', 'ban')
             tr.find('#status-icon').removeClass('bi-slash-circle').addClass('text-danger bi-ban-fill');
         }

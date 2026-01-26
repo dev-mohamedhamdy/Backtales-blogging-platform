@@ -11,12 +11,41 @@
                     <!-- Table head -->
                     <thead class="table-dark">
                         <tr>
-                            <th scope="col" class="border-0" ><p class="text-nowrap d-inline">Admin</p></th>
-                            <th scope="col" class="border-0" ><p class="text-nowrap d-inline">Join date</p></th>
-                            <th scope="col" class="border-0" ><p class="text-nowrap d-inline">Email</p></th>
-                            <th scope="col" class="border-0" ><p class="text-nowrap d-inline">Role</p></th>
-                            <th scope="col" class="border-0" ><p class="text-nowrap d-inline">Status</p></th>
-                            <th scope="col" class="border-0" ><p class="text-nowrap d-inline">Action</p></th>
+                            <th scope="col" class="border-0">
+                                <p class="text-nowrap d-inline">
+                                    {{ __('dashboard/admins.admin-general.admin') }}
+                                </p>
+                            </th>
+
+                            <th scope="col" class="border-0">
+                                <p class="text-nowrap d-inline">
+                                    {{ __('dashboard/admins.admin-list.join_date') }}
+                                </p>
+                            </th>
+
+                            <th scope="col" class="border-0">
+                                <p class="text-nowrap d-inline">
+                                    {{ __('dashboard/admins.admin-general.email') }}
+                                </p>
+                            </th>
+
+                            <th scope="col" class="border-0">
+                                <p class="text-nowrap d-inline">
+                                    {{ __('dashboard/admins.admin-list.role') }}
+                                </p>
+                            </th>
+
+                            <th scope="col" class="border-0">
+                                <p class="text-nowrap d-inline">
+                                    {{ __('dashboard/admins.admin-list.status') }}
+                                </p>
+                            </th>
+
+                            <th scope="col" class="border-0">
+                                <p class="text-nowrap d-inline">
+                                    {{ __('dashboard/admins.admin-general.action') }}
+                                </p>
+                            </th>
                         </tr>
                     </thead>
 
@@ -46,30 +75,32 @@
                             <!-- Table data -->
                             <td>{{ $admin->email }}</td>
                             <!-- Table data -->
-                            <td>{{ ucfirst($admin->role) }}</td>
+                            <td>{{  __("dashboard/admins.admin-roles.".$admin->role)  }}</td>
                             <!-- Table data -->
                             <td>
-                                <span id="status-title" class="badge {{ $admin->status == 'active'? 'bg-success text-success' : 'bg-danger text-danger' }} bg-opacity-10  mb-2">{{ ucfirst($admin->status) }}</span>
+                                <span id="status-title" class="badge {{ $admin->status == 'active'? 'bg-success text-success' : 'bg-danger text-danger' }} bg-opacity-10  mb-2">{{ $admin->status == 'active' ? __('dashboard/admins.admin-list.active') : __('dashboard/admins.admin-list.suspended') }}</span>
                             </td>
                             <!-- Table data -->
                             <td>
                                 <div class="d-flex gap-2 align-items-center">
-                                    <a href="{{ route('admin.edit', $admin) }}" class="btn btn-light btn-round mb-0 {{ auth()->guard('admin')->user()->role != 'owner' && $admin->role == 'owner' ? 'disabled' : '' ; }}" data-bs-placement="top" title="Edit" ><i class="bi bi-pencil-square"></i></a>
+                                    <a href="{{ route('admin.edit', $admin) }}" class="btn btn-light btn-round mb-0 {{ auth()->guard('admin')->user()->role != 'owner' && $admin->role == 'owner' ? 'disabled' : '' ; }}" data-bs-placement="top" title="{{ __('dashboard/admins.admin-list.edit') }}" ><i class="bi bi-pencil-square"></i></a>
                             
                                     <button class="btn btn-light btn-round mb-0"
                                         data-bs-toggle="modal" 
                                         @disabled(! auth()->guard('admin')->user()->can('owner.access') || $admin->role == 'owner') 
                                         data-bs-target="#generalModal" 
                                         data-x-id="{{ $admin->id }}" 
-                                        data-x-name="{{ $admin->f_name." ".$admin->l_name }}"
-                                        data-message-modal="Are you sure you want to delete admin"
-                                        data-header-modal="Delete admin"
+                                        data-x-name="{{ $admin->f_name.' '.$admin->l_name }}"
+                                        data-message-modal="{{ __('dashboard/admins.admin-list.delete_message') }}"
+                                        data-header-modal="{{ __('dashboard/admins.admin-list.delete_header') }}"
                                         data-btn-class-modal="btn-danger"
                                         data-btn-class-rem-modal="btn-success"
-                                        data-btn-content-modal="Delete" 
+                                        data-btn-content-modal="{{ __('dashboard/admins.admin-list.delete_btn') }}" 
                                         data-bs-placement="top" 
-                                        title="Delete"><i class="bi bi-trash btn-render-modal"></i>
+                                        title="{{ __('dashboard/admins.admin-list.delete_btn') }}">
+                                        <i class="bi bi-trash btn-render-modal"></i>
                                     </button>
+
 
                                     <label class="switch">
                                     <input type="checkbox" id="update_status" data-x-id={{ $admin->id }} @checked($admin->status == 'active') @disabled(! auth()->guard('admin')->user()->can('owner.access') || $admin->role == 'owner') >
@@ -85,9 +116,7 @@
                     <!-- Table body END -->
                 </table>
                 <div @class(['board-message', 'd-none' => $activeAdmins[0] != null])>
-                    <p class="h2">
-                        There is no admin with this information.
-                    </p>
+                    <p class="h2"> {{ __('dashboard/admins.admin-list.no_admin_found') }} </p>
                 </div>
             </div>
             <!-- Table END -->

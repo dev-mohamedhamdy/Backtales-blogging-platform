@@ -8,18 +8,18 @@
     <section>
         <div class="container">
             <div class="row">
-        <div class="col-md-10 col-lg-8 col-xl-6 mx-auto">
-            <div class="bg-primary bg-opacity-10 rounded p-4 p-sm-5">
-                        <h2>Create Your New Password</h2>
+                <div class="col-md-10 col-lg-8 col-xl-6 mx-auto">
+                    <div class="bg-primary bg-opacity-10 rounded p-4 p-sm-5">
+                        <h2>{{ __('auth.reset-password-form.title') }}</h2>
                         <!-- Form START -->
                         <form class="mt-4" method="POST" action="{{ route('reset.password.process') }}">
                             @csrf
 
                             <!-- Password -->
                             <div class="mb-3 position-relative">
-                                <label class="form-label" for="signupPassword">Password</label>
+                                <label class="form-label" for="signupPassword">{{ __('auth.reset-password-form.password_label') }}</label>
                                 <div class="input-group show_pass_container">
-                                    <input name="password" type="password" class="form-control" id="signupPassword" placeholder="*********">
+                                    <input name="password" type="password" class="form-control" id="signupPassword" placeholder="{{ __('auth.reset-password-form.password_placeholder') }}" >
                                     <i class="bi bi-eye btn_show_pass toggle-password" onclick="togglePassword()" tabindex="-1"></i>
                                 </div>
                                 @error('password')                                    
@@ -31,9 +31,10 @@
 
                             <!-- Confirm Password -->
                             <div class="mb-3 position-relative">
-                                <label class="form-label" for="signupConfirmPassword">Confirm Password</label>
+                                <label class="form-label" for="signupConfirmPassword">{{ __('auth.reset-password-form.confirm_password_label') }}</label>
+
                                 <div class="input-group show_pass_container">
-                                    <input name="password_confirmation" type="password" class="form-control" id="signupConfirmPassword" placeholder="*********">
+                                    <input name="password_confirmation" type="password" class="form-control" id="signupConfirmPassword" placeholder="{{ __('auth.reset-password-form.password_placeholder') }}" >
                                     <i class="bi bi-eye btn_show_pass toggle-password" onclick="togglePassword()" tabindex="-1"></i>
                                 </div>
                                 @error('password')                                    
@@ -47,18 +48,22 @@
                             <!-- Button -->
                             <div class="row align-items-center">
                                 <div class="col-12 mt-3">
-                                    <button type="submit" class="btn btn-success col-12">Submit</button>
+                                    <button type="submit" class="btn btn-success col-12">
+                                        {{ __('dashboard/buttons.submit_btn') }}
+                                    </button>
                                 </div>
                             </div>
                         </form>
                         <!-- Form END -->
+
+                    </div>
+                </div>
             </div>
-        </div>
-        </div>
         </div>
     </section>
     <!-- =======================
     Inner intro END -->
+
 
     </main>
     <!-- **************** MAIN CONTENT END **************** -->

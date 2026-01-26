@@ -35,14 +35,18 @@ function startCountdown() {
     const remaining = Math.floor((expiryTime - now) / 1000);
 
     if (remaining > 0) {
+      let lang = window.location.pathname.split('/')[1];
+      let resendInText = lang == 'en' ? 'Resend in' : 'إعادة الإرسال في';
+      resendBtn.innerHTML = `${resendInText} <span id="timer">${remaining}</span>s`;
       resendBtn.disabled = true;
       resendBtn.style.pointerEvents = "none";
-      resendBtn.innerHTML = `Resend in <span id="timer">${remaining}</span>s`;
     } else {
       clearInterval(countdownInterval);
+      let lang = window.location.pathname.split('/')[1];
+      let resendText = lang == 'en' ? 'Resend' : 'إعادة الإرسال';
+      resendBtn.innerHTML = `<u>${resendText}</u>`;
       resendBtn.disabled = false;
       resendBtn.style.pointerEvents = "auto";
-      resendBtn.innerHTML = "<u>Resend</u>";
       localStorage.removeItem(timerKey);
     }
   }, 1000);
@@ -69,9 +73,11 @@ window.addEventListener("DOMContentLoaded", () => {
   if (expiry && expiry > Date.now()) {
     startCountdown();
   } else {
+    let lang = window.location.pathname.split('/')[1];
+    let resendText = lang == 'en' ? 'Resend' : 'إعادة الإرسال';
+    resendBtn.innerHTML = `<u>${resendText}</u>`;
     resendBtn.disabled = false;
     resendBtn.style.pointerEvents = "auto";
-    resendBtn.innerHTML = "<u>Resend</u>";
     localStorage.removeItem(timerKey); // تنظيف
   }
 });

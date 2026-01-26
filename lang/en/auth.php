@@ -1,20 +1,16 @@
 <?php
+ 
+/*
+|--------------------------------------------------------------------------
+| Authentication Language Lines
+|--------------------------------------------------------------------------
+|
+| The following language lines are used for authentication-related messages
+| across both the dashboard and the website. The file dynamically loads
+| the appropriate language file based on the current request path.
+|
+*/
 
-return [
-
-    /*
-    |--------------------------------------------------------------------------
-    | Authentication Language Lines
-    |--------------------------------------------------------------------------
-    |
-    | The following language lines are used during authentication for various
-    | messages that we need to display to the user. You are free to modify
-    | these language lines according to your application's requirements.
-    |
-    */
-
-    'failed' => 'These credentials do not match our records.',
-    'password' => 'The provided password is incorrect.',
-    'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
-
-];
+return request()->is('*/dashboard/*')
+    ? include __DIR__ .'/dashboard/auth.php'
+    : include __DIR__ .'/web/auth.php';

@@ -29,14 +29,14 @@ trait ResetPasswordTrait {
         // If the code is incorrect
         if (! $verify_code) {
             return back()->withErrors([
-                'message' => 'The verification code you entered is incorrect.',
+                'message' => __('auth.code_incorrect'),
             ]);
         }
 
         // If the code has expired
         if (! $verify_expire_date) {
             return back()->withErrors([
-                'message' => 'The verification code has expired. Please request a new one.',
+                'message' => __('auth.code_expired'),
             ]);
         }
 

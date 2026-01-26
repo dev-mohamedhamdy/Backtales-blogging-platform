@@ -7,8 +7,8 @@
                 <img src="{{ asset('assets/images/blog/pages/access-denied.png') }}" alt="access-denied.png">
             </div>
             <div class="text-box">
-                <h1>Your account is suspended</h1>
-                <p>Your account has been suspended by the owner. You cannot perform any activities at this time. You can contact the owner to reactivate your account.</p>
+                <h1>{{ __('dashboard/admins.admin-suspended.title') }}</h1>
+                <p>{{ __('dashboard/admins.admin-suspended.content') }}</p>
             </div>
         </div>
     </div>

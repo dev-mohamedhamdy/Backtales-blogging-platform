@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Storage;
 
 trait DestroyCategoryTrait {
     // Trait method to handle deleting a category
-    Public function destroyCategory($request){
+    public function destroyCategory($request){
         // Find the category by ID
         $category = Category::find($request->id);
 
@@ -32,16 +32,16 @@ trait DestroyCategoryTrait {
             // Return JSON response indicating success
             return response()->json([
                 'type' => 'success',
-                'title' => 'Category Deleted',
-                'message' => 'The category has been deleted successfully.'
+                'title' => __('dashboard/popup-messages.delete-category.deleted_title'),
+                'message' => __('dashboard/popup-messages.delete-category.deleted_message')
             ]);
         }
 
         // Return JSON response indicating deletion is blocked
         return response()->json([
             'type' => 'error',
-            'title' => 'Action Blocked',
-            'message' => 'You cannot delete this category.'
+            'title' => __('dashboard/popup-messages.delete-category.action_blocked_title'),
+            'message' => __('dashboard/popup-messages.delete-category.action_blocked_message')
         ]);
     }
 }

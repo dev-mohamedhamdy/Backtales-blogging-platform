@@ -14,27 +14,26 @@
         <div class="row pb-4">
           <div class="col-12">
             <!-- Title -->
-            <h1 class="mb-0 h2">Create a post</h1>
+            <h1 class="mb-0 h2">{{ __('dashboard/posts.create-post.create_post_title') }}</h1>
           </div>
         </div>
         <div class="row">
           <div class="col-12">
-            <!-- Chart START -->
+            <!-- Card START -->
             <div class="card border">
-              <!-- Card body -->
               <div class="card-body">
-
 
                 <!-- Form START -->
                 <form id="post-form" action="{{ route('post.create') }}" method="POST" enctype="multipart/form-data">
                   @csrf
+                  <!-- Language Tabs -->
                   <ul class="nav nav-pills mb-3 justify-content-start" id="pills-tab" role="tablist">
                     <li class="nav-item position-relative" role="presentation">
                       @error('*.en')
                         <span class="notif-badge animation-blink"></span>
                       @enderror
                       <button class="nav-link active" id="pills-one-tab" data-bs-toggle="pill" data-bs-target="#pills-one" type="button" role="tab">
-                        English 
+                        {{ __('dashboard/posts.create-post.english') }}
                       </button>
                     </li>
                     <li class="nav-item position-relative" role="presentation">
@@ -42,63 +41,48 @@
                         <span class="notif-badge animation-blink"></span>
                       @enderror
                       <button class="nav-link" id="pills-two-tab" data-bs-toggle="pill" data-bs-target="#pills-two" type="button" role="tab">
-                        Arabic
+                        {{ __('dashboard/posts.create-post.arabic') }}
                       </button>
                     </li>
                   </ul>
+
                   <!-- Main form start -->
                   <div class="row">
                     <div class="tab-content border p-3 rounded bg-light" id="pills-tabContent">
-    
+
                       <!-- English -->
                       <div class="tab-pane fade show active" id="pills-one" role="tabpanel">
                         <!-- Post name -->
                         <div class="col-12">
                           <div class="mb-3">
-                            <label class="form-label">Post name</label>
-                            <input id="con-name" name="title[en]" value="{{ old('title.en') }}" type="text" class="form-control" placeholder="Post name" />
-                            @error('title.en')                                    
-                                  <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">
-                                      {{ $message }}
-                                  </div>
+                            <label class="form-label">{{ __('dashboard/posts.create-post.post_name') }}</label>
+                            <input id="con-name" name="title[en]" value="{{ old('title.en') }}" type="text" class="form-control" placeholder="{{ __('dashboard/posts.create-post.post_name') }}" />
+                            @error('title.en')                                  
+                              <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">{{ $message }}</div>
                             @enderror
                           </div>
                         </div>
-
 
                         <!-- Short description -->
                         <div class="col-12">
                           <div class="mb-3">
-                            <label class="form-label">Short description </label>
-                            <textarea class="form-control" name="description[en]" rows="3" placeholder="Add description">{{ old('description.en') }}</textarea>
-                            @error('description.en')                                    
-                                <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">
-                                    {{ $message }}
-                                </div>
+                            <label class="form-label">{{ __('dashboard/posts.create-post.short_description') }}</label>
+                            <textarea class="form-control" name="description[en]" rows="3" placeholder="{{ __('dashboard/posts.create-post.add_description') }}">{{ old('description.en') }}</textarea>
+                            @error('description.en')                                  
+                              <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">{{ $message }}</div>
                             @enderror
                           </div>
                         </div>
 
-                        <!-- Main toolbar -->
+                        <!-- Post body -->
                         <div class="col-md-12">
-                          <!-- Subject -->
                           <div class="mb-3">
-                            <label class="form-label">Post body</label>
-
-                            <!-- Editor toolbar -->
-                            <div class="bg-light border border-bottom-0 rounded-top p-0 m-0" id="quilltoolbar">
-                             <!-- js -->
-                            </div>
-                            <!-- Main editor -->
-                            <div class="bg-body border rounded-bottom h-300 overflow-hidden quilleditor"  id="quilleditor-en">{!! old('body.en')  !!}</div>
-
-
-                            <!-- Hidden input to hold content -->
+                            <label class="form-label">{{ __('dashboard/posts.create-post.post_body') }}</label>
+                            <div class="bg-light border border-bottom-0 rounded-top p-0 m-0" id="quilltoolbar"></div>
+                            <div class="bg-body border rounded-bottom h-300 overflow-hidden quilleditor"  id="quilleditor-en">{!! old('body.en') !!}</div>
                             <input type="hidden" name="body[en]" id="hidden-input-en" />
-                            @error('body.en')                                    
-                                <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">
-                                    {{ $message }}
-                                </div>
+                            @error('body.en')                                  
+                              <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">{{ $message }}</div>
                             @enderror
                           </div>
                         </div>
@@ -108,48 +92,34 @@
                         <!-- Post name -->
                         <div class="col-12">
                           <div class="mb-3">
-                            <label class="form-label">Post name</label>
-                            <input id="con-name" value="{{ old('title.ar') }}" name="title[ar]" type="text" class="form-control text-end" placeholder="اسم المقاله" />
-                            @error('title.ar')                                    
-                                <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">
-                                    {{ $message }}
-                                </div>
+                            <label class="form-label">{{ __('dashboard/posts.create-post.post_name_ar') }}</label>
+                            <input id="con-name" value="{{ old('title.ar') }}" name="title[ar]" type="text" class="form-control text-end" placeholder="{{ __('dashboard/posts.create-post.post_name_ar') }}" />
+                            @error('title.ar')                                  
+                              <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">{{ $message }}</div>
                             @enderror
                           </div>
                         </div>
-
 
                         <!-- Short description -->
                         <div class="col-12">
                           <div class="mb-3">
-                            <label class="form-label">Short description </label>
-                            <textarea class="form-control text-end" name="description[ar]" rows="3" placeholder="وصف المقاله">{{ old('description.ar') }}</textarea>
-                            @error('description.ar')                                    
-                                <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">
-                                    {{ $message }}
-                                </div>
+                            <label class="form-label">{{ __('dashboard/posts.create-post.short_description_ar') }}</label>
+                            <textarea class="form-control text-end" name="description[ar]" rows="3" placeholder="{{ __('dashboard/posts.create-post.add_description_ar') }}">{{ old('description.ar') }}</textarea>
+                            @error('description.ar')                                  
+                              <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">{{ $message }}</div>
                             @enderror
                           </div>
                         </div>
 
-                        <!-- Main toolbar -->
+                        <!-- Post body -->
                         <div class="col-md-12">
-                          <!-- Subject -->
                           <div class="mb-3">
-                            <label class="form-label">Post body</label>
-
-                            <!-- Editor toolbar -->
-                            <div class="bg-light border border-bottom-0 rounded-top p-0 m-0" id="quilltoolbar">
-                             <!-- js -->
-                            </div>
-                            <!-- Main editor -->
+                            <label class="form-label">{{ __('dashboard/posts.create-post.post_body') }}</label>
+                            <div class="bg-light border border-bottom-0 rounded-top p-0 m-0" id="quilltoolbar"></div>
                             <div class="bg-body border rounded-bottom h-300 overflow-hidden quilleditor"  id="quilleditor-ar">{!! old('body.ar') !!}</div>
-                            <!-- Hidden input to hold content -->
                             <input type="hidden" name="body[ar]" id="hidden-input-ar" />
-                            @error('body.ar')                                    
-                                <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">
-                                    {{ $message }}
-                                </div>
+                            @error('body.ar')                                  
+                              <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">{{ $message }}</div>
                             @enderror
                           </div>
                         </div>
@@ -157,20 +127,18 @@
                     </div>
 
                     <!-- Image -->
-                    <div class="col-12 mt-4">
+                    <div class="col-12 mt-2 mb-3">
                       <div class="mb-3">
                         <div class="row align-items-center mb-2">
                           <div class="col-sm-8 col-md-10 position-relative mb-3">
-                            <h6 class="my-2">Add blog image </h6>
+                            <h6 class="my-2">{{ __('dashboard/posts.create-post.add_blog_image') }}</h6>
                             <label class="w-100" style="cursor:pointer;">
                               <span>
                                 <input class="form-control stretched-link" type="file" name="image" id="image-input">
                               </span>
                             </label>
-                            @error('image')                                    
-                            <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">
-                                {{ $message }}
-                            </div>
+                            @error('image')                                  
+                              <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">{{ $message }}</div>
                             @enderror
                           </div>
                           <div class="col-4 mb-3">
@@ -182,61 +150,59 @@
                             </div>
                           </div>
                         </div>
-                        <p class="small mb-0 mt-2"><b>Note:</b> Only JPG, JPEG and PNG. Our suggested dimensions are 600px * 450px. Larger image will be cropped to 4:3 to fit our thumbnails/previews.</p>
+                        <p class="small mb-0 mt-2">{{ __('dashboard/posts.create-post.note_image') }}</p>
                       </div>
                     </div>
+
+                    <!-- Tags -->
                     <div class="col-lg-7">
-                      <!-- Tags -->
                       <div class="mb-3">
-                        <label class="form-label">Tags</label>
+                        <label class="form-label">{{ __('dashboard/posts.create-post.tags') }}</label>
                         <div id="tag-box" class="tag-box">
                           @if (old('tags'))
                               @foreach (old('tags') as $tag)
-                                  <span class="tag"><span class="remove-tag" title="delete">×</span>{{ $tag }}</span>
+                                  <span class="tag"><span class="remove-tag" title="{{ __('dashboard/posts.create-post.delete') }}">×</span>{{ $tag }}</span>
                               @endforeach
                           @endif
-                          <input type="text" id="tag-input-field" class="form-control border-0 p-0 m-0 shadow-none" placeholder="Type and Enter" />
+                          <input type="text" id="tag-input-field" class="form-control border-0 p-0 m-0 shadow-none" placeholder="{{ __('dashboard/posts.create-post.type_and_enter') }}" />
                           <input type="hidden" name="tags[]" value="">
                         </div>
-                        @error('tags')                                    
-                            <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">
-                                {{ $message }}
-                            </div>
+                        @error('tags')                                  
+                            <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">{{ $message }}</div>
                         @enderror
-                        <small>Maximum of 14 keywords. Keywords should all be in
-                          lowercase and separated by commas.</small>
+                        <small>{{ __('dashboard/posts.create-post.tags_note') }}</small>
                       </div>
                     </div>
+
+                    <!-- Category -->
                     <div class="col-lg-5">
-                      <!-- Categorie -->
                       <div class="mb-3">
-                        <label class="form-label">Categorie</label>
+                        <label class="form-label">{{ __('dashboard/posts.create-post.category') }}</label>
                         <select class="form-select" name="category" aria-label="Default select example">
                           @foreach ($categories as $category)
                           <option value="{{ $category->id }}" @selected($category->name == 'other')>{{ $category->name }}</option>
                           @endforeach
                         </select>
-                        @error('category')                                    
-                              <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">
-                                  {{ $message }}
-                              </div>
-                          @enderror
+                        @error('category')                                  
+                          <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">{{ $message }}</div>
+                        @enderror
                       </div>
-                      </div>
-                      <!-- Checkbox -->
+                    </div>
+
+                    <!-- Checkboxes -->
                     <div class="mb-4 position-relative">
                       <input name="status" type="checkbox" checked class="form-check-input" id="exampleCheck1">
-                      <label class="form-check-label" for="exampleCheck1">The post was published directly on the blog.</label>
+                      <label class="form-check-label" for="exampleCheck1">{{ __('dashboard/posts.create-post.publish_directly') }}</label>
                     </div>
-                      <!-- Checkbox -->
                     <div class="mb-3 position-relative">
                       <input name="show_in_header" type="checkbox" class="form-check-input" id="exampleCheck2">
-                      <label class="form-check-label" for="exampleCheck2">View post in header slider.</label>
+                      <label class="form-check-label" for="exampleCheck2">{{ __('dashboard/posts.create-post.view_in_header') }}</label>
                     </div>
-                    <!-- Create post button -->
+
+                    <!-- Submit button -->
                     <div class="col-md-12 text-start">
                       <button class="btn btn-primary w-100" type="submit">
-                        Create post
+                        {{ __('dashboard/buttons.create_post') }}
                       </button>
                     </div>
                   </div>
@@ -244,10 +210,9 @@
                 </form>
                 <!-- Form END -->
 
-
               </div>
             </div>
-            <!-- Chart END -->
+            <!-- Card END -->
           </div>
         </div>
       </div>

@@ -19,8 +19,8 @@ trait AdminManagementTrait {
         if (Auth::guard('admin')->user()->role != 'owner') {
             return response()->json([
                 'type' => 'error',
-                'title' => 'Permission Denied',
-                'message' => 'Only the owner can update an admin status.'
+                'title' => __('dashboard/popup-messages.admin-management.permission_denied_title'),
+                'message' => __('dashboard/popup-messages.admin-management.permission_denied_message')
             ]);
         }
 
@@ -46,8 +46,8 @@ trait AdminManagementTrait {
         if (! $admin) {
             return response()->json([
                 'type' => 'error',
-                'title' => 'Admin Not Found',
-                'message' => 'The admin you are trying to manage does not exist.',
+                'title' => __('dashboard/popup-messages.admin-management.not_found_title'),
+                'message' => __('dashboard/popup-messages.admin-management.not_found_message'),
             ]);
         }
 
@@ -56,8 +56,8 @@ trait AdminManagementTrait {
             $admin->update(['role' => 'writer']);
             return response()->json([
                 'type' => 'success',
-                'title' => 'Request Approved',
-                'message' => 'The admin request has been approved and role set to writer.',
+                'title' => __('dashboard/popup-messages.admin-management.request_approved_title'),
+                'message' => __('dashboard/popup-messages.admin-management.request_approved_message'),
                 'hasAdminRequest' => Admin::where('role','request')->exists()
             ]);
         }
@@ -66,8 +66,8 @@ trait AdminManagementTrait {
         $admin->delete();
         return response()->json([
             'type' => 'success',
-            'title' => 'Admin Deleted',
-            'message' => 'The admin request has been rejected and the admin has been deleted.',
+            'title' => __('dashboard/popup-messages.admin-management.admin_deleted_title'),
+            'message' => __('dashboard/popup-messages.admin-management.admin_deleted_message'),
             'hasAdminRequest' => Admin::where('role','request')->exists()
         ]);
     }

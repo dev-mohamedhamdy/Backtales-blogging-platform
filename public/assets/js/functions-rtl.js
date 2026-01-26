@@ -704,7 +704,7 @@ var e = {
 
   // START: 20 Traffic Chart
   trafficstatsChart: function () {
-    var cpv = e.select('#apexChartTrafficStats');
+    var cpv = e.select('#apexChartTrafficStats');    
     if (e.isVariableDefined(cpv)) {
       var options = {
         colors: [
@@ -712,7 +712,7 @@ var e = {
         ],
         series: [{
           name: 'Users',
-          data: [100, 401, 305, 501, 409, 602, 609, 901, 848, 602, 809, 901]
+          data: JSON.parse(cpv.getAttribute("stats"))
         }],
         chart: {
           height: 320,
@@ -749,7 +749,7 @@ var e = {
           axisBorder: {
             show: false
           },
-          categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+          categories: JSON.parse(cpv.getAttribute("months"))
         },
         tooltip: {
           x: {
@@ -765,6 +765,18 @@ var e = {
 
 };
 e.init();
+
+document.querySelectorAll('.toggle-password').forEach(button => {
+    button.addEventListener('click', function () {
+      const input = this.previousElementSibling;
+      const icon = this;
+      const isPassword = input.type === 'password';
+
+      input.type = isPassword ? 'text' : 'password';
+      icon.classList.toggle('bi-eye');
+      icon.classList.toggle('bi-eye-slash');
+    });
+});
 
 let generalSearch = document.getElementById('general-search');
 if(generalSearch){

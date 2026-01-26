@@ -87,13 +87,13 @@ trait HomeSettingTrait {
         $isUpdated
         ? connectify(
             'success',
-            'Settings Updated',
-            'Home page settings have been updated successfully.'
+            __('dashboard/popup-messages.home-setting.settings_updated_title'),
+            __('dashboard/popup-messages.home-setting.settings_updated_message')
         )
         : connectify(
             'error',
-            'Update Failed',
-            'Failed to update home page settings. Please try again.'
+            __('dashboard/popup-messages.home-setting.update_failed_title'),
+            __('dashboard/popup-messages.home-setting.update_failed_message')
         );
     }
 }

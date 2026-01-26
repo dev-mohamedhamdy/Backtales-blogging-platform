@@ -74,7 +74,7 @@ trait WebSettingTrait {
 
         // Notify the user whether the update was successful or failed
         $isUpdated
-        ? connectify('success', 'Settings Updated', 'Web page settings have been updated successfully.')
-        : connectify('error', 'Update Failed', 'Failed to update web page settings. Please try again.');
+        ? connectify('success', __('dashboard/popup-messages.web-setting.settings_updated_title'), __('dashboard/popup-messages.web-setting.settings_updated_message'))
+        : connectify('error', __('dashboard/popup-messages.web-setting.update_failed_title'), __('dashboard/popup-messages.web-setting.update_failed_message'));
     }
 }
