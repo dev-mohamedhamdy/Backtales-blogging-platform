@@ -2,11 +2,11 @@
 
 namespace App\Models\Dashboard\Users;
 
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 use App\Models\Dashboard\Users\UserProfile;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 
-class User extends Model {
+class User extends Authenticatable {
     /**
      * Use UUIDs instead of auto-incrementing IDs.
      */

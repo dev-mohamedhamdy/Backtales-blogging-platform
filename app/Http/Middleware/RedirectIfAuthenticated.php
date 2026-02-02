@@ -18,7 +18,8 @@ class RedirectIfAuthenticated
                 return match ($guard) {
                     // Redirect the admin based on their role
                     'admin' => $admin->role == 'owner'? redirect()->route('dashboard') : ($admin->role == 'admin'? redirect()->route('admin.list') : redirect()->route('post.list') ),
-                    'web'   => redirect('/home'),
+                    // Redirect regular users to the home page.
+                    'web'   => redirect()->route('home'),
                     default => redirect('/'),
                 };
             }

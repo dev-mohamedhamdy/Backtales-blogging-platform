@@ -56,7 +56,7 @@ return new class extends Migration
         'is_twitter' => false,
         'is_linkedin' => false,
         'is_youtube' => false,
-        'copyright_text' => 'BackTales. All rights reserved',
+        'copyright_text' => 'BackTales',
     ]);
     }
 

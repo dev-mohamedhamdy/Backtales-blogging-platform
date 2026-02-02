@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Http\Controllers\Web\Auth;
+
+use App\Http\Controllers\Controller;
+use App\Traits\Web\Auth\SocialiteAuthTrait;
+use Illuminate\Support\Facades\Auth;
+use Laravel\Socialite\Facades\Socialite;
+
+class SocialiteAuthController extends Controller {
+    use SocialiteAuthTrait;
+
+    /**
+     * Redirect the user to the selected social provider's authentication page.
+     *
+     * This method initiates the OAuth flow using Laravel Socialite
+     * (e.g. Google, Facebook, GitHub).
+     */
+    public function redirect($provider) {
+        return Socialite::driver($provider)->redirect();
+    }
+
+    /**
+     * Handle the callback from the social provider.
+     *
+     * This method:
+     * - Retrieves the authenticated user information from the provider.
+     * - Registers or updates the local user record via SocialiteAuthTrait.
+     * - Logs the user into the application.
+     */
+    public function register($provider) {
+        // Retrieve the user's details from the social provider.
+        $socialiteRecord = Socialite::driver($provider)->user();
+
+        // Create or update the local user record.
+        $user = $this->userRegister($socialiteRecord);
+
+        // Authenticate the user within the application.
+        Auth::login($user);
+
+        // Redirect the user to the home page after successful authentication.
+        return redirect()->route('home');
+    }
+}

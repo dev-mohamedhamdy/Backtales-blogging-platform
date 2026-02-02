@@ -2,12 +2,14 @@
 
 namespace App\Providers;
 
-use App\Models\Dashboard\Admins\Admin;
-use App\Models\Dashboard\Settings\WebSetting;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\Facades\Cache;
+use App\Models\Dashboard\Admins\Admin;
 use Illuminate\Support\ServiceProvider;
+use App\Models\Dashboard\Categories\Category;
+use App\Models\Dashboard\Posts\Tag;
+use App\Models\Dashboard\Settings\WebSetting;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -43,9 +45,39 @@ class AppServiceProvider extends ServiceProvider
             return $admin->id == $post->admin_id;
         });
 
-        View::composer('*', function($view){
+        View::composer('*', function ($view) {
+            // Retrieve the global website settings.
+            // These settings are shared across all views to provide
+            // consistent access to site-wide configuration (e.g. logo, meta data).
             $webSettings = WebSetting::first();
+
+            // Make the website settings available to all views.
             $view->with('webSettings', $webSettings);
+        });
+
+
+        View::composer('web.components.footer', function ($view) {
+            // Cache the top categories displayed in the footer to reduce database queries.
+            // The cache is refreshed every hour to keep the data reasonably up to date.
+            $categories = Cache::remember('footer_top_categories', now()->addHours(1), function () {
+                return Category::withCount('posts')
+                    ->orderByDesc('posts_count')
+                    ->limit(4)
+                    ->get();
+            });
+
+            // Cache the most popular tags for the footer.
+            // This improves performance by avoiding repeated aggregation queries
+            // on every page load.
+            $tags = Cache::remember('footer_top_tags', now()->addHours(1), function () {
+                return Tag::withCount('posts')
+                    ->orderByDesc('posts_count')
+                    ->limit(9)
+                    ->get();
+            });
+
+            // Share the cached footer data with the footer view.
+            $view->with(compact('categories', 'tags'));
         });
     }
 }

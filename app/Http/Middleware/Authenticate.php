@@ -119,7 +119,7 @@ class Authenticate implements AuthenticatesRequests
                 return route('signin');
             }
 
-            return route('login');
+            return route('user.signin');
         }
 
     return null;

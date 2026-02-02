@@ -90,7 +90,7 @@
                         <label class="form-label">{{ __('dashboard/admins.admin-form.role') }}</label>
                         <select class="form-select" name="role" aria-label="Default select example">
                           <option @selected(old('role') == 0) value="0">{{ __('dashboard/admins.admin-roles.writer') }}</option>
-                          <option @selected(old('role') == 1) value="1">{{ __('dashboard/admins.admin-roles.admin ') }}</option>
+                          <option @selected(old('role') == 1) value="1">{{ __('dashboard/admins.admin-roles.admin') }}</option>
                           @if (!has_owner())
                             <option @selected(old('role') == 2) value="2">{{ __('dashboard/admins.admin-roles.owner') }}</option>
                           @endif

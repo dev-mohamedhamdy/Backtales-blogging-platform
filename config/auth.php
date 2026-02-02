@@ -67,17 +67,12 @@ return [
     'providers' => [
         'users' => [
             'driver' => 'eloquent',
-            'model' => env('AUTH_MODEL', "user model"),
+            'model' => App\models\Dashboard\Users\User::class,
         ],
         'admins' => [
             'driver' => 'eloquent',
             'model' => App\Models\Dashboard\Admins\Admin::class,
         ],
-
-        // 'users' => [
-        //     'driver' => 'database',
-        //     'table' => 'users',
-        // ],
     ],
 
     /*
