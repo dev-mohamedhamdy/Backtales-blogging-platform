@@ -2,7 +2,7 @@
 
 namespace App\Rules\Web;
 
-use App\Models\Dashboard\Users\User;
+use App\Models\Web\Users\User;
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 

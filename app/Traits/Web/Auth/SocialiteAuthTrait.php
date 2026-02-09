@@ -2,7 +2,7 @@
 
 namespace App\Traits\Web\Auth;
 
-use App\Models\Dashboard\Users\User;
+use App\Models\Web\Users\User;
 
 trait SocialiteAuthTrait
 {

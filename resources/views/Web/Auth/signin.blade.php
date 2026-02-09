@@ -37,13 +37,18 @@
                                     </div>
                                 @enderror
                             </div>
-
-                            <!-- Checkbox -->
-                            <div class="mb-3 form-check">
-                                <input type="checkbox" name="remember_me" @checked(old('remember_me')) class="form-check-input" id="exampleCheck1">
-                                <label class="form-check-label" for="exampleCheck1">Keep me signed in</label>
+                            <div class="mb-3 form-check d-flex justify-content-between"> 
+                                <!-- Checkbox -->
+                                <div>
+                                    <input type="checkbox" name="remember_me" @checked(old('remember_me')) class="form-check-input" id="exampleCheck1">
+                                    <label class="form-check-label" for="exampleCheck1">Keep me signed in</label>
+                                </div>
+                                <div>
+                                    <a href="{{ route('reset.password.user.email') }}">
+                                       Forgot your password?
+                                    </a>
+                                </div>
                             </div>
-
                             <!-- Button -->
                             <div class="row align-items-center">
                                 <div class="col-sm-4">

@@ -1,16 +1,19 @@
 <?php
 
-namespace App\Models\Dashboard\Users;
+namespace App\Models\Web\Users;
 
-use Illuminate\Foundation\Auth\User as Authenticatable;
-use App\Models\Dashboard\Users\UserProfile;
+use App\Models\Web\Users\UserProfile;
+use Illuminate\Notifications\Notifiable;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Models\Web\Users\UserSecurityCode;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 
-class User extends Authenticatable {
+class User extends Authenticatable implements MustVerifyEmail {
     /**
      * Use UUIDs instead of auto-incrementing IDs.
      */
-    use HasUuids;
+    use HasUuids, Notifiable;
 
     /**
      * The attributes that are NOT mass assignable.
@@ -54,5 +57,19 @@ class User extends Authenticatable {
      */
     public function profile() {
         return $this->hasOne(UserProfile::class, 'user_id');
+    }
+
+    /**
+     * Get all security codes associated with the current user.
+     *
+     * This relationship is used to store and manage one-time security codes
+     * such as email verification codes or password reset codes.
+     * A user may have multiple codes over time (e.g. resend attempts),
+     * each represented as a separate record.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function securityCodes(){
+        return $this->hasMany(UserSecurityCode::class);
     }
 }

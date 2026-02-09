@@ -67,7 +67,7 @@ return [
     'providers' => [
         'users' => [
             'driver' => 'eloquent',
-            'model' => App\models\Dashboard\Users\User::class,
+            'model' => App\models\Web\Users\User::class,
         ],
         'admins' => [
             'driver' => 'eloquent',

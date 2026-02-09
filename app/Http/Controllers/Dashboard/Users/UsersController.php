@@ -4,14 +4,15 @@ namespace App\Http\Controllers\Dashboard\Users;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-use App\Models\Dashboard\Users\User;
+use App\Models\Web\Users\User;
 use App\Traits\Dashboard\Users\ViewUsersTrait;
 use App\Traits\Dashboard\Users\DestroyUserTrait;
 use App\Traits\Dashboard\Users\UpdateUserStatusTrait;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 
-class UsersController extends Controller {
+class UsersController extends Controller
+{
     /**
      * Include reusable logic for:
      * - Viewing users
@@ -30,9 +31,10 @@ class UsersController extends Controller {
      * @param  Request  $request
      * @return \Illuminate\View\View|array
      */
-    public function index(Request $request) {
+    public function index(Request $request)
+    {
         // Check if the admin has permission to access using Gate
-        if(! Gate::forUser(Auth::guard('admin')->user())->allows('admin.access')){
+        if (! Gate::forUser(Auth::guard('admin')->user())->allows('admin.access')) {
             return abort(403);
         }
         // Get paginated users list using the trait method
@@ -58,9 +60,10 @@ class UsersController extends Controller {
      * @param  Request  $request
      * @return mixed
      */
-    public function destroy(Request $request) {
+    public function destroy(Request $request)
+    {
         // Check if the admin has permission to access using Gate
-        if(! Gate::forUser(Auth::guard('admin')->user())->allows('admin.access')){
+        if (! Gate::forUser(Auth::guard('admin')->user())->allows('admin.access')) {
             return response()->json([
                 'type' => 'error',
                 'title' => 'Access Denied',
@@ -78,9 +81,10 @@ class UsersController extends Controller {
      * @param  Request  $request
      * @return void
      */
-    public function updateStatus(Request $request) {
+    public function updateStatus(Request $request)
+    {
         // Check if the admin has permission to access using Gate
-        if(! Gate::forUser(Auth::guard('admin')->user())->allows('admin.access')){
+        if (! Gate::forUser(Auth::guard('admin')->user())->allows('admin.access')) {
             return response()->json([
                 'type' => 'error',
                 'title' => 'Access Denied',
@@ -98,9 +102,10 @@ class UsersController extends Controller {
      * @param  User  $user
      * @return \Illuminate\View\View
      */
-    public function user(User $user) {
+    public function user(User $user)
+    {
         // Check if the admin has permission to access using Gate
-        if(! Gate::forUser(Auth::guard('admin')->user())->allows('admin.access')){
+        if (! Gate::forUser(Auth::guard('admin')->user())->allows('admin.access')) {
             return abort(403);
         }
         return view('Dashboard.Pages.Users.user-detalis', compact('user'));

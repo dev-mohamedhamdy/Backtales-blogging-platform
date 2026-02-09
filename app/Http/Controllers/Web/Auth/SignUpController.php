@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Web\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Web\Auth\SignUpRequest;
-use App\Models\Dashboard\Users\User;
+use App\Models\Web\Users\User;
 use Illuminate\Support\Facades\Auth;
 
 class SignUpController extends Controller {

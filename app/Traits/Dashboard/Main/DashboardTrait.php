@@ -3,7 +3,7 @@
 namespace App\Traits\Dashboard\Main;
 
 use App\Models\Dashboard\Posts\Post;
-use App\Models\Dashboard\Users\User;
+use App\Models\Web\Users\User;
 use Carbon\Carbon;
 
 /**

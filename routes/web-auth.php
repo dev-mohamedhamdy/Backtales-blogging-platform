@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Web\Auth\SignInController;
 use App\Http\Controllers\Web\Auth\SignUpController;
+use App\Http\Controllers\Web\Auth\ResetPasswordController;
 use App\Http\Controllers\Web\Auth\SocialiteAuthController;
 
 /*
@@ -38,4 +39,22 @@ Route::group(['middleware' => 'guest:web'], function () {
 
     // Handle the callback from the social authentication provider.
     Route::get('auth/{provider}/callback', [SocialiteAuthController::class, 'register'])->name('provider.register');
+
+    // ====================== Password Reset ==================== //
+    
+    Route::group(['prefix' => "reset/password", 'as' => 'reset.password.'], function() {
+
+        // Step 1: Request reset via email
+        Route::get('email', [ResetPasswordController::class, 'emailView'])->name('user.email');
+        Route::post('email', [ResetPasswordController::class, 'emailProcess'])->name('user.email.process');
+
+        // Step 2: Verify code
+        Route::get('verification', [ResetPasswordController::class, 'verificationView'])->name('user.verification');
+        Route::post('verification/check', [ResetPasswordController::class, 'verificationCheck'])->name('user.verification.check');
+        Route::post('verification/resend', [ResetPasswordController::class, 'verificationResend'])->name('user.verification.resend');
+
+        // Step 3: Reset password
+        Route::get('/', [ResetPasswordController::class, 'resetPasswordView'])->name('user.view');
+        Route::post('/', [ResetPasswordController::class, 'resetPassword'])->name('user.process');
+    });
 });

@@ -2,7 +2,7 @@
 
 namespace App\Traits\Dashboard\Users;
 
-use App\Models\Dashboard\Users\User;
+use App\Models\Web\Users\User;
 
 trait UpdateUserStatusTrait {
     /**

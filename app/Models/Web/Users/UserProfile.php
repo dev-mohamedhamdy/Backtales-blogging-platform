@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Models\Dashboard\Users;
+namespace App\Models\Web\Users;
 
-use App\Models\Dashboard\Users\User;
+use App\Models\Web\Users\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 
@@ -30,8 +30,7 @@ class UserProfile extends Model {
      *
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function user()
-    {
+    public function user() {
         return $this->belongsTo(User::class);
     }
 }

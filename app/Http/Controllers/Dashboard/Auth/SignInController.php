@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Dashboard\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
-use App\Jobs\Dashboard\Auth\SendEmailJob;
+use App\Jobs\Auth\SendEmailJob;
 use App\Http\Requests\Dashboard\Auth\SignInRequest;
 use App\Models\Dashboard\Admins\Admin;
 use App\Notifications\Dashboard\Admin\LoginNotification;

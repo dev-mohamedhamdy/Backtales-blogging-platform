@@ -5,7 +5,7 @@ namespace App\Rules\Web;
 use Closure;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use App\Models\Dashboard\Users\User;
+use App\Models\Web\Users\User;
 use Illuminate\Contracts\Validation\ValidationRule;
 
 class PasswordExists implements ValidationRule {

@@ -251,9 +251,9 @@
 	<!-- Logo Nav END -->
 
 </header>
-@if (Auth::user() && is_null(Auth::user()->social_id) && is_null(Auth::user()->email_verified_at))	
+@if (Auth::user() && is_null(Auth::user()->social_id) && is_null(Auth::user()->email_verified_at) && !request()->is('*/user/email/verification'))	
 	<div class="alert alert-warning alert-dismissible fade show w-100" role="alert" style="position: absolute; top:131px; z-index:1111;">
-		<strong>Attention:</strong> Your account is inactive. Please <a href="#" class="d-inline text-dark text-decoration-underline">verify your email address</a> to continue.
+		<strong>Attention:</strong> Your account is inactive. Please <a href="{{ route('user.verification.notice') }}" class="d-inline text-dark text-decoration-underline">verify your email address</a> to continue.
 		<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 	</div>
 @endif

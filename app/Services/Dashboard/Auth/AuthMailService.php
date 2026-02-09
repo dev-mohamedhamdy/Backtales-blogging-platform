@@ -3,7 +3,7 @@
 namespace App\Services\Dashboard\Auth;
 
 use Illuminate\Support\Facades\Session;
-use App\Jobs\Dashboard\Auth\SendEmailJob;
+use App\Jobs\Auth\SendEmailJob;
 use App\Models\Dashboard\Admins\AdminSecurityCode;
 
 class AuthMailService {
