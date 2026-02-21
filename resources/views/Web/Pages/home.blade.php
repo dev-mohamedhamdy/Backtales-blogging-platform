@@ -37,7 +37,7 @@
                             'text-bg-danger' => $categoriesLevels[$post->category->name] == 5,
                             ])><i class="fas fa-circle me-2 small fw-bold"></i>{{ $post->category->name }}</a>
                             <!-- Card title -->
-                            <h2 class="text-white display-5"><a href="{{ route('post.single', $post) }}" class="btn-link text-reset fw-normal">{{ $post->title }}</a></h2>
+                            <h2 class="text-white display-5"><a href="{{ route('post', $post) }}" class="btn-link text-reset fw-normal">{{ $post->title }}</a></h2>
                             <p class="text-white">{{ $post->description }}</p>
                             <!-- Card info -->
                             <ul class="nav nav-divider text-white-force align-items-center d-none d-sm-inline-block">
@@ -47,7 +47,7 @@
                                     <div class="avatar avatar-sm">
                                     <img class="avatar-img rounded-circle" src="{{ avatar_url($post->admin, 'dashboard') }}" alt="avatar">
                                     </div>
-                                    <span class="ms-3">by <a href="{{ route('admin.details', $post->admin) }}" class="stretched-link text-reset btn-link">{{ $post->admin->f_name.' '.$post->admin->l_name }}</a></span>
+                                    <span class="ms-3">by <a href="{{ route('author', $post->admin) }}" class="stretched-link text-reset btn-link">{{ $post->admin->f_name.' '.$post->admin->l_name }}</a></span>
                                 </div>
                                 </div>
                             </li>
@@ -129,7 +129,7 @@
                       </div>
                     </div>
                     <div class="card-body px-0 pt-3">
-                      <h5 class="card-title"><a href="post-single-6.html" class="btn-link text-reset fw-bold">{{ $post->title }}</a></h5>
+                      <h5 class="card-title"><a href="{{ route('post', $post) }}" class="btn-link text-reset fw-bold">{{ $post->title }}</a></h5>
                       <!-- Card info -->
                       <ul class="nav nav-divider align-items-center">
                         <li class="nav-item">
@@ -138,7 +138,7 @@
                               <div class="avatar avatar-xs">
                                 <img class="avatar-img rounded-circle" src="{{ avatar_url($post->admin, 'dashboard') }}" alt="avatar">
                               </div>
-                              <span class="ms-3">by <a href="{{ route('admin.details', $post->admin) }}" class="stretched-link text-reset btn-link">{{ $post->admin->f_name }} </a></span>
+                              <span class="ms-3">by <a href="{{ route('author', $post->admin) }}" class="stretched-link text-reset btn-link">{{ $post->admin->f_name }} </a></span>
                             </div>
                           </div>
                         </li>
@@ -258,7 +258,7 @@
                             'text-bg-danger' => $categoriesLevels[$weeklyTopPosts[0]->category->name] == 5,
                             ])><i class="fas fa-circle me-2 small fw-bold"></i>{{ $weeklyTopPosts[0]->category->name }}</a>
                             <!-- Card title -->
-                            <h2 class="text-white display-6"><a href="{{ route('post.single', $weeklyTopPosts[0]) }}" class="btn-link text-reset stretched-link fw-normal">{{ $weeklyTopPosts[0]->title }}</a></h2>
+                            <h2 class="text-white display-6"><a href="{{ route('post', $weeklyTopPosts[0]) }}" class="btn-link text-reset stretched-link fw-normal">{{ $weeklyTopPosts[0]->title }}</a></h2>
                             <!-- Card info -->
                             <ul class="nav nav-divider text-white-force align-items-center d-none d-sm-inline-block">
                             <li class="nav-item">
@@ -267,7 +267,7 @@
                                     <div class="avatar avatar-sm">
                                     <img class="avatar-img rounded-circle" src="{{ avatar_url($weeklyTopPosts[0]->admin, 'dashboard') }}" alt="avatar">
                                     </div>
-                                    <span class="ms-3">by <a href="{{ route('admin.details', $post->admin) }}" class="stretched-link text-reset btn-link">{{ $weeklyTopPosts[0]->admin->f_name }}</a></span>
+                                    <span class="ms-3">by <a href="{{ route('author', $post->admin) }}" class="stretched-link text-reset btn-link">{{ $weeklyTopPosts[0]->admin->f_name }}</a></span>
                                 </div>
                                 </div>
                             </li>
@@ -303,7 +303,7 @@
                             'text-bg-warning' => $categoriesLevels[$post->category->name] == 4,
                             'text-bg-danger' => $categoriesLevels[$post->category->name] == 5,
                         ])><i class="fas fa-circle me-2 small fw-bold"></i>{{ $post->category->name }}</a>
-                        <h5><a href="{{ route('post.single', $post) }}" class="btn-link stretched-link text-reset fw-bold">{{ $post->title }}</a></h5>
+                        <h5><a href="{{ route('post', $post) }}" class="btn-link stretched-link text-reset fw-bold">{{ $post->title }}</a></h5>
                         <!-- Card info -->
                         <ul class="nav nav-divider align-items-center d-none d-sm-inline-block">
                             <li class="nav-item">
@@ -312,7 +312,7 @@
                                 <div class="avatar avatar-sm">
                                     <img class="avatar-img rounded-circle" src="{{ avatar_url($post->admin, 'dashboard') }}" alt="avatar">
                                 </div>
-                                <span class="ms-3">by <a href="{{ route('admin.details', $post->admin) }}" class="stretched-link text-reset btn-link">{{ $post->admin->f_name }}</a></span>
+                                <span class="ms-3">by <a href="{{ route('author', $post->admin) }}" class="stretched-link text-reset btn-link">{{ $post->admin->f_name }}</a></span>
                                 </div>
                             </div>
                             </li>
@@ -369,7 +369,7 @@
                     'text-bg-warning' => $categoriesLevels[$post->category->name] == 4,
                     'text-bg-danger' => $categoriesLevels[$post->category->name] == 5,
                     ])><i class="fas fa-circle me-2 small fw-bold"></i>{{ $post->category->name }}</a>                
-                    <h4><a href="{{ route('post.single', $post) }}" class="btn-link stretched-link text-reset fw-bold">{{ $post->title }}</a></h4>
+                    <h4><a href="{{ route('post', $post) }}" class="btn-link stretched-link text-reset fw-bold">{{ $post->title }}</a></h4>
                     <!-- Card info -->
                     <ul class="nav nav-divider align-items-center d-none d-sm-inline-block">
                     <li class="nav-item">
@@ -378,7 +378,7 @@
                             <div class="avatar avatar-xs">
                             <img class="avatar-img rounded-circle" src="{{ avatar_url($post->admin, 'dashboard') }}" alt="avatar">
                             </div>
-                            <span class="ms-3">by <a href="{{ route('admin.details', $post->admin) }}" class="stretched-link text-reset btn-link">{{ $post->admin->f_name }}</a></span>
+                            <span class="ms-3">by <a href="{{ route('author', $post->admin) }}" class="stretched-link text-reset btn-link">{{ $post->admin->f_name }}</a></span>
                         </div>
                         </div>
                     </li>

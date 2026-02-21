@@ -2,14 +2,15 @@
 
 namespace App\Models\Dashboard\Admins;
 
-use Illuminate\Notifications\Notifiable;
 use App\Models\Dashboard\Admins\AdminProfile;
-use App\Models\Dashboard\Admins\AdminSettings;
-use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Models\Dashboard\Admins\AdminSecurityCode;
+use App\Models\Dashboard\Admins\AdminSettings;
 use App\Models\Dashboard\Posts\Post;
+use App\Models\Web\Post\Follow;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
 
 class Admin extends Authenticatable implements MustVerifyEmail
 {
@@ -97,7 +98,7 @@ class Admin extends Authenticatable implements MustVerifyEmail
      * checks the 'show_in_team' column in the related profile table.
      *
      * Usage:
-     *  User::team()->get();
+     *  Useer::team()->get();
      *
      * @param \Illuminate\Database\Eloquent\Builder $query
      * @return \Illuminate\Database\Eloquent\Builder
@@ -107,5 +108,19 @@ class Admin extends Authenticatable implements MustVerifyEmail
         return $query->whereHas('profile', function ($q) {
             $q->where('show_in_team', true);
         });
+    }
+  
+    /**
+     * Get all follow relationships associated with this model.
+     *
+     * Defines a one-to-many relationship between the current model
+     * (typically an Author/Admin) and the Follow model.
+     *
+     * This relationship represents users who follow this entity.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function followers(){
+        return $this->hasMany(Follow::class);
     }
 }

@@ -2,12 +2,18 @@
 
 namespace App\Models\Web\Users;
 
+use App\Models\Web\Comments\Comment;
+use App\Models\Web\Comments\CommentReport;
+use App\Models\Web\Post\Follow;
+use App\Models\Web\Post\Like;
+use App\Models\Web\Post\Save;
+use App\Models\Web\Post\Share;
 use App\Models\Web\Users\UserProfile;
-use Illuminate\Notifications\Notifiable;
-use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Models\Web\Users\UserSecurityCode;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable implements MustVerifyEmail {
     /**
@@ -71,5 +77,87 @@ class User extends Authenticatable implements MustVerifyEmail {
      */
     public function securityCodes(){
         return $this->hasMany(UserSecurityCode::class);
+    }
+
+    /**
+     * Get all comments created by the user.
+     *
+     * Defines a one-to-many relationship between the user
+     * and their authored comments.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function comments(){
+        return $this->hasMany(Comment::class);
+    }
+
+    /**
+     * Get all like records created by the user.
+     *
+     * Represents posts that the user has liked.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function likes(){
+        return $this->hasMany(Like::class);
+    }
+
+    /**
+     * Get all save (bookmark) records created by the user.
+     *
+     * Represents posts that the user has saved.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function saves(){
+        return $this->hasMany(Save::class);
+    }
+
+    /**
+     * Get all share records created by the user.
+     *
+     * Represents posts shared by the user.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function shares(){
+        return $this->hasMany(Share::class);
+    }
+
+    /**
+     * Get all follow relationships initiated by the user.
+     *
+     * Represents authors/entities that the user is following.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function following(){
+        return $this->hasMany(Follow::class);
+    }
+
+    /**
+     * Get all reports submitted on comments authored by this user.
+     *
+     * Defines a "has many through" relationship:
+     * User -> Comment -> CommentReport
+     *
+     * This allows retrieving all moderation reports
+     * targeting the user's comments.
+     *
+     * Relationship mapping:
+     * - comments.user_id → users.id
+     * - comment_reports.comment_id → comments.id
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasManyThrough
+     */
+    public function reportsOnMyComments(){
+        return $this->hasManyThrough(
+            CommentReport::class,
+            Comment::class,
+            'user_id',    // Foreign key on comments table
+            'comment_id', // Foreign key on comment_reports table
+            'id',         // Local key on users table
+            'id'          // Local key on comments table
+        );
     }
 }

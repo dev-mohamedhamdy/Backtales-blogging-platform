@@ -42,13 +42,7 @@
                         <!-- Author info -->
                         <div class="position-relative">
                             <div class="avatar avatar-xl">
-                                <img class="avatar-img rounded-circle" 
-                                     @if ($post->admin->profile->avatar != null)
-                                     src="{{ asset('storage/dashboard/assets/images/avatar/' . $post->admin->profile->avatar) }}" 
-                                     @else
-                                     src="{{ asset('assets/images/avatar/default/' . ($post->admin->profile->gender == 'male' ? 'male.jpg' : ($post->admin->profile->gender == 'female' ? 'female.jpg' : 'default-avatar.png'))) }}"
-                                     @endif
-                                     alt="avatar" />
+                                <img class="avatar-img rounded-circle"  src="{{ avatar_url($post->admin, 'dashboard') }}" alt="avatar" />
                             </div>
                             <a href="#" class="h5 stretched-link mt-2 mb-0 d-block">{{ $post->admin->f_name.' '.$post->admin->l_name }}</a>
                             <p>{{  __("dashboard/posts.post-single.admin-roles.".$post->admin->role)  }}{{ $post->admin->role == 'owner'? __('dashboard/posts.post-single.admin-roles.owner-title') :($post->admin->role == 'admin' || $post->admin->role == 'writer'?  __('dashboard/posts.post-single.admin-roles.admin-writer-title')  : __('dashboard/posts.post-single.admin-roles.request-title')) }}</p>
@@ -73,7 +67,9 @@
                         <!-- Tags -->
                         <ul class="list-inline text-primary-hover mt-0 mt-lg-3">
                             @foreach ($post->tags as $tag)
-                                <p class="text-body">#{{ $tag->name }}</p>
+                                <li class="list-inline-item"> 
+                                    <p class="text-body">#{{ $tag->name }}</p>
+                                </li>
                             @endforeach
                         </ul>
                     </div>

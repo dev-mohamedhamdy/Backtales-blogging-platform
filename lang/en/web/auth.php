@@ -72,4 +72,9 @@ return [
         'remember_me' => 'Remember me',
         'have_account' => 'Have an account? <a href=":url"><u>Sign in</u></a>'
     ],
+
+    'comments' => [
+        'comment-auth' => 'You must be logged in to add a comment.',
+        'regex' => 'The comment must contain text and cannot consist of numbers only.'
+    ]
 ];

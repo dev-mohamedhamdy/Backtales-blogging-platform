@@ -25,7 +25,7 @@ trait HomePageTrait {
             'categories' => Category::withCount('posts')->orderByDesc('posts_count')->take(5)->get(),
 
             // Fetch top posts from the past week based on views
-            'weeklyTopPosts' => Post::where('created_at', '>=', now()->subWeek())
+            'weeklyTopPosts' => Post::where('created_at', '>=', now()->subWeek())->withCount('views')
                 ->orderByDesc('views_count')->take(5)->get(),
 
             // Fetch posts from followed writers (demo/randomized)

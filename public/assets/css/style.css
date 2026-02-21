@@ -9509,10 +9509,16 @@ textarea.form-control-lg {
 .text-nowrap {
   white-space: nowrap !important;
 }
+
+.comment-card{
+  box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+  border-radius: 15px;
+}
+
 .btn_report{
   position: relative;
 }
-.container_report{
+.container_settings{
   position: absolute; right:10px; top: 10px;
 }
 
@@ -9531,6 +9537,24 @@ textarea.form-control-lg {
   z-index: 999 !important; 
   right: 1rem !important; 
   top: 1rem !important;
+}
+
+.profile_follow{
+  position: absolute !important;
+  z-index: 999 !important; 
+  right: 1rem !important; 
+  top: 1rem !important;
+}
+
+.followers_text{
+  font-size: 0.70rem;
+}
+.btn_follow_profile{
+  width: 85px;
+}
+.btn_follow_profile.active_follow{
+  background-color: #dc3545;
+  color: #fff;
 }
 
 /* tags style */
@@ -17859,6 +17883,128 @@ a.text-primary-hover:hover, button.text-primary-hover:hover {
 }
 [data-bs-theme=dark] .light-mode-item {
   display: none !important;
+}
+
+/* ========== Base Button ========== */
+.btn-like,
+.btn-save,
+.btn-like-maket,
+.btn-save-maket {
+  width: 50px;
+  height: 50px;
+  border: none;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.15s ease,
+    box-shadow 0.25s ease;
+}
+
+/* ========== LIKE BUTTON ========== */
+.btn-like,
+.btn-like-maket{
+  background-color: #fdebec;
+  color: #dc3545;
+}
+
+.btn-like:hover,
+.btn-like-maket:hover {
+  background-color: #f8c1c7;
+  color: #b02a37;
+  box-shadow: 0 6px 14px rgba(220, 53, 69, 0.25);
+  transform: translateY(-2px);
+}
+
+.btn-like.active-like {
+  background-color: #dc3545;
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(220, 53, 69, 0.35);
+}
+
+/* ========== SAVE BUTTON ========== */
+.btn-save,
+.btn-save-maket {
+  background-color: #eef4ff;
+  color: #0d6efd;
+}
+
+.btn-save:hover,
+.btn-save-maket:hover {
+  background-color: #cfe0ff;
+  color: #0a58ca;
+  box-shadow: 0 6px 14px rgba(13, 110, 253, 0.25);
+  transform: translateY(-2px);
+}
+
+.btn-save.active-save {
+  background-color: #0d6efd;
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(13, 110, 253, 0.35);
+}
+
+/* ========== FOLLOW BUTTON ========== */
+.btn-follow ,
+.btn-follow-maket{
+  width: 90px;
+  background-color: #eef4ff;
+  color: #0d6efd;
+}
+
+.btn-follow:hover,
+.btn-follow-maket:hover {
+  background-color: #cfe0ff;
+  color: #0a58ca;
+  box-shadow: 0 6px 14px rgba(13, 110, 253, 0.25);
+  transform: translateY(-2px);
+}
+
+.btn-follow.active-follow {
+  background-color: #dc3545;
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(13, 110, 253, 0.35);
+}
+
+/* ========== Click feedback ========== */
+.btn-like:active,
+.btn-follow:active,
+.btn-save:active {
+  transform: scale(0.95);
+}
+
+
+.loader {
+    border: 3px solid #f3f3f3; /* Light grey background */
+    border-top: 3px solid #3498db; /* Blue top border (the spinning part) */
+    border-radius: 50%; /* Makes it a circle */
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    animation: spin 0.8s linear infinite; /* Applies the animation */
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.empty-comments {
+    border: 1px dashed #dee2e6;
+    border-radius: 12px;
+    background-color: #f9fafb;
+}
+
+.empty-comments i {
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.empty-comments i:hover {
+    transform: scale(1.15);
+    color: #0d6efd;
 }
 
 

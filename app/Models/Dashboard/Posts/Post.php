@@ -2,10 +2,16 @@
 
 namespace App\Models\Dashboard\Posts;
 
+use App\Models\Web\Comments\Comment;
 use App\Models\Dashboard\Admins\Admin;
-use App\Models\Dashboard\Categories\Category;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\Translatable\HasTranslations;
+use Illuminate\Database\Eloquent\Builder;
+use App\Models\Dashboard\Categories\Category;
+use App\Models\Web\Post\Like;
+use App\Models\Web\Post\Save;
+use App\Models\Web\Post\Share;
+use App\Models\Web\Views\PostView;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 
 class Post extends Model {
@@ -58,5 +64,82 @@ class Post extends Model {
      */
     public function tags(){
         return $this->belongsToMany(Tag::class,'post_tag');
+    }
+
+    /**
+     * Get all comments associated with this post.
+     *
+     * Defines a one-to-many relationship between the post
+     * and its related comments.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function comments(){
+        return $this->hasMany(Comment::class);
+    }
+
+    /**
+     * Get all like interactions associated with this post.
+     *
+     * Represents users who liked the post.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function likes(){
+        return $this->hasMany(Like::class);
+    }
+
+    /**
+     * Get all save interactions associated with this post.
+     *
+     * Represents users who saved/bookmarked the post.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function saves(){
+        return $this->hasMany(Save::class);
+    }
+
+    /**
+     * Get all share interactions associated with this post.
+     *
+     * Tracks share events related to the post.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function shares(){
+        return $this->hasMany(Share::class);
+    }
+
+    /**
+     * Get all recorded views for this post.
+     *
+     * Used for tracking impressions and analytics.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function views(){
+        return $this->hasMany(PostView::class);
+    }
+
+    /**
+     * The "booted" method of the model.
+     *
+     * Applies a global scope to automatically filter posts
+     * by status = 'live' on all queries outside the dashboard.
+     *
+     * This ensures:
+     * - Public-facing queries only retrieve published posts
+     * - Dashboard routes remain unaffected
+     *
+     * @return void
+     */
+    protected static function booted()
+    {
+        if (!request()->is('*/dashboard/*')) {
+            static::addGlobalScope('status', function (Builder $builder) {
+                $builder->where('status', 'live');
+            });
+        }
     }
 }

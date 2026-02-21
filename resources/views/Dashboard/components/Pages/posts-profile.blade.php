@@ -4,7 +4,7 @@
 	@endphp
     @foreach ($posts as $post)							
 	<!-- Card item START -->
-	<div class="col-sm-6 col-lg-4">
+	<div class="col-sm-6 col-lg-4 mt-4 mb-1">
 		<div class="card">
 			<!-- Card img -->
 			<div class="position-relative">
@@ -44,8 +44,8 @@
 					</li>
 					<li class="nav-item">
 						{{ request()->is('en/dashboard/*') 
-							? \Carbon\Carbon::parse($admin->created_at)->format('d M Y') 
-							: \Carbon\Carbon::parse($admin->created_at)->translatedFormat('d M Y') 
+							? \Carbon\Carbon::parse($post->admin->created_at)->format('d M Y') 
+							: \Carbon\Carbon::parse($post->admin->created_at)->translatedFormat('d M Y') 
 						}}
 					</li>
 				</ul>

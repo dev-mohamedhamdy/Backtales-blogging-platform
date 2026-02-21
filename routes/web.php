@@ -4,6 +4,12 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Web\Auth\SignOutController;
 use App\Http\Controllers\Web\Pages\HomePageController;
 use App\Http\Controllers\Web\Auth\EmailVerificationController;
+use App\Http\Controllers\Web\Pages\AuthorController;
+use App\Http\Controllers\Web\Post\CommentController;
+use App\Http\Controllers\Web\Post\FollowController;
+use App\Http\Controllers\Web\Post\SinglePostController;
+use App\Http\Controllers\Web\Views\PageViewsController;
+use App\Http\Controllers\Web\Views\PostViewsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -15,8 +21,42 @@ use App\Http\Controllers\Web\Auth\EmailVerificationController;
 // Home page route.
 Route::get('/home', [HomePageController::class, 'index'])->name('home');
 
+// Display a single post page using route model binding.
+Route::get('/post/{post}', [SinglePostController::class, 'index'])->name('post');
+
+// Display an author's public profile page with their posts.
+Route::get('/author/{admin}', [AuthorController::class, 'index'])->name('author');
+
+// Handle follow/unfollow action for a specific author (AJAX endpoint).
+Route::post('follow/author/', [FollowController::class, 'followAuthor'])->name('follow.author');
+
+// Track generic page views for analytics (AJAX endpoint).
+Route::post('/track/page-view', [PageViewsController::class, 'trackViews'])->name('track.page.view');
+// Track post-specific views for engagement analytics (AJAX endpoint).
+Route::post('/track/post-view', [PostViewsController::class, 'trackViews'])->name('track.post.view');
+
 // Routes accessible only to authenticated web users.
 Route::group(['middleware' => 'auth:web'], function () {
+
+    // Group all post-related interaction routes under the "post" prefix.
+    Route::prefix('post')->group(function () {
+
+        // Post-level interactions (like, save, share).
+        Route::controller(SinglePostController::class)->group(function () {
+            Route::post('like', 'likePost')->name('like.post');
+            Route::post('save', 'savePost')->name('save.post');
+            Route::post('share', 'sharePost')->name('share.post');
+        });
+
+        // Comment-level interactions (create, delete, report, like/dislike).
+        Route::controller(CommentController::class)->group(function () {
+            Route::post('send/comment', 'sendComment')->name('send.comment');
+            Route::delete('destroy/comment', 'destroyComment')->name('destroy.comment');
+            Route::post('report/comment', 'reportComment')->name('report.comment');
+            Route::post('comment/likes', 'commentLikes')->name('comment.likes');
+            Route::post('comment/dislikes', 'commentDislikes')->name('comment.dislikes');
+        });
+    });
 
     // Handle user sign-out requests.
     // Uses POST to comply with security best practices.
