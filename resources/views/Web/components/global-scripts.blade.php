@@ -12,3 +12,8 @@
 
 <!-- Main scripts -->
 @yield('scripts')
+
+@notifyJs
+<script>
+    $('.notify').removeClass('items-end').addClass('items-start');
+</script>

@@ -80,7 +80,12 @@ if (! function_exists('avatar_url')) {
      * @param  string  $driver  The storage driver/folder name (e.g. web, dashboard)
      * @return string           The full URL to the avatar image
      */
-    function avatar_url($record, $driver): string {
+    function avatar_url($record, $driver) {
+        // Return the user's avatar only if the record exists, the profile is loaded,
+        // and the avatar value is a valid absolute URL.
+        if($record && $record->profile && filter_var($record->profile->avatar, FILTER_VALIDATE_URL) !== false ){
+            return $record->profile->avatar;
+        }
         return trim(
             // If the record has a profile and a custom avatar, use it
             $record && $record->profile && $record->profile->avatar

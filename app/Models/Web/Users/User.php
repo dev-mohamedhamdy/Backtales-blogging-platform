@@ -2,6 +2,7 @@
 
 namespace App\Models\Web\Users;
 
+use App\Models\Dashboard\Posts\Post;
 use App\Models\Web\Comments\Comment;
 use App\Models\Web\Comments\CommentReport;
 use App\Models\Web\Post\Follow;
@@ -159,5 +160,58 @@ class User extends Authenticatable implements MustVerifyEmail {
             'id',         // Local key on users table
             'id'          // Local key on comments table
         );
+    }
+
+    /**
+     * Get all posts liked by the user.
+     *
+     * Defines a many-to-many relationship via the "likes" pivot table:
+     * - likes.user_id → users.id
+     * - likes.post_id → posts.id
+     *
+     * Results are ordered by latest (based on posts table timestamps).
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    public function likedPosts(){
+        return $this->belongsToMany(Post::class, 'likes', 'user_id', 'post_id')->latest();
+    }
+
+    /**
+     * Get all posts shared by the user.
+     *
+     * Defines a many-to-many relationship via the "shares" pivot table.
+     *
+     * Results are ordered by latest (based on posts table timestamps).
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    public function sharedPosts(){
+        return $this->belongsToMany(Post::class, 'shares', 'user_id', 'post_id')->latest();
+    }
+
+    /**
+     * Get all posts saved (bookmarked) by the user.
+     *
+     * Defines a many-to-many relationship via the "saves" pivot table.
+     *
+     * Results are ordered by latest (based on posts table timestamps).
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    public function savedPosts(){
+        return $this->belongsToMany(Post::class, 'saves', 'user_id', 'post_id')->latest();
+    }
+
+    /**
+     * Get the user's associated settings record.
+     *
+     * Defines a one-to-one relationship between the user
+     * and their settings/preferences model.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     */
+    public function setting(){
+        return $this->hasOne(UserSetting::class);
     }
 }

@@ -10,6 +10,7 @@ use App\Models\Web\Post\Like;
 use App\Models\Web\Post\Save;
 use App\Models\Web\Post\Share;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 /**
  * Provides reusable data preparation and interaction handlers
@@ -64,6 +65,11 @@ trait PostPageTrait {
             ->latest()
             ->take(20)
             ->get();
+
+        // Fallback to 20 random posts (excluding the current one) if no related posts were found.
+        if ($relatedPosts->isEmpty()) {
+            $relatedPosts = Post::where('id', '!=', $post->id)->inRandomOrder()->take(20)->get();
+        }
 
         /**
          * 2) Retrieve comments with interaction aggregates:
@@ -151,6 +157,15 @@ trait PostPageTrait {
      * @return \Illuminate\Http\JsonResponse|null
      */
     public function like($request){
+        // Ensure the authenticated admin has a verified email address
+        if (! Gate::forUser(Auth::user())->allows('user.verified')) {
+            return response()->json([
+                'type'    => 'error',
+                'title'   => 'Email Not Verified',
+                'message' => 'Your email address must be verified before performing this action.',
+            ]);
+        }
+        
         if ($request->boolean('status')) {
             $likeCreated = Like::firstOrCreate([
                 'user_id' => $this->user?->id,
@@ -185,6 +200,15 @@ trait PostPageTrait {
      * @return void
      */
     public function save($request){
+        // Ensure the authenticated admin has a verified email address
+        if (! Gate::forUser(Auth::user())->allows('user.verified')) {
+            return response()->json([
+                'type'    => 'error',
+                'title'   => 'Email Not Verified',
+                'message' => 'Your email address must be verified before performing this action.',
+            ]);
+        }
+
         if ($request->boolean('status')) {
             Save::firstOrCreate([
                 'user_id' => $this->user?->id,
@@ -209,6 +233,15 @@ trait PostPageTrait {
      * @return void
      */
     public function share($request){
+        // Ensure the authenticated admin has a verified email address
+        if (! Gate::forUser(Auth::user())->allows('user.verified')) {
+            return response()->json([
+                'type'    => 'error',
+                'title'   => 'Email Not Verified',
+                'message' => 'Your email address must be verified before performing this action.',
+            ]);
+        }
+
         Share::firstOrCreate([
             'user_id' => $this->user?->id,
             'post_id' => $request->post_id,

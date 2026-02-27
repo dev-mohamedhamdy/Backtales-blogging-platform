@@ -3,6 +3,8 @@
 namespace App\Traits\Web\Post;
 
 use App\Models\Web\Post\Follow;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 /**
  * Provides follow/unfollow logic for author entities.
@@ -35,6 +37,15 @@ trait FollowTrait {
      * @return void
      */
     public function follow($request){
+        // Ensure the authenticated admin has a verified email address
+        if (! Gate::forUser(Auth::user())->allows('user.verified')) {
+            return response()->json([
+                'type'    => 'error',
+                'title'   => 'Email Not Verified',
+                'message' => 'Your email address must be verified before performing this action.',
+            ]);
+        }
+        
         if ($request->boolean('status')) {
             // Create follow relationship if it does not already exist
             Follow::firstOrCreate([

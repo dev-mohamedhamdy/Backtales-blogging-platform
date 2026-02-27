@@ -74,6 +74,8 @@
 	<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 
 	<!-- Plugins CSS -->
+	<!-- laravel notify -->
+	@notifyCss
 	<link rel="stylesheet" type="text/css" href="{{ asset('assets/vendor/font-awesome/css/all.min.css') }}">
 	<link rel="stylesheet" type="text/css" href="{{ asset('assets/vendor/bootstrap-icons/bootstrap-icons.css') }}">
 	<link rel="stylesheet" type="text/css" href="{{ asset('assets/vendor/tiny-slider/tiny-slider.css') }}">
@@ -90,5 +92,19 @@
 		html, body {
   			overflow-x: hidden;
 		}
+		.notify{
+			z-index: 1111 !important;
+		}
 	</style> 
+
+	@if (request()->is('ar/*'))
+		<style>
+		.notify .items-start {
+			gap:15px
+		}
+		.notify .items-start .ml-4 {
+			margin-left: 0 !important;
+		}
+		</style>
+	@endif
 </head>

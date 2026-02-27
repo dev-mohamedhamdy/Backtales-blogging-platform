@@ -6,12 +6,12 @@ $(document).ready(function () {
 	}
     
 	// Like
-	$('.btn-like').on('click', function(){
+	$('#post_like').on('click', function(){
 		let _token = $('meta[name="_token"]').attr('content');
 		let post_id = $('#post_id').val();
 		let like_post_route = $('meta[name="like_post_route"]').attr('content');
 		let status = $(this).data('status');
-
+		let btn = $(this);	
 		status = !status;
 		$(this).data('status', status);
 		if(status){
@@ -33,6 +33,10 @@ $(document).ready(function () {
 				const text = countComments.text().trim();
 				const number = Number(text);
 				if (!Number.isNaN(number) && Number.isInteger(number)) {
+					if(response.type == 'error'){
+						laravelNotify(response.type, response.title, response.message);
+						btn.prop('disabled', true)
+					}
 					if(response.status){
 						countComments.text(Math.max(number + 1, 0));
 					};
@@ -48,11 +52,11 @@ $(document).ready(function () {
 	})
 
 	// Save
-	$('.btn-save').on('click', function(){
+	$('#post_save').on('click', function(){
 		let _token = $('meta[name="_token"]').attr('content');
 		let post_id = $('#post_id').val();
 		let save_post_route = $('meta[name="save_post_route"]').attr('content');
-
+		let btn = $(this);
 		let status = $(this).data('status');
 		status = !status;
 		$(this).data('status', status);
@@ -70,6 +74,12 @@ $(document).ready(function () {
 				post_id,
 				status,
 			},
+			success: function(response){
+				if(response.type == 'error'){
+					laravelNotify(response.type, response.title, response.message);
+					btn.prop('disabled', true)
+				}
+			},
 			error: function (xhr){
 				console.log(xhr);
 			}
@@ -80,22 +90,24 @@ $(document).ready(function () {
 	$(document).on('click', '.share-buttons > .nav-item > a', function (e) {
 		e.preventDefault();
 
-		const url = $(this).attr('href');
-		if (!url || url === '#') return;
-		const width  = 800;
-		const height = 500;
-		const top  = (window.innerHeight - height) / 2 + window.screenY;
-		const left = (window.innerWidth  - width)  / 2 + window.screenX;
-		window.open(
-			url,
-			'shareWindow',
-			`width=${width},height=${height},top=${top},left=${left},toolbar=0,location=0,menubar=0,scrollbars=1,resizable=1`
-		);
+		if($('#user_is_verified').val() == 1){
+			const url = $(this).attr('href');
+			if (!url || url === '#') return;
+			const width  = 800;
+			const height = 500;
+			const top  = (window.innerHeight - height) / 2 + window.screenY;
+			const left = (window.innerWidth  - width)  / 2 + window.screenX;
+			window.open(
+				url,
+				'shareWindow',
+				`width=${width},height=${height},top=${top},left=${left},toolbar=0,location=0,menubar=0,scrollbars=1,resizable=1`
+			);
+		}
 
 		let _token = $('meta[name="_token"]').attr('content');
 		let post_id = $('#post_id').val();
 		let share_post_route = $('meta[name="share_post_route"]').attr('content');
-
+		let btn = $('.share-buttons > .nav-item > a');
 
 		$.ajax({
 			url: share_post_route,
@@ -103,6 +115,12 @@ $(document).ready(function () {
 			data:{
 				_token,
 				post_id,
+			},
+			success: function(response){				
+				if(response.type == 'error'){
+					laravelNotify(response.type, response.title, response.message);
+					btn.addClass('disabled')
+				}
 			},
 			error: function (xhr){
 				console.log(xhr);

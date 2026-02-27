@@ -1,0 +1,234 @@
+@php
+    $categoriesLevels = categories_levels();
+@endphp
+
+<!-- ===================== TAB 1 : LIKED ===================== -->
+<div class="tab-pane show active" id="tab-2-1">
+    <div class="col-12">
+        <div class="row gy-4" id="liked-container">
+            @if ($user->setting->show_likes || $user->id == auth()->id())                
+                @if(count($liked_posts))
+
+                    @foreach ($liked_posts as $postLiked)
+                        <div class="col-sm-6 col-lg-4">
+                            <div class="card">
+                                <div class="position-relative">
+                                    <img class="card-img"
+                                        src="{{ asset('storage/dashboard/assets/images/posts/'.$postLiked->image) }}"
+                                        alt="Card image">
+
+                                    <div class="card-img-overlay d-flex align-items-start flex-column p-3">
+                                        <div class="w-100 mt-auto">
+                                            <a href="{{ route('category.single', $postLiked->category) }}"
+                                            class="badge mb-2 text-bg-primary">
+                                                <i class="fas fa-circle me-2 small fw-bold"></i>
+                                                {{ $postLiked->category->name }}
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card-body px-0 pt-3">
+                                    <h4 class="card-title">
+                                        <a href="{{ route('post', $postLiked) }}"
+                                        class="btn-link text-reset fw-bold">
+                                            {{ $postLiked->title }}
+                                        </a>
+                                    </h4>
+
+                                    <p class="card-text">{{ $postLiked->description }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+
+                    {{ $liked_posts->onEachSide(0)->links('vendor.pagination.bootstrap-5-custom-single') }}
+
+                @else
+
+                    <div class="col-12">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body text-center p-5">
+                                <div class="mb-3">
+                                    <i class="far fa-heart fa-3x text-muted"></i>
+                                </div>
+                                <h5 class="mb-2">No liked posts yet</h5>
+                                @if ($user->id == auth()->id())
+                                <p class="text-muted mb-3">
+                                    Posts you like will appear here.
+                                </p>
+                                <a href="{{ route('home') }}" class="btn btn-primary btn-sm">
+                                    Browse Posts
+                                </a>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+
+                @endif
+            @else
+                <div class="col-12 text-center py-5">
+                    <i class="fas fa-heart text-muted mb-2"></i>
+                    <p class="text-muted mb-0 small">
+                        Likes are private.
+                    </p>
+                </div>
+            @endif
+
+        </div>
+    </div>
+</div>
+
+
+<!-- ===================== TAB 2 : SHARES ===================== -->
+<div class="tab-pane" id="tab-2-2">
+    <div class="col-12">
+        <div class="row gy-4" id="shares-container">
+            @if ($user->setting->show_shared || $user->id == auth()->id())
+                @if(count($shares))
+
+                    @foreach ($shares as $postShared)
+                        <div class="col-sm-6 col-lg-4">
+                            <div class="card">
+                                <div class="position-relative">
+                                    <img class="card-img" src="{{ asset('storage/dashboard/assets/images/posts/'.$postShared->image) }}" alt="Card image">
+
+                                    <div class="card-img-overlay d-flex align-items-start flex-column p-3">
+                                        <div class="w-100 mt-auto">
+                                            <a href="{{ route('category.single', $postShared->category) }}"
+                                            class="badge mb-2 text-bg-success">
+                                                <i class="fas fa-circle me-2 small fw-bold"></i>
+                                                {{ $postShared->category->name }}
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card-body px-0 pt-3">
+                                    <h4 class="card-title">
+                                        <a href="{{ route('post', $postShared) }}"
+                                        class="btn-link text-reset fw-bold">
+                                            {{ $postShared->title }}
+                                        </a>
+                                    </h4>
+
+                                    <p class="card-text">{{ $postShared->description }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+
+                    {{ $shares->onEachSide(0)->links('vendor.pagination.bootstrap-5-custom-single') }}
+
+                @else
+
+                    <div class="col-12">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body text-center p-5">
+                                <div class="mb-3">
+                                    <i class="fas fa-share-square fa-3x text-muted"></i>
+                                </div>
+                                <h5 class="mb-2">No shared posts yet</h5>
+                                @if ($user->id == auth()->id())    
+                                <p class="text-muted mb-3">
+                                    Posts you share will appear here.
+                                </p>
+                                <a href="{{ route('home') }}" class="btn btn-primary btn-sm">
+                                    Explore Posts
+                                </a>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+
+                @endif
+            @else
+                <div class="col-12 text-center py-5">
+                    <i class="fas fa-share-alt text-muted mb-2"></i>
+                    <p class="text-muted mb-0 small">
+                        Shares are private.
+                    </p>
+                </div>
+            @endif
+
+        </div>
+    </div>
+</div>
+
+
+<!-- ===================== TAB 3 : SAVED ===================== -->
+<div class="tab-pane" id="tab-2-3">
+    <div class="col-12">
+        <div class="row gy-4" id="saved-container">
+            @if ($user->setting->show_saved || $user->id == auth()->id())    
+                @if(count($saved_posts))
+
+                    @foreach ($saved_posts as $savedPost)
+                        <div class="col-sm-6 col-lg-4">
+                            <div class="card">
+                                <div class="position-relative">
+                                    <img class="card-img"
+                                        src="{{ asset('storage/dashboard/assets/images/posts/'.$savedPost->image) }}"
+                                        alt="Card image">
+
+                                    <div class="card-img-overlay d-flex align-items-start flex-column p-3">
+                                        <div class="w-100 mt-auto">
+                                            <a href="{{ route('category.single', $savedPost->category) }}"
+                                            class="badge mb-2 text-bg-warning">
+                                                <i class="fas fa-circle me-2 small fw-bold"></i>
+                                                {{ $savedPost->category->name }}
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card-body px-0 pt-3">
+                                    <h4 class="card-title">
+                                        <a href="{{ route('post', $savedPost) }}"
+                                        class="btn-link text-reset fw-bold">
+                                            {{ $savedPost->title }}
+                                        </a>
+                                    </h4>
+
+                                    <p class="card-text">{{ $savedPost->description }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+
+                    {{ $saved_posts->onEachSide(0)->links('vendor.pagination.bootstrap-5-custom-single') }}
+
+                @else
+
+                    <div class="col-12">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body text-center p-5">
+                                <div class="mb-3">
+                                    <i class="far fa-bookmark fa-3x text-muted"></i>
+                                </div>
+                                <h5 class="mb-2">No saved posts yet</h5>
+                                @if ($user->id == auth()->id())    
+                                <p class="text-muted mb-3">
+                                    Saved posts will appear here for later reading.
+                                </p>
+                                <a href="{{ route('home') }}" class="btn btn-primary btn-sm">
+                                    View Latest Posts
+                                </a>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+
+                @endif
+            @else
+                <div class="col-12 text-center py-5">
+                    <i class="fas fa-bookmark text-muted mb-2"></i>
+                    <p class="text-muted mb-0 small">
+                        Saved posts are private.
+                    </p>
+                </div>
+            @endif
+
+        </div>
+    </div>
+</div>

@@ -12,7 +12,11 @@
 					<div class="profile_card bg-primary bg-opacity-10 d-md-flex p-3 p-sm-4 my-3 text-center text-md-start rounded">
                         <div class="profile_follow mt-2 text-center">
                             @if (auth()->check())
-								<button type="button" data-status="{{ $is_following ? 'true' : 'false'}}" class="btn btn-sm btn-follow btn-outline-primary btn_follow_profile {{ $is_following ? 'active-follow' : '' }}" data-status="false">{{ $is_following ? 'Unfollow' : 'Follow' }}</button>
+                                @can('user.verified', auth()->user())
+								<button type="button" data-status="{{ $is_following ? 'true' : 'false'}}" id="btn_follow" class="btn btn-sm btn-follow btn-outline-primary btn_follow_profile {{ $is_following ? 'active-follow' : '' }}" data-status="false">{{ $is_following ? 'Unfollow' : 'Follow' }}</button>
+                                @else
+								<button type="button" data-status="{{ $is_following ? 'true' : 'false'}}" id="btn_follow" class="btn btn-sm btn-follow-maket btn-outline-primary btn_follow_profile {{ $is_following ? 'active-follow' : '' }}" data-status="false">{{ $is_following ? 'Unfollow' : 'Follow' }}</button>
+                                @endcan
 							@else
 								<a href="{{ route('user.signin') }}" class="btn btn-follow-maket btn-outline-primary btn-sm btn_follow_profile" data-status="false">Follow</a>
 							@endif
@@ -99,6 +103,7 @@
     </section>
 	<meta name="_token" content="{{ csrf_token() }}">
 	<meta name="follow_author" content="{{ route('follow.author') }}">
+    @include('notify::components.notify')
     <!-- =======================
     Main content END -->
 </main>
@@ -109,6 +114,7 @@
   @section('first-scripts')
     <script src="{{ asset('assets/vendor/bootstrap/dist/js/bootstrap.bundle.min.js') }}"></script>
   @endsection
+  <script src="{{ asset('assets/js/laravel-notify-ajax.js') }}"></script>
   <script src="{{ asset('assets/js/load-more-pagination.js') }}"></script>
   <script src="{{ asset('assets/js/author-follow.js') }}"></script>
 @endsection

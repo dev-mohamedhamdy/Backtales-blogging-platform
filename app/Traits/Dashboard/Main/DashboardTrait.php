@@ -32,7 +32,7 @@ trait DashboardTrait {
 
         // Compile dashboard records
         $records = [
-            'totalPostViews'       => Post::sum('views_count'),       // Sum of all post views
+            'totalPostViews'       => Post::withSum('views', 'count')->get()->sum('views_sum_count'),    // Sum of all post views
             'totalPosts'           => Post::count(),                  // Total number of posts
             'totalPostLikes'       => 111,                            // Demo value; replace with real logic if available
             'totalUsers'           => User::count(),                  // Total registered users

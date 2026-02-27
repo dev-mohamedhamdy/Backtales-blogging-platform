@@ -29,8 +29,10 @@ class SignUpController extends Controller {
         // Create a new user using only the allowed input fields.
         $user = User::create($request->except(['_token', 'password_confirmation', 'remember_me']));
 
-        // Automatically authenticate the user after successful registration.
+        // After successful registration, initialize related profile/settings records and log the user in.
         if ($user) {
+            $user->profile()->create([]);
+            $user->setting()->create([]);
             Auth::login($user, $request->remember_me);
         }
 

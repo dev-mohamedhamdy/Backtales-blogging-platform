@@ -20,19 +20,6 @@ class EnsureEmailIsVerified {
      */
     public function handle($request, Closure $next, $redirectToRoute = null)
     {
-        // Check if a "web" user is authenticated
-        if (Auth::guard('web')->check()) {
-            $user = Auth::guard('web')->user();
-
-            // Ensure the user implements MustVerifyEmail contract and is not verified
-            if ($user instanceof MustVerifyEmail && ! $user->hasVerifiedEmail()) {
-                // Return JSON error if request expects JSON
-                // Otherwise, redirect to the verification notice route
-                return $request->expectsJson()
-                    ? abort(403, 'Your email address is not verified.')
-                    : Redirect::guest(URL::route($redirectToRoute ?: 'verification.notice'));
-            }
-        }
 
         // Check if an "admin" user is authenticated
         if (Auth::guard('admin')->check()) {

@@ -10,6 +10,7 @@ use Illuminate\Support\ServiceProvider;
 use App\Models\Dashboard\Categories\Category;
 use App\Models\Dashboard\Posts\Tag;
 use App\Models\Dashboard\Settings\WebSetting;
+use App\Models\Web\Users\User;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -78,6 +79,11 @@ class AppServiceProvider extends ServiceProvider
 
             // Share the cached footer data with the footer view.
             $view->with(compact('categories', 'tags'));
+        });
+        
+        // Allow the action only if the user's email address has been verified.
+        Gate::define('user.verified', function (User $user) {
+            return $user->email_verified_at;
         });
     }
 }

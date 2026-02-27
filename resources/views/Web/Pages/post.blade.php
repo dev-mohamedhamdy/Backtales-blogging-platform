@@ -30,13 +30,24 @@
 				<ul class="nav mb-3 col-12 p-3">
 					<!-- Like -->
 					<li class="nav-item">
-						@if (auth()->check())	
-						<button type="button"
-							class="btn btn-like rounded-circle me-2 {{ $is_liked ? 'active-like' : ''}}"
-							data-status="{{ $is_liked ? 'true' : 'false' }}"
-							title="Like">
-							<i class="bi bi-heart"></i>
-						</button>
+						@if (auth()->check())
+						@can('user.verified', auth()->user())
+							<button type="button"
+								id="post_like"
+								class="btn btn-like rounded-circle me-2 {{ $is_liked ? 'active-like' : ''}}"
+								data-status="{{ $is_liked ? 'true' : 'false' }}"
+								title="Like">
+								<i class="bi bi-heart"></i>
+							</button>
+							@else
+							<button type="button"
+								id="post_like"
+								class="btn btn-like-maket rounded-circle me-2 {{ $is_liked ? 'active-like' : ''}}"
+								data-status="{{ $is_liked ? 'true' : 'false' }}"
+								title="Like">
+								<i class="bi bi-heart"></i>
+							</button>							
+						@endcan	
 						@else	
 						<a href="{{ route('user.signin') }}"
 							class="btn btn-like-maket rounded-circle me-2"
@@ -48,12 +59,23 @@
 					<!-- Save -->
 					<li class="nav-item">
 						@if (auth()->check())
+						@can('user.verified', auth()->user())
 						<button type="button"
+							id="post_save"
 							class="btn btn-save rounded-circle {{ $is_saved ? 'active-save' : ''}}"
 							data-status="{{ $is_saved ? 'true' : 'false' }}"
 							title="Save">
 							<i class="bi bi-bookmark"></i>
 						</button>
+						@else
+						<button type="button"
+							id="post_save"
+							class="btn btn-save-maket rounded-circle {{ $is_saved ? 'active-save' : ''}}"
+							data-status="{{ $is_saved ? 'true' : 'false' }}"
+							title="Save">
+							<i class="bi bi-bookmark"></i>
+						</button>
+						@endcan
 						@else							
 						<a 
 							href="{{ route('user.signin') }}"
@@ -215,7 +237,11 @@
                                     <small>{{  __("dashboard/admins.admin-roles.".$post->admin->role)  }}{{ $post->admin->role == 'owner'? __('dashboard/admins.admin-roles.owner-title') :($post->admin->role == 'admin' || $post->admin->role == 'writer'?  __('dashboard/admins.admin-roles.admin-writer-title')  : __('dashboard/admins.admin-roles.request-title')) }}</small>
                                 </div>
 								@if (auth()->check())
-								<button type="button" data-status="{{ $is_following ? 'true' : 'false'}}" class="btn btn-sm btn-follow mt-3 {{ $is_following? 'active-follow' : '' }}" data-status="false">{{ $is_following ? 'Unfollow' : 'Follow' }}</button>
+								@can('user.verified', auth()->user())
+								<button type="button" data-status="{{ $is_following ? 'true' : 'false'}}" id="btn_follow" class="btn btn-sm btn-follow mt-3 {{ $is_following? 'active-follow' : '' }}" data-status="false">{{ $is_following ? 'Unfollow' : 'Follow' }}</button>
+								@else
+								<button type="button" data-status="{{ $is_following ? 'true' : 'false'}}" id="btn_follow" class="btn btn-sm btn-follow-maket mt-3 {{ $is_following? 'active-follow' : '' }}" data-status="false">{{ $is_following ? 'Unfollow' : 'Follow' }}</button>
+								@endcan
 								@else
 								<a href="{{ route('user.signin') }}" class="btn btn-sm btn-follow-maket mt-3" data-status="false">Follow</a>
 								@endif
@@ -290,7 +316,7 @@
 							$currentUrl = urlencode(url()->current());
 							$title = urlencode($post->title ?? config('app.name'));
 						@endphp
-
+						<input  type="hidden"  id="user_is_verified"  value="{{ auth()->user()?->can('user.verified') ? 1 : 0 }}">
 						<ul class="nav text-white-force share-buttons">
 
 							{{-- Facebook --}}
@@ -341,6 +367,7 @@
 		</div>
 	</section>
 	<!-- ======================= Main END --> 
+	@include('notify::components.notify')
 	<meta name="_token" content="{{ csrf_token() }}">
 	<meta name="like_post_route" content="{{ route('like.post') }}">
 	<meta name="save_post_route" content="{{ route('save.post') }}">
@@ -367,6 +394,7 @@
     @endif
 	<script src="{{ asset('assets/vendor/glightbox/js/glightbox.js') }}"></script>
   @endsection
+  <script src="{{ asset('assets/js/laravel-notify-ajax.js') }}"></script>
   <script src="{{ asset('assets/js/author-follow.js') }}"></script>
   <script src="{{ asset('assets/js/post-single.js') }}"></script>
 @endsection

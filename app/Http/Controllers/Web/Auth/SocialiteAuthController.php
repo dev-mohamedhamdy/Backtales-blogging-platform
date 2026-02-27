@@ -38,6 +38,14 @@ class SocialiteAuthController extends Controller {
         // Authenticate the user within the application.
         Auth::login($user);
 
+        // Create the user profile using the Socialite avatar (if provided).
+        // If the profile already exists, it will not be duplicated.
+        $user->profile()->firstOrCreate(['user_id' => $user->id], ['avatar' => $socialiteRecord->getAvatar() ?? null]);
+
+        // Ensure default user settings exist.
+        // Prevent duplicate entry due to unique constraint on user_id.
+        $user->setting()->firstOrCreate(['user_id' => $user->id], []);
+
         // Redirect the user to the home page after successful authentication.
         return redirect()->route('home');
     }

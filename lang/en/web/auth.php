@@ -75,6 +75,7 @@ return [
 
     'comments' => [
         'comment-auth' => 'You must be logged in to add a comment.',
-        'regex' => 'The comment must contain text and cannot consist of numbers only.'
+        'regex' => 'The comment must contain text and cannot consist of numbers only.',
+        'user-verified' => 'You must verify your email address before posting a comment.'
     ]
 ];

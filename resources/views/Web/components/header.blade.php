@@ -169,7 +169,7 @@
 					</li>
 				</ul>
 			</div>
-			@if (! Auth::user())	
+			@if (! Auth::check())	
 			<!-- Main navbar END -->
 			<div class="nav-item ms-lg-4 ms-md-3 ms-sm-3 ms-3">
 				<a class="nav-link p-0" data-bs-toggle="offcanvas" href="#offcanvasMenu" role="button" aria-controls="offcanvasMenu">
@@ -178,9 +178,9 @@
 			</div>
 			@endif
 			<!-- Dark mode options END -->
-			@if (Auth::user())				
+			@if (Auth::check())				
 			<!-- Profile dropdown START -->
-			<div class="nav-item ms-lg-4 ms-sm-3 ms-3 dropdown">
+			<div class="nav-item ms-lg-4 ms-sm-3 ms-3 dropdown" id="nav-admin-info">
 				<!-- Avatar -->
 				<a class="avatar avatar-sm p-0" href="#" id="profileDropdown" role="button" data-bs-auto-close="outside" data-bs-display="static" data-bs-toggle="dropdown" aria-expanded="false">
 					<img class="avatar-img rounded-circle" src="{{ avatar_url(Auth::user(), 'web') }}" alt="avatar">
@@ -205,8 +205,8 @@
 						<hr>
 					</li>
 					<!-- Links -->
-					<li><a class="dropdown-item" href="#"><i class="bi bi-person fa-fw me-2"></i>My Profile</a></li>
-					<li><a class="dropdown-item" href="#"><i class="bi bi-gear fa-fw me-2"></i>Account Settings</a></li>
+					<li><a class="dropdown-item" href="{{ route('user.profile') }}"><i class="bi bi-person fa-fw me-2"></i>My Profile</a></li>
+					<li><a class="dropdown-item" href="{{ route('user.settings') }}"><i class="bi bi-gear fa-fw me-2"></i>Account Settings</a></li>
 					<li><a class="dropdown-item" href="#"><i class="bi bi-info-circle fa-fw me-2"></i>Help</a></li>
 					<li>
 						<form action="{{ route('user.signout') }}" method="POST">
@@ -251,7 +251,7 @@
 	<!-- Logo Nav END -->
 
 </header>
-@if (Auth::user() && is_null(Auth::user()->social_id) && is_null(Auth::user()->email_verified_at) && !request()->is('*/user/email/verification'))	
+@if (Auth::user() && is_null(Auth::user()->email_verified_at) && !request()->is('*/user/email/verification'))	
 	<div class="alert alert-warning alert-dismissible fade show w-100" role="alert" style="position: absolute; top:131px; z-index:1111;">
 		<strong>Attention:</strong> Your account is inactive. Please <a href="{{ route('user.verification.notice') }}" class="d-inline text-dark text-decoration-underline">verify your email address</a> to continue.
 		<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>

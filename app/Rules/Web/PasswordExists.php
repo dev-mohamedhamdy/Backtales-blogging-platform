@@ -30,12 +30,14 @@ class PasswordExists implements ValidationRule {
         $email = $data['email'] ?? Auth::user()?->email;
 
         // If no email is available, skip validation.
-        if (! $email) {
+        if (! $email && ! Auth::check()) {
             return;
         }
 
-        // Retrieve the user account associated with the email.
-        $user = User::where('email', $email)->first();
+        // Resolve the target user either by provided email or fallback to the authenticated user.
+        $user = $email
+            ? User::where('email', $email)->first()
+            : Auth::user();
 
         // If the user does not exist, skip validation
         // (account existence is handled by a separate rule).

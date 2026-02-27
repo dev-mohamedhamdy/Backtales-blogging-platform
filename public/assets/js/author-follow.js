@@ -30,19 +30,20 @@ $(document).ready(function () {
     }
 
     // Follow
-    $('.btn-follow').on('click', function () {
+    $('#btn_follow').on('click', function () {
         let _token = $('meta[name="_token"]').attr('content');
         let author_id = $('#author_id').val();
         let follow_author = $('meta[name="follow_author"]').attr('content');
-
+        let btn = $(this);
         let $btn = $(this);
         let status = $btn.data('status');
 
         let followersText = $('.followers_count').text();
         let followers = parseFormattedNumber(followersText);
-
-        status = !status;
-        $btn.data('status', status);
+        if($(this).hasClass('btn-follow')){
+            status = !status;
+            $btn.data('status', status);
+        }
 
         if (status) {
             $btn.text('Unfollow').addClass('active-follow');
@@ -68,6 +69,12 @@ $(document).ready(function () {
                 _token,
                 author_id,
                 status,
+            },
+            success: function(response){
+                if(response.type == 'error'){
+                    laravelNotify(response.type, response.title, response.message);
+                    btn.prop('disabled', true);
+                }
             },
             error: function (xhr) {
                 console.log(xhr);

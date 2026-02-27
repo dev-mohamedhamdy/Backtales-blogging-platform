@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Web\Post;
 
+use App\Rules\Web\UserVerified;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
@@ -53,6 +54,7 @@ class CommentRequest extends FormRequest
                 'min:3',
                 'max:500',
                 'regex:/[A-Za-zأ-ي]/',
+                new UserVerified
             ],
         ];
     }

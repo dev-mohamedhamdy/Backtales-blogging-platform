@@ -25,10 +25,10 @@ trait SocialiteAuthTrait
         // If the provider supplies an email and it already exists,
         // retrieve the existing user to avoid duplicate accounts.
         if (
-            $socialiteRecord->getEmail() &&
-            $query->where('email', $socialiteRecord->getEmail())->exists()
+            $socialiteRecord->getId() &&
+            $query->where('social_id', $socialiteRecord->getId())->exists()
         ) {
-            $user = $query->where('email', $socialiteRecord->getEmail())->first();
+            $user = $query->where('social_id', $socialiteRecord->getId())->first();
         } else {
             // Split the full name into first and last names (when available).
             $fullName = explode(' ', $socialiteRecord->getName());
@@ -43,6 +43,7 @@ trait SocialiteAuthTrait
                     'f_name' => $fullName[0],
                     'l_name' => $fullName[1] ?? null,
                     'email'  => $socialiteRecord->getEmail() ?? null,
+                    'email_verified_at' => now()
                 ]
             );
         }

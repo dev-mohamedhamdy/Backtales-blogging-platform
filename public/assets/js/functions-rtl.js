@@ -797,3 +797,77 @@ if(generalSearch){
         });
     }
 }
+
+// -----------------------------
+// Cookie helper functions
+// -----------------------------
+
+// Retrieve a cookie value by name
+function getCookie(name) {
+    const value = `; ${document.cookie}`;
+    const parts = value.split(`; ${name}=`);
+    if (parts.length === 2) return parts.pop().split(';').shift();
+}
+
+// Create or update a cookie with expiration in days
+function setCookie(name, value, days) {
+    const date = new Date();
+    date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+    document.cookie = `${name}=${value}; expires=${date.toUTCString()}; path=/`;
+}
+
+// -----------------------------
+// Read required meta data
+// -----------------------------
+
+// CSRF token for secure POST request
+let _token = $('meta[name="_token"]').attr('content');
+
+// Tracking endpoint URL
+let track_pages_view = $('meta[name="track_pages_view"]').attr('content');
+
+// Unique identifier for the current page
+let page_key = $('meta[name="page_key"]').attr('content');
+
+// -----------------------------
+
+
+// Persistent viewer identifier (stored for 1 year)
+let viewer_id = getCookie('viewer_id');
+
+if (!viewer_id) {
+    viewer_id = crypto.randomUUID(); // Generate new UUID
+    setCookie('viewer_id', viewer_id, 365); // Store for 1 year
+}
+
+// -----------------------------
+// Prevent duplicate tracking within 24 hours
+// -----------------------------
+
+// Create a page-specific cookie name (safe encoding)
+let pageCookieName = 'viewed_' + btoa(page_key).replace(/=/g, '');
+
+// Check if this page was already counted within 24 hours
+let alreadyViewed = getCookie(pageCookieName);
+
+// Only send request if not already tracked
+if (!alreadyViewed) {
+    $.ajax({
+        url: track_pages_view,
+        type: 'POST',
+        data: {
+            _token,
+            page_key,
+            viewer_id,
+        },
+
+        success: function () {
+            // Mark this page as viewed for 24 hours
+            setCookie(pageCookieName, 1, 1);
+        },
+
+        error: function (xhr) {
+            console.log(xhr);
+        }
+    });
+}

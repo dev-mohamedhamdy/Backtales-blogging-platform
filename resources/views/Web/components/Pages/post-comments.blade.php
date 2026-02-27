@@ -6,7 +6,7 @@
         <img class="avatar avatar-md rounded-circle float-start me-3" src="{{ avatar_url($comment->user, 'web') }}" alt="avatar" />
         <div class="w-100">
             <div class="mb-2 position-relative btn_report" >
-                <h5 class="m-0">{{ $comment->user->f_name.' '.$comment->user->l_name }}</h5>
+                <h5 class="m-0"><a href="{{ route('user.web.details', $comment->user) }}" >{{ $comment->user->f_name.' '.$comment->user->l_name }}</a></h5>
                 <span class="me-3 small">
                     @php
                         $date = \Carbon\Carbon::parse($comment->created_at);
