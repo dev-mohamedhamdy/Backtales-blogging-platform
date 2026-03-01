@@ -15,7 +15,7 @@
 					@php
                         $categoriesLevels = categories_levels()
                     @endphp
-                    <a href="{{ route('category.single', $post->category) }}" @class(['badge mb-2', 
+                    <a href="{{ route('categories.page', $post->category) }}" @class(['badge mb-2', 
                         'text-bg-info' => $categoriesLevels[$post->category->name] == 1,
                         'bg-primary' => $categoriesLevels[$post->category->name] == 2,
                         'text-bg-success' => $categoriesLevels[$post->category->name] == 3,
@@ -132,7 +132,9 @@
                         <ul class="list-inline text-primary-hover mt-0 mt-lg-3">
                             @foreach ($post->tags as $tag)
                                 <li class="list-inline-item"> 
-                                    <p class="text-body">#{{ $tag->name }}</p>
+									<a href="{{ route('tag.page', $tag) }}">
+										<p class="text-body">#{{ $tag->name }}</p>
+									</a>
                                 </li>
                             @endforeach
                         </ul>
@@ -171,7 +173,7 @@
 											<div class="card-img-overlay d-flex align-items-start flex-column p-3">
 												<!-- Card overlay bottom -->
 												<div class="w-100 mt-auto">
-													<a href="{{ route('category.single', $relatedPost->category) }}" @class(['badge mb-2', 
+													<a href="{{ route('categories.page', $relatedPost->category) }}" @class(['badge mb-2', 
 														'text-bg-info' => $categoriesLevels[$relatedPost->category->name] == 1,
 														'bg-primary' => $categoriesLevels[$relatedPost->category->name] == 2,
 														'text-bg-success' => $categoriesLevels[$relatedPost->category->name] == 3,

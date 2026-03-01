@@ -58,7 +58,7 @@ Footer START -->
 				@endphp
 				<ul class="list-inline">
 					@foreach ($tags as $tag)
-					<li class="list-inline-item"><a href="#" class="btn btn-sm {{ $bg_tag[$loop->index] }}">{{ ucfirst($tag->name) }}</a></li>
+					<li class="list-inline-item"><a href="{{ route('tag.page', $tag) }}" class="btn btn-sm {{ $bg_tag[$loop->index] }}">{{ ucfirst($tag->name) }}</a></li>
 					@endforeach
 				</ul>
 			</div>

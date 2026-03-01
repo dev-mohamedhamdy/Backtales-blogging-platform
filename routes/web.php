@@ -3,10 +3,12 @@
 use App\Http\Controllers\Web\Auth\EmailVerificationController;
 use App\Http\Controllers\Web\Auth\SignOutController;
 use App\Http\Controllers\Web\Pages\AuthorController;
+use App\Http\Controllers\Web\Pages\CategoriesPageController;
 use App\Http\Controllers\Web\Pages\HomePageController;
 use App\Http\Controllers\Web\Post\CommentController;
 use App\Http\Controllers\Web\Post\FollowController;
-use App\Http\Controllers\Web\Post\SinglePostController;
+use App\Http\Controllers\Web\Pages\SinglePostController;
+use App\Http\Controllers\Web\Pages\TagPageController;
 use App\Http\Controllers\Web\Users\UserDetailsController;
 use App\Http\Controllers\Web\Users\UserProfileController;
 use App\Http\Controllers\Web\Users\UserSettingsController;
@@ -30,9 +32,6 @@ Route::get('/post/{post}', [SinglePostController::class, 'index'])->name('post')
 // Display an author's public profile page with their posts.
 Route::get('/author/{admin}', [AuthorController::class, 'index'])->name('author');
 
-// Handle follow/unfollow action for a specific author (AJAX endpoint).
-Route::post('follow/author/', [FollowController::class, 'followAuthor'])->name('follow.author');
-
 // Track generic page views for analytics (AJAX endpoint).
 Route::post('/track/page-view', [PageViewsController::class, 'trackViews'])->name('track.page.view');
 // Track post-specific views for engagement analytics (AJAX endpoint).
@@ -40,6 +39,12 @@ Route::post('/track/post-view', [PostViewsController::class, 'trackViews'])->nam
 
 // Display a public user details page using route model binding.
 Route::get('user/details/{user}', [UserDetailsController::class, 'index'])->name('user.web.details');
+
+// Render the categories listing page with optional category filtering (supports AJAX updates).
+Route::get('categories/{category?}', [CategoriesPageController::class, 'index'])->name('categories.page');
+
+// Render the tag page and display paginated posts associated with the given tag.
+Route::get('tag/{tag}', [TagPageController::class, 'index'])->name('tag.page');
 
 // Routes accessible only to authenticated web users.
 Route::group(['middleware' => 'auth:web'], function () {
@@ -63,6 +68,9 @@ Route::group(['middleware' => 'auth:web'], function () {
             Route::post('comment/dislikes', 'commentDislikes')->name('comment.dislikes');
         });
     });
+
+    // Handle follow/unfollow action for a specific author (AJAX endpoint).
+    Route::post('follow/author/', [FollowController::class, 'followAuthor'])->name('follow.author');
        
     // Display the authenticated user's profile page.
     Route::get('user/profile', [UserProfileController::class, 'index'])->name('user.profile');

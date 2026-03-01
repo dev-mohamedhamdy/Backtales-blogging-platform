@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Traits\Web\Post;
+namespace App\Traits\Web\Pages;
 
 use App\Models\Dashboard\Posts\Post;
 use App\Models\Web\Comments\CommentInteraction;

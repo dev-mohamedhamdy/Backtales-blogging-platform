@@ -13,7 +13,7 @@
 					<!-- Card overlay bottom -->
 					<div class="w-100 mt-auto">
 						<!-- Card category -->
-						<a href="{{ route('category.single', $post->category) }}" @class(['badge mb-2', 
+						<a href="{{ route('categories.page', $post->category) }}" @class(['badge mb-2', 
                                 'text-bg-info' => $categoriesLevels[$post->category->name] == 1,
                                 'bg-primary' => $categoriesLevels[$post->category->name] == 2,
                                 'text-bg-success' => $categoriesLevels[$post->category->name] == 3,

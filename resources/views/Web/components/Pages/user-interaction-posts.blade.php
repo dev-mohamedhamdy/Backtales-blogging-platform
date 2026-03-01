@@ -19,11 +19,13 @@
 
                                     <div class="card-img-overlay d-flex align-items-start flex-column p-3">
                                         <div class="w-100 mt-auto">
-                                            <a href="{{ route('category.single', $postLiked->category) }}"
-                                            class="badge mb-2 text-bg-primary">
-                                                <i class="fas fa-circle me-2 small fw-bold"></i>
-                                                {{ $postLiked->category->name }}
-                                            </a>
+                                            <a href="{{ route('categories.page', $postLiked->category) }}" @class(['badge mb-2', 
+                                            'text-bg-info' => $categoriesLevels[$postLiked->category->name] == 1,
+                                            'bg-primary' => $categoriesLevels[$postLiked->category->name] == 2,
+                                            'text-bg-success' => $categoriesLevels[$postLiked->category->name] == 3,
+                                            'text-bg-warning' => $categoriesLevels[$postLiked->category->name] == 4,
+                                            'text-bg-danger' => $categoriesLevels[$postLiked->category->name] == 5,
+                                            ])><i class="fas fa-circle me-2 small fw-bold"></i>{{ $postLiked->category->name }}</a>
                                         </div>
                                     </div>
                                 </div>
@@ -95,11 +97,13 @@
 
                                     <div class="card-img-overlay d-flex align-items-start flex-column p-3">
                                         <div class="w-100 mt-auto">
-                                            <a href="{{ route('category.single', $postShared->category) }}"
-                                            class="badge mb-2 text-bg-success">
-                                                <i class="fas fa-circle me-2 small fw-bold"></i>
-                                                {{ $postShared->category->name }}
-                                            </a>
+                                            <a href="{{ route('categories.page', $postShared->category) }}" @class(['badge mb-2', 
+                                            'text-bg-info' => $categoriesLevels[$postShared->category->name] == 1,
+                                            'bg-primary' => $categoriesLevels[$postShared->category->name] == 2,
+                                            'text-bg-success' => $categoriesLevels[$postShared->category->name] == 3,
+                                            'text-bg-warning' => $categoriesLevels[$postShared->category->name] == 4,
+                                            'text-bg-danger' => $categoriesLevels[$postShared->category->name] == 5,
+                                            ])><i class="fas fa-circle me-2 small fw-bold"></i>{{ $postShared->category->name }}</a>
                                         </div>
                                     </div>
                                 </div>
@@ -173,11 +177,13 @@
 
                                     <div class="card-img-overlay d-flex align-items-start flex-column p-3">
                                         <div class="w-100 mt-auto">
-                                            <a href="{{ route('category.single', $savedPost->category) }}"
-                                            class="badge mb-2 text-bg-warning">
-                                                <i class="fas fa-circle me-2 small fw-bold"></i>
-                                                {{ $savedPost->category->name }}
-                                            </a>
+                                            <a href="{{ route('categories.page', $savedPost->category) }}" @class(['badge mb-2', 
+                                            'text-bg-info' => $categoriesLevels[$savedPost->category->name] == 1,
+                                            'bg-primary' => $categoriesLevels[$savedPost->category->name] == 2,
+                                            'text-bg-success' => $categoriesLevels[$savedPost->category->name] == 3,
+                                            'text-bg-warning' => $categoriesLevels[$savedPost->category->name] == 4,
+                                            'text-bg-danger' => $categoriesLevels[$savedPost->category->name] == 5,
+                                            ])><i class="fas fa-circle me-2 small fw-bold"></i>{{ $savedPost->category->name }}</a>
                                         </div>
                                     </div>
                                 </div>

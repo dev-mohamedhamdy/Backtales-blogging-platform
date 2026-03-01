@@ -156,7 +156,7 @@
 
 					<!-- Nav item 2 Post -->
 					<li class="nav-item dropdown dropdown-fullwidth">
-						<a class="nav-link {{ request()->is('*/categories') ? 'active' : '' }}" href="#">Categories</a>
+						<a class="nav-link {{ request()->is('*/categories') || request()->is('*/categories/*') ? 'active' : '' }}" href="{{ route('categories.page') }}">Categories</a>
 					</li>
 					
 					<!-- Nav item 3 Mega menu -->

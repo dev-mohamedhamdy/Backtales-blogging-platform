@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Controllers\Web\Post;
+namespace App\Http\Controllers\Web\Pages;
 
 use App\Http\Controllers\Controller;
 use App\Models\Dashboard\Posts\Post;
-use App\Traits\Web\Post\PostPageTrait;
+use App\Traits\Web\Pages\PostPageTrait;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 

@@ -29,7 +29,7 @@
                         <div class="row">
                         <div class="col-lg-7">
                             <!-- Card category -->
-                            <a href="{{ route('category.single', $post->category) }}" @class(['badge mb-2', 
+                            <a href="{{ route('categories.page', $post->category) }}" @class(['badge mb-2', 
                             'text-bg-info' => $categoriesLevels[$post->category->name] == 1,
                             'bg-primary' => $categoriesLevels[$post->category->name] == 2,
                             'text-bg-success' => $categoriesLevels[$post->category->name] == 3,
@@ -118,7 +118,7 @@
                         </div>
                         <!-- Card overlay bottom -->
                         <div class="w-100 mt-auto">
-                          <a href="{{ route('category.single', $post->category) }}" @class(['badge mb-2', 
+                          <a href="{{ route('categories.page', $post->category) }}" @class(['badge mb-2', 
                             'text-bg-info' => $categoriesLevels[$post->category->name] == 1,
                             'bg-primary' => $categoriesLevels[$post->category->name] == 2,
                             'text-bg-success' => $categoriesLevels[$post->category->name] == 3,
@@ -214,7 +214,7 @@
                         <img class="card-img" src="{{ asset('storage/dashboard/assets/images/categories/'. $category->image) }}" alt="card image">
                         <div class="card-img-overlay d-flex px-3 px-sm-5">
                         <h5 class="mt-auto mx-auto">
-                            <a href="{{ route('category.single', $category) }}" class="stretched-link btn-link fw-bold text-white">{{ $category->name }}</a>
+                            <a href="{{ route('categories.page', $category) }}" class="stretched-link btn-link fw-bold text-white">{{ $category->name }}</a>
                         </h5>
                         </div>
                     </div>
@@ -250,7 +250,7 @@
                         <div class="w-100 mt-auto">
                         <div class="col">
                             <!-- Card category -->
-                            <a href="{{ route('category.single', $weeklyTopPosts[0]->category) }}" @class(['badge mb-2', 
+                            <a href="{{ route('categories.page', $weeklyTopPosts[0]->category) }}" @class(['badge mb-2', 
                             'text-bg-info' => $categoriesLevels[$weeklyTopPosts[0]->category->name] == 1,
                             'bg-primary' => $categoriesLevels[$weeklyTopPosts[0]->category->name] == 2,
                             'text-bg-success' => $categoriesLevels[$weeklyTopPosts[0]->category->name] == 3,
@@ -296,7 +296,7 @@
                         <img class="rounded-3" src="{{ asset('storage/dashboard/assets/images/posts/'. $post->image) }}" alt="">
                         </div>
                         <div class="col-8">
-                        <a href="{{ route('category.single', $post->category) }}" @class(['badge mb-2', 
+                        <a href="{{ route('categories.page', $post->category) }}" @class(['badge mb-2', 
                             'text-bg-info' => $categoriesLevels[$post->category->name] == 1,
                             'bg-primary' => $categoriesLevels[$post->category->name] == 2,
                             'text-bg-success' => $categoriesLevels[$post->category->name] == 3,
@@ -362,7 +362,7 @@
                     <img class="rounded-3" src="{{ asset('storage/dashboard/assets/images/posts/'. $post->image) }}" alt="">
                 </div>
                 <div class="col-8">
-                    <a href="{{ route('category.single', $post->category) }}" @class(['badge mb-2', 
+                    <a href="{{ route('categories.page', $post->category) }}" @class(['badge mb-2', 
                     'text-bg-info' => $categoriesLevels[$post->category->name] == 1,
                     'bg-primary' => $categoriesLevels[$post->category->name] == 2,
                     'text-bg-success' => $categoriesLevels[$post->category->name] == 3,
