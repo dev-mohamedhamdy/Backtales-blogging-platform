@@ -2,8 +2,10 @@
 
 use App\Http\Controllers\Web\Auth\EmailVerificationController;
 use App\Http\Controllers\Web\Auth\SignOutController;
+use App\Http\Controllers\Web\Pages\AboutUsController;
 use App\Http\Controllers\Web\Pages\AuthorController;
 use App\Http\Controllers\Web\Pages\CategoriesPageController;
+use App\Http\Controllers\Web\Pages\ContactUsController;
 use App\Http\Controllers\Web\Pages\HomePageController;
 use App\Http\Controllers\Web\Post\CommentController;
 use App\Http\Controllers\Web\Post\FollowController;
@@ -45,6 +47,12 @@ Route::get('categories/{category?}', [CategoriesPageController::class, 'index'])
 
 // Render the tag page and display paginated posts associated with the given tag.
 Route::get('tag/{tag}', [TagPageController::class, 'index'])->name('tag.page');
+
+// Render the public Contact Us page.
+Route::get('contact', [ContactUsController::class, 'index'])->name('contact.page');
+
+// Render the public About Us page.
+Route::get('about', [AboutUsController::class, 'index'])->name('about.page');
 
 // Routes accessible only to authenticated web users.
 Route::group(['middleware' => 'auth:web'], function () {

@@ -161,11 +161,11 @@
 					
 					<!-- Nav item 3 Mega menu -->
 					<li class="nav-item dropdown dropdown-fullwidth">
-						<a class="nav-link {{ request()->is('*/contact') ? 'active' : '' }}" href="#">Contact Us</a>
+						<a class="nav-link {{ request()->is('*/contact') ? 'active' : '' }}" href="{{ route('contact.page') }}">Contact Us</a>
 					</li>
 					<!-- Nav item 4 Mega menu -->
 					<li class="nav-item dropdown">
-						<a class="nav-link {{ request()->is('*/about') ? 'active' : '' }}" href="#">About Us</a>
+						<a class="nav-link {{ request()->is('*/about') ? 'active' : '' }}" href="{{ route('about.page') }}">About Us</a>
 					</li>
 				</ul>
 			</div>

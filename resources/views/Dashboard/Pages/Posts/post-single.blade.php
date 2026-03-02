@@ -230,6 +230,5 @@
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 	<script src="https://cdn.quilljs.com/1.3.7/quill.js"></script>
     <script src="{{ asset('assets/vendor/tiny-slider/tiny-slider.js') }}"></script>
-    <script src="{{ asset('assets/js/post-single.js') }}"></script>
 @endsection
 
