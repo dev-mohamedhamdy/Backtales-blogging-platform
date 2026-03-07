@@ -875,3 +875,44 @@ if(pathSegments[1] !== 'dashboard'){
         });
     }
 }
+
+// ############## Web Search Result START ############## //
+let searchInput = $('input[name="q"]');
+if (searchInput) {
+    let web_search_route = $('meta[name="live_search"]').attr('content');
+    let _token = $('meta[name="_token"]').attr('content');
+    searchInput.on('input', function(){
+        let q = $(this).val()
+        if(q.trim().length > 0){
+            $('.search-btn').prop('disabled', false)
+            $('.web-search-bar').show()            
+            $('.default-result').text(q)
+        }else{
+            $('.search-btn').prop('disabled', true)
+            $('.web-search-bar').hide()
+        }
+        
+        if(q.trim().length > 2){
+            $.ajax({
+                url: web_search_route,
+                type: 'POST',
+                data: {
+                    _token,
+                    q
+                },
+        
+                success: function (response) {
+                    $('.all-results').removeClass('d-none');
+                    $('.all-results').html(response);
+                },
+                error: function (xhr) {
+                    console.log(xhr);
+                }
+            });
+        }
+        if(q.trim().length <= 2){
+            $('.all-results').addClass('d-none');
+        }
+    })
+}
+// ############## Web Search Result END ############## //

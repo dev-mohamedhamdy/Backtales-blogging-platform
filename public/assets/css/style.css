@@ -18112,5 +18112,114 @@ a.text-primary-hover:hover, button.text-primary-hover:hover {
     height: 12px;
 }
 
+.posts-body{
+    position: relative;
+    min-height: 300px;
+}
+
+.search-loader{
+    position: absolute;
+    inset: 0;
+    z-index: 100;
+    background: #fff;
+    padding: 0;
+    transition: opacity .25s ease, visibility .25s ease;
+}
+
+.search-loader.hidden{
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.skeleton-card {
+    overflow: hidden;
+    position: relative;
+    background: #fff;
+}
+
+.skeleton {
+    position: relative;
+    overflow: hidden;
+    background: #e9ecef;
+    border-radius: 8px;
+}
+
+.skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.65),
+        transparent
+    );
+    animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.skeleton-badge {
+    width: 110px;
+    height: 28px;
+    border-radius: 50px;
+}
+
+.skeleton-title {
+    width: 90%;
+    height: 24px;
+    border-radius: 8px;
+}
+
+.skeleton-title.short {
+    width: 65%;
+}
+
+.skeleton-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.skeleton-text.meta {
+    width: 140px;
+    height: 14px;
+    border-radius: 6px;
+}
+
+.skeleton-text.date {
+    width: 90px;
+    height: 14px;
+    border-radius: 6px;
+}
+
+.skeleton-image {
+    width: 100%;
+    height: 140px;
+    min-height: 140px;
+    border-radius: 12px;
+}
+
+@media (max-width: 575.98px) {
+    .skeleton-image {
+        height: 200px;
+        margin-top: 10px;
+    }
+
+    .skeleton-title {
+        width: 100%;
+    }
+
+    .skeleton-title.short {
+        width: 80%;
+    }
+}
 /*User CSS*/
 /*# sourceMappingURL=style.css.map */

@@ -92,3 +92,4 @@ Footer END -->
 <meta name="_token" content="{{ csrf_token() }}">
 <meta name="track_pages_view" content="{{ route('track.page.view') }}">
 <meta name="page_key" content="{{ request()->path() }}">
+<meta name="live_search" content="{{ route('live.search') }}">

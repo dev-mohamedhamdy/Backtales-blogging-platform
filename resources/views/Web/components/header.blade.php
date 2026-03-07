@@ -129,22 +129,20 @@
 				<!-- Nav Search START -->
 				<div class="nav mt-3 mt-lg-0 px-0 flex-nowrap align-items-center">
 					<div class="nav-item w-100" style="position: relative">
-						<form class="rounded position-relative" data-bs-toggle="dropdown" aria-expanded="false">
-							<input class="form-control pe-5 bg-light" type="search" placeholder="Search the blog"
-								aria-label="Search" />
+						<form class="rounded position-relative" action="{{ route('search.page') }}" method="GET">
+							<input class="form-control pe-5 bg-light" type="search" name="q" placeholder="Search the blog" aria-label="Search" autocomplete="off"/>
 							<button
-								class="btn bg-transparent border-0 px-2 py-0 position-absolute top-50 end-0 translate-middle-y"
-								type="submit">
+								class="btn search-btn bg-transparent border-0 px-2 py-0 position-absolute top-50 end-0 translate-middle-y"
+								type="submit" disabled>
 								<i class="bi bi-search fs-5"> </i>
 							</button>
+							<ul class="dropdown-menu web-search-bar">
+								<li><button class="dropdown-item default-result" type="submit"></button></li>
+								<div class="all-results">
+									
+								</div>
+							</ul>
 						</form>
-						<ul class="dropdown-menu">
-							<li><a class="dropdown-item" href="#">Action</a></li>
-							<li><a class="dropdown-item" href="#">Another action</a></li>
-							<li>
-								<a class="dropdown-item" href="#">Something else here</a>
-							</li>
-						</ul>
 					</div>
 				</div>
 				<!-- Nav Search END -->

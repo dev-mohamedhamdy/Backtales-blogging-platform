@@ -7,6 +7,7 @@ use App\Http\Controllers\Web\Pages\AuthorController;
 use App\Http\Controllers\Web\Pages\CategoriesPageController;
 use App\Http\Controllers\Web\Pages\ContactUsController;
 use App\Http\Controllers\Web\Pages\HomePageController;
+use App\Http\Controllers\Web\Pages\SearchResultsController;
 use App\Http\Controllers\Web\Post\CommentController;
 use App\Http\Controllers\Web\Post\FollowController;
 use App\Http\Controllers\Web\Pages\SinglePostController;
@@ -53,6 +54,12 @@ Route::get('contact', [ContactUsController::class, 'index'])->name('contact.page
 
 // Render the public About Us page.
 Route::get('about', [AboutUsController::class, 'index'])->name('about.page');
+
+// Search page
+Route::get('search', [SearchResultsController::class, 'index'])->name('search.page');
+
+// Live search
+Route::post('live-search', [SearchResultsController::class, 'liveSearchBar'])->name('live.search');
 
 // Routes accessible only to authenticated web users.
 Route::group(['middleware' => 'auth:web'], function () {
