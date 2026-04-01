@@ -14,6 +14,7 @@ use App\Http\Controllers\Dashboard\Settings\HomeSettingController;
 use App\Http\Controllers\Dashboard\Categories\CategoriesController;
 use App\Http\Controllers\Dashboard\Settings\AboutSettingController;
 use App\Http\Controllers\Dashboard\Auth\EmailVerificationController;
+use App\Http\Controllers\Dashboard\Main\ContactInboxController;
 use App\Http\Controllers\Dashboard\Settings\ContactSettingController;
 
 // ===================== Routes for Authenticated Admins ===================== //
@@ -157,6 +158,24 @@ Route::group(['middleware' => 'auth:admin'], function () {
 
             // Handles live search requests from the search bar (AJAX), returns partial HTML
             Route::post('/search/bar', [SearchController::class, 'searchBar'])->name('search.bar');
+
+            // Show contact inbox page or redirect if the message is missing
+            Route::get('contact/inbox/{currentMessage?}', [ContactInboxController::class, 'index'])->missing(fn() => redirect()->route('contact.inbox'))->name('contact.inbox');
+
+            // Update the status of a single contact message (e.g., read, replied)
+            Route::post('contact/message/update-status', [ContactInboxController::class, 'updateStatus'])->name('contact.message.update.status');
+
+            // Delete a single replied contact message
+            Route::delete('contact/messages/destroy', [ContactInboxController::class, 'destroy'])->name('contact.messages.destroy');
+
+            // Delete all replied contact messages
+            Route::delete('contact/messages/destroy-all', [ContactInboxController::class, 'destroyAll'])->name('contact.messages.destroy.all');
+
+            // Delete a message and block the sender's IP address
+            Route::delete('contact/messages/delete-and-ban', [ContactInboxController::class, 'deleteAndBan'])->name('contact.messages.delete-ban');
+
+            // Open Gmail to reply to a message from one of your contacts
+            Route::post('contact/message/reply', [ContactInboxController::class, 'reply'])->name('contact.message.reply');  
         });
         
         // Access-restricted pages for suspended/block statuses

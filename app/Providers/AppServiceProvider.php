@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Http\Controllers\Web\Components\NavBarNotificationsController;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Cache;
@@ -84,6 +85,12 @@ class AppServiceProvider extends ServiceProvider
         // Allow the action only if the user's email address has been verified.
         Gate::define('user.verified', function (User $user) {
             return $user->email_verified_at;
+        });
+
+        // Bind navbar notifications data to the dashboard header view.
+        View::composer('Dashboard.components.header', function ($view) {
+            $data = app(NavBarNotificationsController::class)->data();
+            $view->with($data);
         });
     }
 }

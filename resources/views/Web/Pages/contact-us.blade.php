@@ -38,38 +38,51 @@
 			<h2>Contact us</h2>
 			<p>Please fill in the form below and we will contact you very soon. Your email address will not be published.</p>
 			<!-- Form START -->
-			<form class="contact-form" id="contact-form" name="contactform" method="POST">
+			<form class="contact-form" id="contact-form">
 				<!-- Main form -->
 				<div class="row">
 				<div class="col-md-6">
 					<!-- name -->
 					<div class="mb-3">
-					<input required id="con-name" name="name" type="text" class="form-control" placeholder="Name">
+					<input id="con-name" name="name" type="text" class="form-control contact-input" placeholder="Name" @if ($auth) value="{{ $auth->f_name.' '.$auth->l_name }}" @endif>
+					<div id="name_error" class="alert error-ms d-none alert-danger p-0 px-1 ms_input_validate" role="alert">
+					</div>
 					</div>
 				</div>
 				<div class="col-md-6">
 					<!-- email -->
 					<div class="mb-3">
-					<input required id="con-email" name="email" type="text" class="form-control" placeholder="E-mail">
+					<input id="con-email" name="email" type="text" class="form-control contact-input" placeholder="E-mail" value="{{ $auth?->email }}">
+					<div id="email_error" class="alert error-ms d-none alert-danger p-0 px-1 ms_input_validate" role="alert">
+					</div>
 					</div>
 				</div>
 				<div class="col-md-12">
 					<!-- Subject -->
 					<div class="mb-3">
-					<input required id="con-subject" name="subject" type="text" class="form-control" placeholder="Subject">
+					<input id="con-subject" name="subject" type="text" class="form-control contact-input" placeholder="Subject">
+					<div id="subject_error" class="alert error-ms d-none alert-danger p-0 px-1 ms_input_validate" role="alert">
+					</div>
 					</div>
 				</div>
 				<div class="col-md-12">
 					<!-- Message -->
 					<div class="mb-3">
-					<textarea required id="con-message" name="message" cols="40" rows="6" class="form-control" placeholder="Message"></textarea>
+					<textarea id="con-message" name="message" cols="40" rows="6" class="form-control contact-input" placeholder="Message"></textarea>
+					<div id="message_error" class="alert error-ms d-none alert-danger p-0 px-1 ms_input_validate" role="alert">
+					</div>
 					</div>
 				</div>
 				<!-- submit button -->
-				<div class="col-md-12 text-start"><button class="btn btn-primary w-100" type="submit">Send Message</button></div>
+				<div class="col-md-12 text-start">
+					<button class="btn btn-primary w-100 d-flex justify-content-center align-items-center gap-3 submit-message" type="submit">
+						<div class="loader d-none"></div>
+						<span class="submit-text">Send Message</span>
+					</button>
+				</div>
 				</div>
 			</form>
-					<!-- Form END -->
+			<!-- Form END -->
 			</div>
 			</div>
 		</div>  <!-- Col END -->
@@ -80,6 +93,9 @@
 	Contact info END -->
 
 </main>
+@include('notify::components.notify')
+<meta name="contact_submit_message" content="{{ route('contact.submit.message') }}">
+<meta name="_token" content="{{ csrf_token() }}">
 <!-- **************** MAIN CONTENT END **************** -->
 @endsection
 @section('scripts')
@@ -87,4 +103,6 @@
 @section('first-scripts')
     <script src="{{ asset('assets/vendor/bootstrap/dist/js/bootstrap.bundle.min.js') }}"></script>
 @endsection
+<script src="{{ asset('assets/js/laravel-notify-ajax.js') }}"></script>
+<script src="{{ asset('assets/js/contact-us.js') }}"></script>
 @endsection

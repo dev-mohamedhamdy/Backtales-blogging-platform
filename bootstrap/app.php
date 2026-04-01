@@ -16,7 +16,8 @@ return Application::configure(basePath: dirname(__DIR__))
 
     // Configure routing for your application
     ->withRouting(
-        commands: __DIR__.'/../routes/console.php', // Artisan console routes
+        commands: __DIR__.'/../routes/console.php',
+        channels: __DIR__.'/../routes/channels.php', // Artisan console routes
         health: '/up',                              // Health check endpoint
         then: function () {
             // Main web routes

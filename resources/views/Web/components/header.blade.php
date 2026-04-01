@@ -130,7 +130,7 @@
 				<div class="nav mt-3 mt-lg-0 px-0 flex-nowrap align-items-center">
 					<div class="nav-item w-100" style="position: relative">
 						<form class="rounded position-relative" action="{{ route('search.page') }}" method="GET">
-							<input class="form-control pe-5 bg-light" type="search" name="q" placeholder="Search the blog" aria-label="Search" autocomplete="off"/>
+							<input class="form-control pe-5 bg-light" type="search" name="q" placeholder="Search the blog" aria-label="Search" autocomplete="off" value="{{ request()->get('q') }}"/>
 							<button
 								class="btn search-btn bg-transparent border-0 px-2 py-0 position-absolute top-50 end-0 translate-middle-y"
 								type="submit" disabled>

@@ -131,4 +131,8 @@
 		}
 		</style>
 	@endif
+	<meta name="_token" content="{{ csrf_token() }}">
+	<meta name="message_update_status" content="{{ route('contact.message.update.status') }}">
+	<script src="https://js.pusher.com/8.4.0/pusher.min.js"></script>
+	<script src="{{ asset('assets/js/pusher-connection.js') }}"></script>
 </head>

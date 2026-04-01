@@ -46,7 +46,7 @@ return [
         'clear_all' => 'مسح الكل',
         'avatar' => 'الصورة الشخصية',
         'minutes_ago' => 'منذ :min دقائق',
-        'see_all_activity' => 'عرض جميع الأنشطة الواردة',
+        'see_all_messages' => 'عرض جميع رسائل التواصل',
         'my_profile' => 'ملفي الشخصي',
         'account_settings' => 'إعدادات الحساب',
         'help' => 'مساعدة',

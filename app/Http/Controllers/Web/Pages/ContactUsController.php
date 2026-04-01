@@ -3,7 +3,10 @@
 namespace App\Http\Controllers\Web\Pages;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Web\Pages\ContactUsRequest;
 use App\Models\Dashboard\Settings\ContactSetting;
+use App\Traits\Web\Pages\ContactUsTrait;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * Handles rendering of the public "Contact Us" page.
@@ -13,6 +16,7 @@ use App\Models\Dashboard\Settings\ContactSetting;
  * - Passing the contact information to the frontend view
  */
 class ContactUsController extends Controller {
+    use ContactUsTrait;
     /**
      * Display the Contact Us page.
      *
@@ -27,7 +31,15 @@ class ContactUsController extends Controller {
      */
     public function index(){
         $contactUsData = ContactSetting::first();
+        $auth = Auth::user();
+        
+        return view('Web/Pages/contact-us', compact('contactUsData', 'auth'));
+    }
 
-        return view('Web/Pages/contact-us', compact('contactUsData'));
+    /**
+     * Handle contact form submission.
+     */
+    public function submitMessage(ContactUsRequest $request){
+        return $this->sendMessages($request);
     }
 }

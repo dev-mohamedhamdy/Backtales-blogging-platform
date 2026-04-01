@@ -52,6 +52,9 @@ Route::get('tag/{tag}', [TagPageController::class, 'index'])->name('tag.page');
 // Render the public Contact Us page.
 Route::get('contact', [ContactUsController::class, 'index'])->name('contact.page');
 
+// Handle Contact Us form submission
+Route::post('contact/submit-message', [ContactUsController::class, 'submitMessage'])->name('contact.submit.message');
+
 // Render the public About Us page.
 Route::get('about', [AboutUsController::class, 'index'])->name('about.page');
 

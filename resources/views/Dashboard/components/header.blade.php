@@ -124,44 +124,66 @@ Header START -->
 			@endif
 			<!-- Nav right START -->
 			<div class="nav flex-nowrap align-items-center">
-				@if(Auth::guard('admin')->check() && auth()->guard('admin')->user()?->status == 'active' && auth()->guard('admin')->user()->role != 'request')
+				@if(Auth::guard('admin')->check() && auth()->guard('admin')->user()?->status == 'active' && in_array(auth()->guard('admin')->user()->role, ['admin', 'owner']))
 					<!-- Notification dropdown START -->
-					<div class="nav-item ms-2 ms-md-3 dropdown">
+					<div class="nav-item ms-2 ms-md-3 dropdown notifications-body">
 						<!-- Notification button -->
 						<a class="btn btn-primary-soft btn-round mb-0" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside">
 							<i class="bi bi-bell fa-fw"></i>
 						</a>
 						<!-- Notification dote -->
-						<span class="notif-badge animation-blink"></span>
+						<span class="notif-badge animation-blink notif-impty {{ $notificationsCount == 0 ? 'd-none':'' }}"></span>
 
 						<!-- Notification dropdown menu START -->
-						<div class="dropdown-menu dropdown-animation dropdown-menu-end dropdown-menu-size-md p-0 shadow-lg border-0">
+						<div class="dropdown-menu dropdown-animation dropdown-menu-end dropdown-menu-size-md p-0 shadow-lg border-0 notification-bar">
 							<div class="card bg-transparent">
-								<div class="card-header bg-transparent border-bottom p-3 d-flex justify-content-between align-items-center">
+								{{-- <div class="card-header bg-transparent border-bottom p-3 d-flex justify-content-between align-items-center">
 									<h6 class="m-0">{{ __('dashboard/layout.header.notifications') }} <span class="badge bg-danger bg-opacity-10 text-danger ms-2">2 {{ __('dashboard/layout.header.new') }}</span></h6>
 									<a class="small" href="#">{{ __('dashboard/layout.header.clear_all') }}</a>
+								</div> --}}
+								<div class="card-header bg-transparent border-bottom p-3 d-flex justify-content-between align-items-center">
+									<h6 class="m-0">{{ __('dashboard/layout.header.notifications') }} 
+										@if ($notificationsCount > 0)
+										<span class="badge bg-danger bg-opacity-10 text-danger ms-2">{{ $notificationsCount > 99 ? '99+' : $notificationsCount }} {{ __('dashboard/layout.header.new') }}</span>
+										@endif
+									</h6>
 								</div>
 								<div class="card-body p-0">
-									<ul class="list-group list-unstyled list-group-flush">
-										<!-- Notif item -->
-										<li>
-											<a href="#" class="list-group-item-action border-0 border-bottom d-flex p-3">
-												<div class="me-3">
-													<div class="avatar avatar-sm">
-														<img class="avatar-img rounded-circle" src="{{ asset('assets/images/avatar/08.jpg') }}" alt="{{ __('dashboard/layout.header.avatar') }}">
+									    <ul class="list-group list-unstyled list-group-flush">
+										@forelse ($latestNotifications as $notification)
+											<!-- Notif item -->
+											<li>
+												<a href="{{ route('contact.inbox', $notification) }}" class="list-group-item-action border-0 border-bottom d-flex p-3 notification-btn" x-message-id="{{ $notification->id }}">
+													<div class="me-3">
+														<div class="avatar avatar-sm">
+															<img class="avatar-img rounded-circle"
+																src="{{ asset('assets/images/avatar/default/default-avatar.png') }}"
+																alt="{{ __('dashboard/layout.header.avatar') }}">
+														</div>
 													</div>
+													<div>
+														<h6 class="mb-1">{{ $notification->subject }}</h6>
+														<span class="small">
+															<i class="bi bi-clock"></i>
+															{{ $notification->created_at->diffForHumans() }}
+														</span>
+													</div>
+												</a>
+											</li>
+										@empty
+											<!-- Empty State -->
+											<li class="text-center py-5">
+												<div class="text-muted">
+													<i class="bi bi-bell fs-3 d-block mb-2"></i>
+													<span>No new notifications</span>
 												</div>
-												<div>
-													<h6 class="mb-1">12 new members joined</h6>
-													<span class="small"> <i class="bi bi-clock"></i> {{ __('dashboard/layout.header.minutes_ago', ['min' => 12]) }}</span>
-												</div>
-											</a>
-										</li>
+											</li>
+										@endforelse
 									</ul>
 								</div>
 								<!-- Button -->
-								<div class="card-footer bg-transparent border-0 py-3 text-center position-relative">
-									<a href="#" class="stretched-link">{{ __('dashboard/layout.header.see_all_activity') }}</a>
+								<div class="card-footer bg-transparent border-0 py-3 text-center position-relative notif-impty {{ $notificationsCount == 0 ? 'd-none':'' }}">
+									<a href="{{ route('contact.inbox') }}" class="stretched-link">{{ __('dashboard/layout.header.see_all_messages') }}</a>
 								</div>
 							</div>
 						</div>

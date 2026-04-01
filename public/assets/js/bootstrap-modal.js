@@ -25,7 +25,11 @@ adminModal.addEventListener('show.bs.modal', function(event) {
     const btnConfirm = adminModal.querySelector('.btn-conferm-modal');
 
     // Update modal content dynamically
-    messageEl.textContent = `${messageText} "${adminName}"`;
+    if(adminName){
+        messageEl.textContent = `${messageText} "${adminName}"`;
+    }else{
+        messageEl.textContent = `${messageText}`;
+    }
     headerEl.textContent = headerText;
     btnConfirm.classList.add(btnClassAdd);
     btnConfirm.classList.remove(btnClassRemove);

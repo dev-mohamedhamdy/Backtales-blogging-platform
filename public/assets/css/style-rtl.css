@@ -18175,5 +18175,259 @@ a.text-primary-hover:hover, button.text-primary-hover:hover {
         width: 80%;
     }
 }
+
+
+
+		.messages-page {
+			min-height: 100vh;
+		}
+
+		.side-par-users {
+			max-height: 64vh;
+			overflow-y: auto;
+			overflow-x: hidden;
+		}
+
+		.side-par-users::-webkit-scrollbar,
+		.ms-body::-webkit-scrollbar {
+			width: 8px;
+		}
+
+		.side-par-users::-webkit-scrollbar-track,
+		.ms-body::-webkit-scrollbar-track {
+			background: transparent;
+		}
+
+		.side-par-users::-webkit-scrollbar-thumb,
+		.ms-body::-webkit-scrollbar-thumb {
+			background: #c8ced6;
+			border-radius: 20px;
+		}
+
+		.side-par-users::-webkit-scrollbar-thumb:hover,
+		.ms-body::-webkit-scrollbar-thumb:hover {
+			background: #adb5bd;
+		}
+
+		.user-list-item {
+			transition: 0.2s ease;
+			cursor: pointer;
+		}
+
+		.user-list-item:hover {
+			background: rgba(13, 110, 253, 0.05) !important;
+		}
+
+		.user-list-item.active-user {
+			background: rgba(13, 110, 253, 0.08) !important;
+		}
+
+		.send-data {
+			width: 100%;
+			text-align: left;
+			border: 0;
+			background: transparent;
+			padding: 0;
+		}
+
+		.send-data:focus {
+			outline: none;
+			box-shadow: none;
+		}
+
+		.chat-wrapper {
+			min-height: 100vh;
+		}
+
+		.ms-body {
+			max-height: 35vh;
+			overflow-y: auto;
+			overflow-x: hidden;
+		}
+
+		.message-card {
+			border: 0;
+			border-radius: 16px;
+			overflow: hidden;
+		}
+
+		.message-card .card-header {
+			background: #fff;
+		}
+
+		.message-subject {
+			font-size: 1.05rem;
+			font-weight: 700;
+			color: #212529;
+		}
+
+		.message-text {
+			line-height: 1.9;
+			color: #495057;
+			word-break: break-word;
+		}
+
+		.action-box {
+			border: 0;
+			border-radius: 16px;
+		}
+
+		.reply-actions .btn {
+			min-width: 170px;
+		}
+
+		.message-meta {
+			font-size: 0.875rem;
+			color: #6c757d;
+		}
+
+		.mobile-users-toggle {
+			position: sticky;
+			top: 10px;
+			z-index: 10;
+		}
+
+		.messages-sidebar-card {
+			border: 0;
+			border-radius: 16px;
+			overflow: hidden;
+		}
+
+		.messages-sidebar-body {
+      outline: scroll;
+      height: 59vh;
+			display: flex;
+			flex-direction: column;
+		}
+
+		.replied-actions-footer {
+			position: sticky;
+			bottom: 0;
+			background: #fff;
+			border-top: 1px solid #dee2e6;
+			padding: 12px;
+			z-index: 5;
+		}
+
+		.replied-message .fw-bold::after {
+			content: "Replied";
+			font-size: 11px;
+			font-weight: 700;
+			margin-inline-start: 8px;
+			padding: 2px 8px;
+			border-radius: 999px;
+			background: rgba(25, 135, 84, 0.12);
+			color: #198754;
+			vertical-align: middle;
+		}
+
+		@media (max-width: 767.98px) {
+			#messagesSidebar {
+				width: 88%;
+				max-width: 360px;
+			}
+
+			#messagesSidebar .messages-sidebar-card {
+				border-radius: 0;
+				height: 100%;
+			}
+
+			#messagesSidebar .side-par-users {
+				max-height: calc(100vh - 140px);
+			}
+		}
+
+		@media (min-width: 768px) {
+			.mobile-users-toggle {
+				display: none !important;
+			}
+
+			#messagesSidebar {
+				position: static;
+				visibility: visible !important;
+				transform: none !important;
+				border: 0 !important;
+				background: transparent !important;
+				width: 100% !important;
+				height: auto !important;
+			}
+
+			#messagesSidebar .offcanvas-header {
+				display: none;
+			}
+
+			#messagesSidebar .offcanvas-body {
+				padding: 0 !important;
+				overflow: visible;
+			}
+		}
+
+    .message-empty-state {
+    min-height: 68vh;
+    background: linear-gradient(180deg, #ffffff, #fafbff);
+    border: 1px dashed #e5e7f2;
+}
+
+.message-empty-state i {
+    transition: .3s;
+}
+
+.message-empty-state:hover i {
+    transform: scale(1.08);
+    opacity: .8;
+}
+
+.message-status{
+  margin-left: 25px;
+}
+
+.message-container {
+    position: relative;
+}
+
+.message-loading {
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,.75);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: .25s ease;
+}
+
+.message-container.loading .message-loading {
+    opacity: 1;
+    visibility: visible;
+}
+
+.loading-center {
+    text-align: center;
+    animation: loadingFade .4s ease;
+}
+
+.loading-text {
+    font-size: 14px;
+    color: #6c757d;
+    letter-spacing: .3px;
+}
+
+.default-list-message{
+  height: 46vh;
+}
+@keyframes loadingFade {
+    from {
+        transform: translateY(6px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
 /*User CSS*/
 /*# sourceMappingURL=style-rtl.css.map */

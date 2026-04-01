@@ -1,7 +1,7 @@
 @php
 $categoriesLevels = categories_levels();
 @endphp
-@foreach ($posts as $post)						
+@forelse ($posts as $post)						
 <!-- Card item START -->
 <div class="card border rounded-3 up-hover p-4 mb-4">
     <div class="row g-3">
@@ -46,7 +46,21 @@ $categoriesLevels = categories_levels();
     </div>
 </div>
 <!-- Card item END -->
-@endforeach
+@empty
+<div class="text-center">
+    <div class="mb-4">
+        <i class="bi bi-search" style="font-size: 48px; color: #adb5bd;"></i>
+    </div>
+    <h4 class="fw-bold mb-2">No Results Found</h4>
+    <p class="text-muted mb-4">
+        We couldn't find any results matching your search. 
+        Try using different keywords or check your spelling.
+    </p>
+    <a href="{{ route('home') }}" class="btn btn-primary px-4">
+        Back to Home
+    </a>
+</div> 
+@endforelse
 <!-- pagination START -->
 {{ $posts->onEachSide(0)->links('vendor.pagination.bootstrap-5-custom-single') }}
 <!-- pagination END -->

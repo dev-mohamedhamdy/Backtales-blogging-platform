@@ -46,7 +46,7 @@ return [
         'clear_all' => 'Clear all',
         'avatar' => 'Avatar',
         'minutes_ago' => ':min min ago',
-        'see_all_activity' => 'See all incoming activity',
+        'see_all_messages' => 'See all contact messages',
         'my_profile' => 'My Profile',
         'account_settings' => 'Account Settings',
         'help' => 'Help',
