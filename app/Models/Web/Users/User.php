@@ -137,29 +137,16 @@ class User extends Authenticatable implements MustVerifyEmail {
     }
 
     /**
-     * Get all reports submitted on comments authored by this user.
+     * Define the relationship between the current model and comment reports.
      *
-     * Defines a "has many through" relationship:
-     * User -> Comment -> CommentReport
+     * This method indicates that the current model can have multiple associated
+     * comment reports. It assumes a foreign key on the CommentReport model
+     * (typically `model_id` or a context-specific key) referencing this model.
      *
-     * This allows retrieving all moderation reports
-     * targeting the user's comments.
-     *
-     * Relationship mapping:
-     * - comments.user_id → users.id
-     * - comment_reports.comment_id → comments.id
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\HasManyThrough
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
-    public function reportsOnMyComments(){
-        return $this->hasManyThrough(
-            CommentReport::class,
-            Comment::class,
-            'user_id',    // Foreign key on comments table
-            'comment_id', // Foreign key on comment_reports table
-            'id',         // Local key on users table
-            'id'          // Local key on comments table
-        );
+    public function reports(){
+        return $this->hasMany(CommentReport::class);
     }
 
     /**

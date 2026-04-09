@@ -2,6 +2,7 @@
 
 namespace App\Traits\Web\Post;
 
+use App\Events\Web\ReportEvent;
 use App\Models\Web\Comments\Comment;
 use App\Models\Web\Comments\CommentInteraction;
 use App\Models\Web\Comments\CommentReport;
@@ -201,8 +202,10 @@ trait CommentTrait {
             ]
         );
 
-        return $reported
-            ? response()->json(['status' => true])
-            : response()->json(['status' => false]);
+        if($reported){
+            event(new ReportEvent(null, 'add'));
+            return response()->json(['status' => true]);
+        }
+        return response()->json(['status' => false]);
     }
 }

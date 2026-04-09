@@ -132,15 +132,17 @@ Header START -->
 							<i class="bi bi-bell fa-fw"></i>
 						</a>
 						<!-- Notification dote -->
-						<span class="notif-badge animation-blink notif-impty {{ $notificationsCount == 0 ? 'd-none':'' }}"></span>
+						<span class="notif-badge animation-blink notif-impty {{ $notificationsCount == 0 && $reportsCount == 0 ? 'd-none':'' }}"></span>
 
 						<!-- Notification dropdown menu START -->
 						<div class="dropdown-menu dropdown-animation dropdown-menu-end dropdown-menu-size-md p-0 shadow-lg border-0 notification-bar">
 							<div class="card bg-transparent">
-								{{-- <div class="card-header bg-transparent border-bottom p-3 d-flex justify-content-between align-items-center">
-									<h6 class="m-0">{{ __('dashboard/layout.header.notifications') }} <span class="badge bg-danger bg-opacity-10 text-danger ms-2">2 {{ __('dashboard/layout.header.new') }}</span></h6>
-									<a class="small" href="#">{{ __('dashboard/layout.header.clear_all') }}</a>
-								</div> --}}
+								<div class="card-header bg-transparent border-bottom p-3 d-flex justify-content-between align-items-center reports-container">
+									<h6 class="m-0">{{ __('dashboard/layout.header.user_reports') }}
+										<span class="{{ $reportsCount == 0 ? 'd-none':'' }} badge bg-danger bg-opacity-10 text-danger ms-2 reports-count-nav">{{ $reportsCount }}</span>
+									</h6>
+									<a class="small" href="{{ route('reports') }}">{{ __('dashboard/layout.header.reports_management') }}</a>
+								</div>
 								<div class="card-header bg-transparent border-bottom p-3 d-flex justify-content-between align-items-center">
 									<h6 class="m-0">{{ __('dashboard/layout.header.notifications') }} 
 										@if ($notificationsCount > 0)

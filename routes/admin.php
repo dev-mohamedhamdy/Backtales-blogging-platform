@@ -15,6 +15,7 @@ use App\Http\Controllers\Dashboard\Categories\CategoriesController;
 use App\Http\Controllers\Dashboard\Settings\AboutSettingController;
 use App\Http\Controllers\Dashboard\Auth\EmailVerificationController;
 use App\Http\Controllers\Dashboard\Main\ContactInboxController;
+use App\Http\Controllers\Dashboard\Main\ReportsController;
 use App\Http\Controllers\Dashboard\Settings\ContactSettingController;
 
 // ===================== Routes for Authenticated Admins ===================== //
@@ -176,6 +177,15 @@ Route::group(['middleware' => 'auth:admin'], function () {
 
             // Open Gmail to reply to a message from one of your contacts
             Route::post('contact/message/reply', [ContactInboxController::class, 'reply'])->name('contact.message.reply');  
+            
+            // Display all comment reports in the dashboard
+            Route::get('reports', [ReportsController::class ,'index'])->name('reports');
+
+            // Delete a specific comment from a report
+            Route::delete('reports/delete/comment', [ReportsController::class , 'deleteComment'])->name('reports.delete.comment');
+
+            // Ignore (dismiss) a specific comment report
+            Route::delete('reports/ignore/report', [ReportsController::class , 'ignoreReport'])->name('reports.ignore.report');        
         });
         
         // Access-restricted pages for suspended/block statuses

@@ -114,6 +114,11 @@
                                     <a href="{{ route('provider.redirect', 'google') }}" class="btn bg-google d-inline-block"><i class="fab fa-google me-2"></i> Sign up with google</a>
                                 </li>
                             </ul>
+                            @error('user_banned')
+                                <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">
+                                    {{ $message }}
+                                </div>
+                            @enderror
                         </div>
             </div>
         </div>

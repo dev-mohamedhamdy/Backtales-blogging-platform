@@ -70,11 +70,18 @@
                                     </li>
                                     <li>
                                         <div>
-                                            <button type="button" class="btn btn-danger w-100 send_report"
-                                            x-comment-id="{{ $comment->id }}"
-                                            >
-                                                Send report
-                                            </button>
+                                            @auth
+                                                {{-- Display the button for logged-in users to submit a report --}}
+                                                <button type="button" class="btn btn-danger w-100 send_report"
+                                                        x-comment-id="{{ $comment->id }}">
+                                                    Send report
+                                                </button>
+                                            @else
+                                                {{-- Redirect guests to the sign-in page if they try to report --}}
+                                                <a href="{{ route('user.signin') }}" class="btn btn-danger w-100">
+                                                    Send report
+                                                </a>
+                                            @endauth
                                         </div>
                                     </li>
                                 </div>
@@ -86,6 +93,7 @@
                 {!! nl2br(e($comment->content)) !!}
             </p>
             <div class="d-flex align-items-center justify-content-end gap-3 mt-2">
+                @auth
                 <!-- Like -->
                 <button
                     type="button"
@@ -110,6 +118,18 @@
                     <i class="bi bi-hand-thumbs-down"></i>
                     <span class="dislike-count">{{ number_short($comment->dislikes_count ?? 0) }}</span>
                 </button>
+                @else
+                <!-- Like -->
+                <a href="{{ route('user.signin') }}" class="btn btn-sm btn-outline-success d-flex align-items-center gap-1">
+                    <i class="bi bi-hand-thumbs-up"></i>
+                    <span class="like-count">{{ number_short($comment->likes_count ?? 0) }}</span>
+                </a>
+                <!-- Dislike -->
+                <a href="{{ route('user.signin') }}" class="btn btn-sm btn-outline-danger d-flex align-items-center gap-1">
+                    <i class="bi bi-hand-thumbs-down"></i>
+                    <span class="dislike-count">{{ number_short($comment->dislikes_count ?? 0) }}</span>
+                </a>
+                @endauth
             </div>
         </div>
     </div>    

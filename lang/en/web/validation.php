@@ -188,6 +188,7 @@ return [
         ],
         'account' => [
             'exists' => 'This account does not exist in our records.',
+            'banned' => 'This account has been suspended. Please contact the administrator.',
         ],
         'post' => [
             'category_exists' => 'This is not a valid category.',

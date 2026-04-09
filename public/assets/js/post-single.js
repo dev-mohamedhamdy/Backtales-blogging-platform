@@ -90,42 +90,42 @@ $(document).ready(function () {
 	$(document).on('click', '.share-buttons > .nav-item > a', function (e) {
 		e.preventDefault();
 
+		const url = $(this).attr('href');
+		if (!url || url === '#') return;
+		const width  = 800;
+		const height = 500;
+		const top  = (window.innerHeight - height) / 2 + window.screenY;
+		const left = (window.innerWidth  - width)  / 2 + window.screenX;
+		window.open(
+			url,
+			'shareWindow',
+			`width=${width},height=${height},top=${top},left=${left},toolbar=0,location=0,menubar=0,scrollbars=1,resizable=1`
+		);
+		
 		if($('#user_is_verified').val() == 1){
-			const url = $(this).attr('href');
-			if (!url || url === '#') return;
-			const width  = 800;
-			const height = 500;
-			const top  = (window.innerHeight - height) / 2 + window.screenY;
-			const left = (window.innerWidth  - width)  / 2 + window.screenX;
-			window.open(
-				url,
-				'shareWindow',
-				`width=${width},height=${height},top=${top},left=${left},toolbar=0,location=0,menubar=0,scrollbars=1,resizable=1`
-			);
-		}
-
-		let _token = $('meta[name="_token"]').attr('content');
-		let post_id = $('#post_id').val();
-		let share_post_route = $('meta[name="share_post_route"]').attr('content');
-		let btn = $('.share-buttons > .nav-item > a');
-
-		$.ajax({
-			url: share_post_route,
-			type: 'POST',
-			data:{
-				_token,
-				post_id,
-			},
-			success: function(response){				
-				if(response.type == 'error'){
-					laravelNotify(response.type, response.title, response.message);
-					btn.addClass('disabled')
+			let _token = $('meta[name="_token"]').attr('content');
+			let post_id = $('#post_id').val();
+			let share_post_route = $('meta[name="share_post_route"]').attr('content');
+			let btn = $('.share-buttons > .nav-item > a');
+	
+			$.ajax({
+				url: share_post_route,
+				type: 'POST',
+				data:{
+					_token,
+					post_id,
+				},
+				success: function(response){				
+					if(response.type == 'error'){
+						laravelNotify(response.type, response.title, response.message);
+						btn.addClass('disabled')
+					}
+				},
+				error: function (xhr){
+					console.log(xhr);
 				}
-			},
-			error: function (xhr){
-				console.log(xhr);
-			}
-		})
+			});
+		}
 	});
 
 	function commentActions(){
@@ -419,6 +419,14 @@ $(document).ready(function () {
 
 	// Check if this page was already counted within 24 hours
 	let alreadyViewed = getCookie(pageCookieName);
+
+	// Persistent viewer identifier (stored for 1 year)
+    let viewer_id = getCookie('viewer_id');
+    
+    if (!viewer_id) {
+        viewer_id = crypto.randomUUID(); // Generate new UUID
+        setCookie('viewer_id', viewer_id, 365); // Store for 1 year
+    }
 
 	// Only send request if not already tracked
 	if (!alreadyViewed) {

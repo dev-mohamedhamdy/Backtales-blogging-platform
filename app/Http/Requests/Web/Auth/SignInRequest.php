@@ -3,26 +3,39 @@
 namespace App\Http\Requests\Web\Auth;
 
 use App\Rules\Web\AccountExists;
+use App\Rules\Web\BannedUser;
 use App\Rules\Web\PasswordExists;
 use Illuminate\Foundation\Http\FormRequest;
 
+/**
+ * Class SignInRequest
+ *
+ * Handles validation logic for user sign-in requests.
+ * Ensures that only valid credentials are processed before authentication.
+ */
 class SignInRequest extends FormRequest {
+
     /**
      * Determine whether the user is authorized to make this request.
      *
-     * Since this request is related to public authentication,
-     * all users are allowed to submit it.
+     * This request is publicly accessible, so authorization is always granted.
+     *
+     * @return bool
      */
     public function authorize(): bool {
         return true;
     }
 
     /**
-     * Define the validation rules for the sign-in request.
+     * Get the validation rules that apply to the request.
      *
-     * These rules ensure that:
-     * - The email is valid and corresponds to an existing account.
-     * - The provided password matches the stored credentials.
+     * Validation flow:
+     * - Ensures the email field is present and properly formatted.
+     * - Confirms that the account exists in the system.
+     * - Prevents banned users from attempting authentication.
+     * - Verifies that the provided password matches the account credentials.
+     *
+     * Custom rules are used to encapsulate business logic and keep validation clean.
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array|string>
      */
@@ -31,11 +44,19 @@ class SignInRequest extends FormRequest {
             'email' => [
                 'required',
                 'email',
-                new AccountExists, // Ensure the account exists before attempting authentication.
+
+                // Validate that the account exists
+                new AccountExists,
+
+                // Prevent banned users from logging in
+                new BannedUser,
             ],
+
             'password' => [
                 'required',
-                new PasswordExists, // Validate the password against the existing account.
+
+                // Validate password against stored account credentials
+                new PasswordExists,
             ],
         ];
     }

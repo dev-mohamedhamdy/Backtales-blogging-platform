@@ -30,7 +30,7 @@ class CategoriesPageController extends Controller {
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\View\View|string
      */
-    public function index($category = null, Request $request){
+    public function index(Request $request, $category = null){
         // Prepare page records (currentCategory, posts, etc.)
         $records = $this->indexRecords($category);
 

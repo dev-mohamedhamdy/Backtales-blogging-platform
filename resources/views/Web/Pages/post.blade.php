@@ -291,6 +291,7 @@
 									<div class="alert alert-danger p-0 px-1 ms_input_validate comment_error d-none" role="alert"></div>
 								</div>
 								<div class="col-12">
+									@auth
 									<button type="button" class="btn btn-primary send_comment d-flex gap-2 align-items-center">
 										<i class="bi bi-send main-icon"></i>
 										<div class="loader d-none"></div>
@@ -298,6 +299,11 @@
 											Send
 										</span>
 									</button>
+									@else
+									<a href="{{ route('user.signin') }}" class="btn btn-primary gap-2 align-items-center d-inline-block">
+										<i class="bi bi-send main-icon"></i>  Send
+									</a>
+									@endauth
 								</div>
 							</form>
 						</div>

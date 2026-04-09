@@ -35,6 +35,10 @@ class SocialiteAuthController extends Controller {
         // Create or update the local user record.
         $user = $this->userRegister($socialiteRecord);
 
+        if($user->status == 'ban'){
+            return redirect()->route('user.signin')->withErrors(['user_banned' => __('validation.custom.account.banned')]);
+        }
+
         // Authenticate the user within the application.
         Auth::login($user);
 
