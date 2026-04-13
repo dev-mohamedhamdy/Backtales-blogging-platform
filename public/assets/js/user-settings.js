@@ -376,21 +376,65 @@ $('#userChangeEmail').submit(function (e) {
 // ====== Change Email settings end ======= //
 
 // ====== Privace settings start ====== //
-$('.checkboxSetting').on('change input', function () {
-  let formData = {
-    type: 'privacy_settings',
-    id: $(this).val(),
-    value: $(this).is(':checked') ? 1 : 0,
-  };
+$('.checkboxSetting').off('change').on('change', function () {
+  if ($(this).attr('id') !== 'subscribeToNewsletter') {
+    let formData = {
+      type: 'privacy_settings',
+      id: $(this).val(),
+      value: $(this).is(':checked') ? 1 : 0,
+    };
+  
+    $.ajax({
+      data: formData,
+      processData: true,
+      contentType: 'application/x-www-form-urlencoded; charset=UTF-8',
+      cache: false,
+      error: function (xhr) {
+        console.log(xhr);
+      }
+    });
+  }else{
+    let switcher = $(this);
+    let email = $(this).attr('value');
 
-  $.ajax({
-    data: formData,
-    processData: true,
-    contentType: 'application/x-www-form-urlencoded; charset=UTF-8',
-    cache: false,
-    error: function (xhr) {
-      console.log(xhr);
+    
+    if(switcher.prop('checked')){
+      const subscription_store = $('meta[name="subscription-store"]').attr('content');
+      $.ajax({
+        url: subscription_store,
+        processData: true,
+        contentType: 'application/x-www-form-urlencoded; charset=UTF-8',
+        cache: true,
+        headers: {
+          'data-response': false
+        },
+        data: {
+          email,
+          type: 'user'
+        },
+        error: function (xhr) {
+          console.log(xhr);
+        }
+      });
+    }else{
+      const subscription_destroy = $('meta[name="subscription-destroy"]').attr('content');
+      $.ajax({
+        url: subscription_destroy,
+        type: 'DELETE',
+        processData: true,
+        contentType: 'application/x-www-form-urlencoded; charset=UTF-8',
+        cache: true,
+        headers: {
+          'data-response': false
+        },
+        data: {
+          email,
+        },
+        error: function (xhr) {
+          console.log(xhr);
+        }
+      });
     }
-  });
+  }
 });
 // ====== Privace settings end ======= //

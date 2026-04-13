@@ -426,18 +426,60 @@
                                 <h2 class="display-5 text-white">Never miss a story!</h2>
                                 <p class="text-white">Get the freshest headlines and updates sent uninterrupted to your inbox.</p>
                                 <!-- Form -->
-                                <form class="row row-cols-sm-auto g-2 align-items-center justify-content-center mt-3">
+                                <form class="row row-cols-sm-auto g-2 align-items-center justify-content-center mt-3 subscription-form">
                                     <div class="col-12">
-                                        <input type="email" class="form-control form-control-lg" placeholder="Enter your email address">
+                                        <input name="email" class="form-control form-control-lg" placeholder="Enter your email address">
                                     </div>
                                     <div class="col-12">
-                                        <button type="submit" class="btn btn-primary btn-lg m-0">Subscribe</button>
+                                        <button type="submit" class="btn btn-primary btn-lg m-0">
+                                            <span class="subscribe-content-btn d-flex justify-content-center align-items-center gap-3">
+                                                Subscribe
+                                            </span>
+                                            <span class="subscribe-loading-btn d-flex justify-content-center align-items-center gap-3 d-none">
+                                                <div class="loader"></div>
+                                                loading ...
+                                            </span>
+                                        </button>
                                     </div>
-                                    <div class="form-text text-white opacity-6 mt-2">By subscribing you agree to our 
-                                        <a href="#" class="text-decoration-underline text-reset">Privacy Policy</a>
+                                    <div class="d-flex flex-column justify-content-center">
+
+                                        <div class="reset-ms row row-cols-sm-auto align-items-center justify-content-center">
+                                            <div id="email_subscription_error" class="alert error-ms bg-transparent text-danger p-0 px-1 ms_input_validate d-none" role="alert">
+                                                sdwefsdrtsdfsrsf
+                                            </div>
+                                        </div>
+                                        <div class="form-text text-white opacity-6 mt-1">By subscribing you agree to our 
+                                            <a href="#" class="text-decoration-underline text-reset">Privacy Policy</a>
+                                        </div>
                                     </div>
                                 </form>
                             </div>
+                        </div>
+                    </div>
+
+                    <div class="subscription-overlay d-none position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
+                        <div class="subscription-card bg-white rounded-4 p-5 text-center shadow-lg position-relative">
+
+                            <!-- Icon -->
+                            <div class="mb-3">
+                                <i class="bi bi-check-circle-fill text-success subscription-icon"></i>
+                            </div>
+
+                            <!-- Title -->
+                            <h3 class="fw-bold mb-2">
+                                Subscription Successful 🎉
+                            </h3>
+
+                            <!-- Description -->
+                            <p class="text-muted mb-4">
+                                You're now subscribed! Get ready to receive the latest updates directly in your inbox.
+                            </p>
+
+                            <!-- Action -->
+                            <button type="button" class="btn btn-primary w-100 hide-subscription-ms">
+                                Continue Browsing
+                            </button>
+
                         </div>
                     </div>
                 </div>
@@ -448,6 +490,8 @@
     Newsletter END -->
     @endif
 </main>
+<meta name="_token" content="{{ csrf_token() }}">
+<meta name="subscription-store" content="{{ route('subscription.store') }}">
 <!-- **************** MAIN CONTENT END **************** -->
 @endsection
 @section('scripts')
@@ -460,4 +504,5 @@
     <script src="{{ asset('assets/vendor/tiny-slider/tiny-slider-rtl.js') }}"></script>
   @endif
   @endsection
+  <script src="{{ asset('assets/js/home-page.js') }}"></script>
 @endsection

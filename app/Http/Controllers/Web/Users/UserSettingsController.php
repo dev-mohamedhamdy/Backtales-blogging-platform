@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Web\Users;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Web\Users\UserSettingsRequest;
+use App\Models\Web\Pages\EmailSubscriber;
 use App\Models\Web\Users\User;
 use App\Traits\Web\Users\UserProfileTrait;
 use Illuminate\Support\Facades\Auth;
@@ -47,8 +48,11 @@ class UserSettingsController extends Controller {
      */
     public function Settings(){
         $user = $this->user;
+        
+        // Check if the user's email is subscribed
+        $isSubscribed = EmailSubscriber::where('email', $user->email)->exists();
 
-        return view('Web/Pages/user-settings', compact('user'));
+        return view('Web/Pages/user-settings', compact('user', 'isSubscribed'));
     }
 
     /**

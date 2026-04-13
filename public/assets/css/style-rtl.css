@@ -18429,5 +18429,48 @@ a.text-primary-hover:hover, button.text-primary-hover:hover {
         opacity: 1;
     }
 }
+
+.subscription-overlay {
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 9999;
+    animation: fadeInOverlay 0.3s ease;
+}
+
+/* Card animation */
+.subscription-card {
+    max-width: 400px;
+    width: 90%;
+    animation: scaleIn 0.4s ease;
+}
+
+/* Icon size */
+.subscription-icon {
+    font-size: 60px;
+}
+
+/* Overlay fade in */
+@keyframes fadeInOverlay {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Card pop animation */
+@keyframes scaleIn {
+    0% {
+        transform: scale(0.85) translateY(10px);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(1.02) translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+    }
+}
 /*User CSS*/
 /*# sourceMappingURL=style-rtl.css.map */

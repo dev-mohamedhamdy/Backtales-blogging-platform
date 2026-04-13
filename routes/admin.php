@@ -117,6 +117,9 @@ Route::group(['middleware' => 'auth:admin'], function () {
 
                     // Ban or unban a user
                     Route::put('/update/status', 'updateStatus')->name('update.status');
+                    
+                    // Display the list of user email subscribers
+                    Route::get('/subscribers', 'emailSubscribers')->name('subscribers');
 
                     // Show user details
                     Route::get('/{user}', 'user')->name('details');

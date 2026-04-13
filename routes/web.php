@@ -12,6 +12,7 @@ use App\Http\Controllers\Web\Post\CommentController;
 use App\Http\Controllers\Web\Post\FollowController;
 use App\Http\Controllers\Web\Pages\SinglePostController;
 use App\Http\Controllers\Web\Pages\TagPageController;
+use App\Http\Controllers\Web\Users\EmailSubscriberController;
 use App\Http\Controllers\Web\Users\UserDetailsController;
 use App\Http\Controllers\Web\Users\UserProfileController;
 use App\Http\Controllers\Web\Users\UserSettingsController;
@@ -28,6 +29,12 @@ use Illuminate\Support\Facades\Route;
 
 // Home page route.
 Route::get('/home', [HomePageController::class, 'index'])->name('home');
+
+// Store a new email subscription with rate limiting to prevent abuse
+Route::post('/home/subscription', [EmailSubscriberController::class, 'store'])->middleware('throttle:subscriptions')->name('subscription.store');
+
+// Delete an existing email subscription
+Route::delete('/home/subscription/destroy', [EmailSubscriberController::class, 'destroy'])->name('subscription.destroy');
 
 // Display a single post page using route model binding.
 Route::get('/post/{post}', [SinglePostController::class, 'index'])->name('post');

@@ -72,8 +72,14 @@ Header START -->
 						</li>
 
 						<!-- Nav item 4 Post -->
-						<li class="nav-item"><a class="nav-link" href="{{ route('users.list') }}"><i class="bi bi-people me-1"></i>{{ __('dashboard/layout.header.users') }}</a></li>
-
+						<li class="nav-item dropdown">
+							<a class="nav-link dropdown-toggle" href="#" id="usersMenu" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="bi bi-people me-1"></i>{{ __('dashboard/layout.header.users') }}</a>
+							<ul class="dropdown-menu" aria-labelledby="usersMenu">
+								<!-- dropdown submenu -->
+								<li> <a class="dropdown-item" href="{{ route('users.list') }}">{{ __('dashboard/layout.header.user_list') }}</a> </li>
+								<li> <a class="dropdown-item" href="{{ route('user.subscribers') }}">{{ __('dashboard/layout.header.email_subscribers') }}</a> </li>
+							</ul>
+						</li>
 						<!-- Nav item 5 Pages -->
 						@if (auth()->guard('admin')->user()->can('owner.access'))	
 						<li class="nav-item dropdown">

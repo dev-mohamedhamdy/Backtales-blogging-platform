@@ -35,6 +35,8 @@ return [
         'posts' => 'المقالات',
         'create_post' => 'إنشاء مقال',
         'users' => 'المستخدمون',
+        'user_list' => 'قائمة المستخدمين',
+        'email_subscribers' => 'أشتراكات البريد الإلكتروني',
         'website_pages' => 'صفحات الموقع',
         'home' => 'الرئيسية',
         'contact' => 'اتصل بنا',

@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Web\Users\User;
 use App\Traits\Dashboard\Users\ViewUsersTrait;
 use App\Traits\Dashboard\Users\DestroyUserTrait;
+use App\Traits\Dashboard\Users\EmailSubscriberTrait;
 use App\Traits\Dashboard\Users\UpdateUserStatusTrait;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
@@ -19,7 +20,7 @@ class UsersController extends Controller
      * - Deleting users
      * - Updating user status
      */
-    use DestroyUserTrait, UpdateUserStatusTrait, ViewUsersTrait;
+    use DestroyUserTrait, UpdateUserStatusTrait, ViewUsersTrait, EmailSubscriberTrait;
 
     /**
      * Display the users list.
@@ -109,5 +110,32 @@ class UsersController extends Controller
             return abort(403);
         }
         return view('Dashboard.Pages.Users.user-detalis', compact('user'));
+    }
+
+    /**
+     * Retrieve and display email subscribers with optional filtering.
+     *
+     * Responsibilities:
+     * - Authorize admin access to the subscribers section.
+     * - Delegate data retrieval and filtering to a dedicated method (indexRecord).
+     * - Return paginated results prepared by the data layer.
+     * - Serve either a partial view (AJAX) or full page view.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\View\View|string
+     */
+    public function emailSubscribers(Request $request){
+        // Ensure the admin has access permission
+        if (!Gate::forUser(Auth::guard('admin')->user())->allows('admin.access')) {
+            abort(403);
+        }
+
+        // Retrieve subscribers via abstraction layer (separation of concerns)
+        $subscribers = $this->indexRecord($request);
+
+        // Return AJAX partial or full view
+        return $request->ajax() 
+            ? view('Dashboard.components.Pages.subscribers-table', compact('subscribers'))->render()
+            : view('Dashboard.Pages.Users.email-subscribers', compact('subscribers'));
     }
 }

@@ -299,8 +299,8 @@
 					<label class="form-check-label" for="emailLogin">Email login notification</label>
 				</div>
 				<div class="form-check form-switch form-check-md mb-3">
-					<input class="form-check-input checkboxSetting" type="checkbox" id="weeklyReport" value="1" @checked($user->setting->weekly_report)>
-					<label class="form-check-label" for="weeklyReport">Weekly report</label>
+					<input class="form-check-input checkboxSetting" type="checkbox" id="subscribeToNewsletter" value="{{ $user->email }}" @checked($isSubscribed)>
+					<label class="form-check-label" for="subscribeToNewsletter">Subscribe to Newsletter</label>
 				</div>
 				<div class="form-check form-switch form-check-md mb-3">
 					<input class="form-check-input checkboxSetting" type="checkbox" id="seeMyLikes" value="2" @checked($user->setting->show_likes)>
@@ -335,6 +335,8 @@
 <meta name="default-avatar-male" content="{{ asset('assets/images/avatar/default/male.jpg') }}">
 <meta name="default-avatar-female" content="{{ asset('assets/images/avatar/default/female.jpg') }}">
 <meta name="user_setting_update" content="{{ route('user.setting.update') }}">
+<meta name="subscription-store" content="{{ route('subscription.store') }}">
+<meta name="subscription-destroy" content="{{ route('subscription.destroy') }}">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <!-- **************** MAIN CONTENT END **************** -->
 @endsection

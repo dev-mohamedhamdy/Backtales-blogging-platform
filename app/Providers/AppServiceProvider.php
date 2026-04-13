@@ -3,15 +3,18 @@
 namespace App\Providers;
 
 use App\Http\Controllers\Web\Components\NavBarNotificationsController;
-use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\View;
-use Illuminate\Support\Facades\Cache;
 use App\Models\Dashboard\Admins\Admin;
-use Illuminate\Support\ServiceProvider;
 use App\Models\Dashboard\Categories\Category;
 use App\Models\Dashboard\Posts\Tag;
 use App\Models\Dashboard\Settings\WebSetting;
 use App\Models\Web\Users\User;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\View;
+use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -91,6 +94,36 @@ class AppServiceProvider extends ServiceProvider
         View::composer('Dashboard.components.header', function ($view) {
             $data = app(NavBarNotificationsController::class)->data();
             $view->with($data);
+        });
+
+        /**
+         * Define rate limiting rules for email subscriptions.
+         *
+         * Logic:
+         * - Applies only to guest users (non-authenticated subscriptions).
+         * - Limits attempts to 3 requests every 15 minutes per IP address.
+         * - Returns a custom JSON response when the limit is exceeded,
+         *   suitable for AJAX-based forms.
+         *
+         * Key:
+         * - Uses the request IP to uniquely identify the client.
+         *
+         * @param  \Illuminate\Http\Request  $request
+         * @return \Illuminate\Cache\RateLimiting\Limit|null
+         */
+        RateLimiter::for('subscriptions', function (Request $request) {
+            if ($request->type == 'guest') {
+                return Limit::perMinutes(15, 3)->by($request->ip())->response(function () {
+                    return response()->json([
+                        'status' => false,
+                        'errors' => [
+                            'email' => [
+                                'You have exceeded the maximum number of attempts. Please try again in 10 minutes.'
+                            ],
+                        ],
+                    ], 200);
+                });
+            }
         });
     }
 }
