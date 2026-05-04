@@ -19,7 +19,6 @@ return [
         'arabic' => 'العربية',
         'terms' => 'Terms',
         'privacy' => 'Privacy',
-        'cookies' => 'Cookies'
     ], 
 
     'header' => [

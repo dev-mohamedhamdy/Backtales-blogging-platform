@@ -130,8 +130,10 @@ class AdminController extends Controller {
             return abort(403);
         }
 
-        $popularPosts = $admin->posts()->orderByDesc('views_count')->take(5)->get();
-        return view('Dashboard.Pages.Admins.admin-details', compact('admin', 'popularPosts'));
+        // Retrieve aggregated admin data (posts, views, followers, comments, etc.)
+        $records = $this->adminDetailsRecords($admin);
+
+        return view('Dashboard.Pages.Admins.admin-details', $records);
     }
 
     //  ============= CRUD operations END =============  //

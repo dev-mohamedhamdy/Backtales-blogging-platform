@@ -6,19 +6,36 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 
 trait AdminProfileTrait {
+
+    /**
+     * Build the dataset for an author's posts listing.
+     */
+    public function indexRecords($admin) : array {
+        return [
+            'admin' => $admin->load('profile:id,avatar,gender,admin_id'),
+            'posts' => $admin->posts()
+                ->select('id', 'title', 'description', 'post_slug', 'image', 'category_id', 'created_at')
+                ->with('category:id,name,slug')
+                ->latest()
+                ->paginate(9)
+                ->onEachSide(0),
+        ];
+        
+    }
+    
     /**
      * Update admin profile including avatar, name, personal info, and gender.
      *
      * @param object $request
      * @return \Illuminate\Http\JsonResponse
      */
-    public function updateProfile($request) {
+    public function updateProfile($request, $admin) {
         // Set current avatar
-        $imageName = $this->admin->profile->avatar; 
+        $imageName = $admin->profile->avatar; 
 
         // Handle avatar upload
         if($request->hasFile('image')){
-            $oldPath = 'dashboard/assets/images/avatar/'.$this->admin->profile->avatar;
+            $oldPath = 'dashboard/assets/images/avatar/'.$admin->profile->avatar;
             
             // Delete old avatar if exists
             if(Storage::disk('public')->exists($oldPath)){
@@ -31,10 +48,10 @@ trait AdminProfileTrait {
         }
 
         // Update admin main info and profile info
-        $updateAdminProfile = $this->admin->update([
+        $updateAdminProfile = $admin->update([
             "f_name" => $request->f_name,
             "l_name" => $request->l_name
-        ]) && $this->admin->profile()->update([
+        ]) && $admin->profile()->update([
             'avatar' => json_decode($request->has_delete_image) ? null : $imageName,
             'personal_info' => $request->personal_info,
             'gender' => $request->gender == 1 ? "male":"female"
@@ -60,8 +77,8 @@ trait AdminProfileTrait {
      * @param object $request
      * @return \Illuminate\Http\JsonResponse
      */
-    public function updatePresonalInfo($request) {
-        $updateAdminPersonalInfo = $this->admin->profile()->update([
+    public function updatePresonalInfo($request, $admin) {
+        $updateAdminPersonalInfo = $admin->profile()->update([
             'address' => $request->address,
             'state' => $request->state
         ]);
@@ -85,8 +102,8 @@ trait AdminProfileTrait {
      * @param object $request
      * @return \Illuminate\Http\JsonResponse
      */
-    public function updateSocialLinks($request){
-        $updateAdminSocialLinks = $this->admin->profile()->update([
+    public function updateSocialLinks($request, $admin){
+        $updateAdminSocialLinks = $admin->profile()->update([
             'facebook_url' => $request->facebook_url,
             'linkedin_url' => $request->linkedin_url,
             'twitter_url' => $request->twitter_url
@@ -111,12 +128,12 @@ trait AdminProfileTrait {
      * @param object $request
      * @return \Illuminate\Http\JsonResponse
      */
-    public function updatePassword($request) {
+    public function updatePassword($request, $admin) {
         // Verify current password
-        if (Hash::check($request->current_password, $this->admin->password)) {
+        if (Hash::check($request->current_password, $admin->password)) {
 
             // Update password
-            $this->admin->update([
+            $admin->update([
                 'password' => Hash::make($request->password)
             ]);
 

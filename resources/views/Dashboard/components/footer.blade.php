@@ -32,9 +32,8 @@ Footer START -->
           </div>
           <!-- Links -->
           <ul class="nav text-center text-sm-end justify-content-center justify-content-center mt-3 mt-md-0">
-            <li class="nav-item"><a class="nav-link" href="#">{{ __('dashboard/layout.footer.terms') }}</a></li>
-            <li class="nav-item"><a class="nav-link" href="#">{{ __('dashboard/layout.footer.privacy') }}</a></li>
-            <li class="nav-item"><a class="nav-link pe-0" href="#">{{ __('dashboard/layout.footer.cookies') }}</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ route('dashboard.terms') }}">{{ __('dashboard/layout.footer.terms') }}</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ route('dashboard.privacy') }}">{{ __('dashboard/layout.footer.privacy') }}</a></li>
           </ul>
         </div>
       </div>

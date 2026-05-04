@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Dashboard\Main;
 
 use App\Http\Controllers\Controller;
-use App\Models\Web\Comments\CommentReport;
 use App\Traits\Dashboard\Main\ReportsTrait;
 use Illuminate\Http\Request;
 
@@ -30,8 +29,7 @@ class ReportsController extends Controller {
      * @return \Illuminate\View\View
      */
     public function index(){
-        $reports = CommentReport::with(['user','comment.user'])->get();
-
+        $reports = $this->indexRecord();
         return view('Dashboard.Pages.Main.reports', compact('reports'));
     }
 

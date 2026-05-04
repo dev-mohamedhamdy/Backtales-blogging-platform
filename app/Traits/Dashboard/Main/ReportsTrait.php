@@ -16,6 +16,19 @@ use App\Models\Web\Comments\CommentReport;
 trait ReportsTrait
 {
     /**
+     * Retrieve all comment reports with related user and comment data.
+     */
+    public function indexRecord(){
+        return CommentReport::with([
+            'user:id,f_name,l_name,status',
+            'user.profile:id,avatar,gender,user_id',
+            'comment:id,user_id,content,created_at',
+            'comment.user:id,f_name,l_name,status',
+            'comment.user.profile:id,avatar,gender,user_id'
+        ])->cursor();
+    }
+
+    /**
      * Delete a comment based on the request input.
      *
      * Workflow:

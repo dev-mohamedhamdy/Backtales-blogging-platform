@@ -50,19 +50,20 @@ class WebSettingRequest extends FormRequest {
                 'max:2048',
                 'dimensions:ratio=4/3,min_width=600,min_height=450',
             ],
+
+            // Favicon validation
+            'favicon' => [
+                'nullable',
+                'mimes:jpg,jpeg,png,svg,ico',
+                'dimensions:ratio=1/1',
+                'max:2048', 
+            ],
             
             // SEO Meta
             'meta_description' => [
                 'required',
                 'string',
                 'max:160', // Recommended for SEO
-            ],
-            'meta_keywords' => [
-                'required',
-                'string',
-                'max:255',
-                // Ensure comma-separated keywords
-                'regex:/^[^,]+(,[^,]+)+$/',
             ],
 
             // Footer Description

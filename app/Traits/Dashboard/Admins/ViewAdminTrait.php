@@ -3,6 +3,9 @@
 namespace App\Traits\Dashboard\Admins;
 
 use App\Models\Dashboard\Admins\Admin;
+use App\Models\Web\Comments\Comment;
+use App\Models\Web\Views\PostView;
+use Illuminate\Support\Facades\DB;
 
 trait ViewAdminTrait {
 
@@ -54,7 +57,7 @@ trait ViewAdminTrait {
         }
 
         // Return paginated results, 5 per page, no extra links on sides
-        return $query->paginate(5)->onEachSide(0);
+        return $query->with('profile:id,gender,avatar,admin_id')->paginate(5)->onEachSide(0);
     }
 
     /**
@@ -96,6 +99,45 @@ trait ViewAdminTrait {
         }
 
         // Return paginated results, 5 per page, no extra links on sides
-        return $query->paginate(5)->onEachSide(0);
+        return $query->with('profile:id,gender,avatar,admin_id')->paginate(5)->onEachSide(0);
+    }
+
+    /**
+     * Retrieve aggregated dashboard data for a specific admin.
+     */
+    public function adminDetailsRecords($admin) : array {
+        // Calculate total post views per month (last 6 months)
+        $adminViewsPerMonth = PostView::whereHas('post', fn($q) => $q->where('admin_id', $admin->id))
+            ->select(
+                DB::raw('SUM(count) as total_sum'), 
+                DB::raw("DATE_FORMAT(created_at, '%b-%Y') as month_year"),
+                DB::raw('MAX(created_at) as latest_created_at')
+            )
+            ->groupBy('month_year')
+            ->orderByDesc('latest_created_at')
+            ->limit(6)
+            ->get()
+            ->reverse()
+            ->pluck('total_sum', 'month_year');
+                
+        return [
+            // Admin model instance
+            'admin' => $admin,
+
+            // Top 5 posts ranked by total views
+            'popularPosts' => $admin->posts()->select('id','post_slug','title','image')->withSum('views as total_views', 'count')->orderByDesc('total_views')->take(5)->get(),
+
+            // Total number of posts created by the admin
+            'myPostsCount' => $admin->posts()->count(),
+
+            // Total number of followers
+            'myFollowersCount' => $admin->followers()->count(),
+
+            // Latest 5 comments on admin's posts
+            'mylatestComments' => Comment::whereHas('post', fn($q) => $q->where('admin_id', $admin->id))->with(['user:id,f_name,l_name','user.profile:id,avatar,gender,user_id'])->latest()->take(5)->get(),
+
+            // Monthly aggregated views (formatted for charts)
+            'adminViewsPerMonth' => $adminViewsPerMonth->toArray()
+        ];
     }
 }

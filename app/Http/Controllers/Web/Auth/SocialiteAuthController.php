@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Web\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Jobs\Auth\SendEmailJob;
+use App\Notifications\Web\User\LoginNotification;
 use App\Traits\Web\Auth\SocialiteAuthTrait;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Socialite\Facades\Socialite;
@@ -40,7 +42,7 @@ class SocialiteAuthController extends Controller {
         }
 
         // Authenticate the user within the application.
-        Auth::login($user);
+        Auth::login($user, true);
 
         // Create the user profile using the Socialite avatar (if provided).
         // If the profile already exists, it will not be duplicated.
@@ -49,6 +51,10 @@ class SocialiteAuthController extends Controller {
         // Ensure default user settings exist.
         // Prevent duplicate entry due to unique constraint on user_id.
         $user->setting()->firstOrCreate(['user_id' => $user->id], []);
+
+        if(Auth::check() && $user->setting->email_login_notification){
+            SendEmailJob::dispatch($user, new LoginNotification($user))->delay(now()->addSeconds(10));
+        }
 
         // Redirect the user to the home page after successful authentication.
         return redirect()->route('home');

@@ -4,6 +4,7 @@ namespace App\Traits\Dashboard\Settings;
 
 use App\Models\Dashboard\Admins\Admin;
 use App\Models\Dashboard\Settings\AboutSetting;
+use Illuminate\Support\Facades\Cache;
 
 /**
  * Trait to handle About Page settings in the Dashboard.
@@ -21,10 +22,10 @@ trait AboutSettingTrait {
     public function aboutIndexRecords(): array {
         return [
             // Fetch all admins who should be shown in the team
-            'adminsTeam'  => Admin::team()->get(),
+            'adminsTeam'  => Cache::rememberForever('admins_team', function(){ return Admin::team()->select( 'id', 'f_name', 'l_name', 'role')->with(['profile:admin_id,facebook_url,twitter_url,linkedin_url,avatar,gender'])->get(); }),
             
             // Fetch the About settings record (assumes only one exists)
-            'aboutSetting' => AboutSetting::first(),
+            'aboutSetting' => Cache::rememberForever('about_settings', function(){ return AboutSetting::first(); }),
         ];
     }
 

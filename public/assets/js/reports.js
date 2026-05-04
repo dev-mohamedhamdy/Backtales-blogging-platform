@@ -76,7 +76,6 @@ $(document).ready(function(){
 
                                 if(reportsCount === 0){
                                     $('.reports-count-container').addClass('bg-success-subtle text-success').removeClass('bg-danger-subtle text-danger');
-                                    $('.notif-badge').addClass('d-none');
                                     $('.reports-count-nav').addClass('d-none');
                                     $('.no-reports-board').removeClass('d-none');
                                 }
@@ -127,7 +126,6 @@ $(document).ready(function(){
 
                                 if(reportsCount === 0){
                                     $('.reports-count-container').addClass('bg-success-subtle text-success').removeClass('bg-danger-subtle text-danger');
-                                    $('.notif-badge').addClass('d-none');
                                     $('.reports-count-nav').addClass('d-none');
                                     $('.no-reports-board').removeClass('d-none');
                                 }

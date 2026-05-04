@@ -17,12 +17,18 @@ class ContactInboxController extends Controller {
      * Show inbox page or load message via AJAX.
      */
     public function index(ContactMessages $currentMessage, Request $request){
-        if ($request->ajax() && $request->header('X-Inbox-Load') == true) {
+        if ($request->ajax() && $request->header('X-Inbox-Load') == "true") {
             return view('Dashboard.components.Pages.contact-inbox-message', compact('currentMessage'))->render();
         }
-
-        $records = $this->indexRecords($currentMessage, $request);
-
+        
+        $records = $this->indexRecords($currentMessage);
+        
+        if ($request->header('X-Inbox-Load') == "false" && $request->ajax()) {
+            return [
+                'body' => view('Dashboard.components.Pages.inbox-list-messages', $records)->render(),
+                'hasMorePage' => $records['messages']->hasMorePages()
+            ];
+        }
         return view('Dashboard/Pages/Main/contact-inbox', $records);
     }
 

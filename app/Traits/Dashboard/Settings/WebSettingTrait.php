@@ -31,34 +31,35 @@ trait WebSettingTrait {
          * @param \Illuminate\Http\UploadedFile $file Uploaded logo file
          * @return string New logo filename
          */
-        function storeLogo($logo, $file): string {
+        function storeImage($image, $file): string {
             $path = 'dashboard/assets/images/web-setting/';
             
-            // Delete old logo if it exists
-            if ($logo && Storage::disk('public')->exists($path . $logo)) {
-                Storage::disk('public')->delete($path . $logo);
+            // Delete old image if it exists
+            if ($image && Storage::disk('public')->exists($path . $image)) {
+                Storage::disk('public')->delete($path . $image);
             }
 
-            // Generate unique filename and store new logo
-            $logoName = time() . rand(1000, 9999) . '.' . $file->extension();
-            $file->storeAs($path, $logoName);
+            // Generate unique filename and store new image
+            $imageName = time() . rand(1000, 9999) . '.' . $file->extension();
+            $file->storeAs($path, $imageName);
 
-            return $logoName;
+            return $imageName;
         }
 
         // Fetch the first WebSetting record (assumes only one exists)
         $webSetting = WebSetting::first();
 
-        // Process new logos if uploaded
-        $logo       = $request->hasFile('logo') ? storeLogo($webSetting->logo, $request->logo) : $webSetting->logo;
-        $logo_light = $request->hasFile('logo_light') ? storeLogo($webSetting->logo_light, $request->logo_light) : $webSetting->logo_light;
+        // Process new images if uploaded
+        $logo       = $request->hasFile('logo') ? storeImage($webSetting->logo, $request->logo) : $webSetting->logo;
+        $logo_light = $request->hasFile('logo_light') ? storeImage($webSetting->logo_light, $request->logo_light) : $webSetting->logo_light;
+        $favicon = $request->hasFile('favicon') ? storeImage($webSetting->favicon, $request->favicon) : $webSetting->favicon;
 
         // Update the web settings fields
         $isUpdated = $webSetting->update([
             'logo'                     => $logo,
             'logo_light'               => $logo_light,
+            'favicon'               => $favicon,
             'meta_description'         => $request->meta_description,
-            'meta_keywords'            => $request->meta_keywords,
             'is_footer_description'    => $request->boolean('is_footer_description'),
             'footer_description'       => $request->footer_description,
             'is_facebook'              => $request->boolean('is_facebook'),

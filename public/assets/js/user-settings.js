@@ -258,7 +258,7 @@ $('#userPersonalInfo').submit(function (e) {
   $('#personalInfoBtnSubmit').prop('disabled', true);
 
   let formData = new FormData(this);
-  formData.append('type', 'presonal_info');
+  formData.append('type', 'personal_info');
 
   $.ajax({
     data: formData,

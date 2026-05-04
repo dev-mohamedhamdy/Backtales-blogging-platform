@@ -16,47 +16,59 @@ use App\Models\Dashboard\Categories\Category;
  */
 trait CategoriesPageTrait {
     /**
-     * Build the dataset required to render the categories page.
+     * Prepare the data required to render the categories listing page.
      *
      * Workflow:
-     * 1) Retrieve top 5 categories ordered by total posts count.
-     * 2) Determine the active category:
-     *    - If a category name is provided → use it.
-     *    - Otherwise → fallback to the first top category (if available).
-     * 3) Retrieve paginated posts (21 per page) for the resolved category,
-     *    eager-loading the related admin to prevent N+1 queries.
+     * - Fetch top categories ranked by posts count (limited to 5).
+     * - Resolve the active category slug (URL parameter or fallback to the first top category).
+     * - Retrieve the corresponding category model by slug.
+     * - Load paginated posts for the active category with admin relation.
      *
-     * @param  string|null  $category  Category name (or identifier) from route
-     * @return array<string, mixed>
+     * Notes:
+     * - Returns null for currentCategory/posts when no valid category is resolved.
+     * - Pagination preserves existing query string parameters.
+     *
+     * @param  string|null  $slug
+     * @return array{
+     *     topCategories: \Illuminate\Database\Eloquent\Collection,
+     *     currentCategory: \App\Models\Web\Categories\Category|null,
+     *     posts: \Illuminate\Contracts\Pagination\LengthAwarePaginator|null
+     * }
      */
-    public function indexRecords($category): array {
-        // Retrieve top 5 categories ranked by posts count
-        $topCategories = Category::select('name', 'image')
+    public function indexRecords($slug): array {
+
+        // Get top 5 categories ordered by number of posts
+        $topCategories = Category::select('id', 'name', 'slug', 'image')
             ->withCount('posts')
             ->orderByDesc('posts_count')
             ->limit(5)
             ->get();
 
-        // Determine the current category name (fallback to first top category)
-        $currentCategoryName = $category ?? $topCategories->first()?->name;
+        // Determine active slug (route param or fallback to first top category)
+        $currentSlug = $slug ?: $topCategories->first()?->slug;
 
-        // Resolve the current category model
-        $currentCategory = $currentCategoryName
-            ? Category::where('name', $currentCategoryName)->first()
+        // Resolve current category by slug
+        $currentCategory = $currentSlug
+            ? Category::where('slug', $currentSlug)->first()
             : null;
 
-        // Retrieve posts for the current category (if exists)
-        $posts = $currentCategory
-            ? $currentCategory->posts()
-                ->with('admin')
+        $posts = null;
+
+        // Load posts only if a valid category is found
+        if ($currentCategory) {
+            $posts = $currentCategory->posts()
+                ->select( 'id', 'title', 'description', 'post_slug', 'image', 'admin_id', 'category_id', 'created_at')
+                ->with(['admin:id,f_name,l_name','admin.profile:id,avatar,gender,admin_id'])
                 ->latest()
                 ->paginate(21)
-            : collect();
+                ->withQueryString();
+        }
 
+        // Return structured dataset for the view layer
         return [
-            'topCategories'  => $topCategories,
-            'currentCategory'=> $currentCategory,
-            'posts'          => $posts,
+            'topCategories'   => $topCategories,
+            'currentCategory' => $currentCategory,
+            'posts'           => $posts,
         ];
     }
 }

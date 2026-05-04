@@ -1,264 +1,90 @@
 @extends('Dashboard.layout')
+@section('title', $user->f_name . ' ' . $user->l_name. ' profile details | Dashboard')
+@section('description', 'View comprehensive user information, manage account roles, and monitor account status or restrictions.')
 @section('main')
-<!-- **************** MAIN CONTENT START **************** -->
-<main>
-	<!-- ======================= Inner intro START -->
-	<section class="pt-4">
-		<div class="container">
-			<div class="row">
-				<div class="col-12">
-					<!-- Author info START -->
-					<div class="profile_card bg-primary bg-opacity-10 d-md-flex p-3 p-sm-4 my-3 text-center text-md-start rounded ">
-						<!-- Avatar -->
-						<div class="me-0 me-md-4">
-							<div class="avatar avatar-xxl">
-								<img class="avatar-img rounded-circle" src="{{ avatar_url($user, 'web') }}"
-									alt="{{ __('dashboard/users.user-detalis.avatar') }}" />
-							</div>
-							<!-- Post count -->
-							<div class="text-center mt-n3 position-relative">
-								<span class="badge bg-success fs-6">{{ __('dashboard/users.user-detalis.new_user') }} <i class="bi bi-person"></i></span>
-							</div>
-						</div>
-						<!-- Info -->
-						<div>
-							<h2 class="m-0">{{ $user->f_name." ".$user->l_name }}</h2>
-							<ul class="list-inline">
+    <!-- **************** MAIN CONTENT START **************** -->
+    <main>
+        <!-- ======================= Inner intro START -->
+        <section class="pt-4">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <!-- Author info START -->
+                        <div
+                            class="profile_card bg-primary bg-opacity-10 d-md-flex p-3 p-sm-4 my-3 text-center text-md-start rounded ">
+                            <!-- Avatar -->
+                            <div class="me-0 me-md-4">
+                                <div class="avatar avatar-xxl">
+                                    <img class="avatar-img rounded-circle" referrerpolicy="no-referrer"
+                                        src="{{ avatar_url($user, 'web') }}"
+                                        alt="{{ __('dashboard/users.user-detalis.avatar') }}" />
+                                </div>
+                                <!-- Post count -->
+                                <div class="text-center mt-n3 position-relative">
+                                    <span class="badge bg-success fs-6">{{ __('dashboard/users.user-detalis.new_user') }} <i
+                                            class="bi bi-person"></i></span>
+                                </div>
+                            </div>
+                            <!-- Info -->
+                            <div>
+                                <h2 class="m-0">{{ $user->f_name . ' ' . $user->l_name }}</h2>
+                                <ul class="list-inline">
 
-								<li class="list-inline-item">
-									<i class="bi bi-geo-alt me-1"></i> {{ $user->profile?->state }}
-								</li>
-							</ul>
-							
-							<p class="my-2">
-								{{ $user->profile?->personal_info }}
-							</p>
-							<!-- Social icons -->
-							<ul class="nav justify-content-center justify-content-md-start">
-								@if ($user->profile?->facebook_url)
-								<li class="nav-item">
-									<a class="nav-link ps-0 pe-2 fs-5" href="{{ $user->profile?->facebook_url }}"><i class="fab fa-facebook-square"></i></a>
-								</li>
-								@endif
-								@if ($user->profile?->twitter_url)
-								<li class="nav-item">
-									<a class="nav-link px-2 fs-5" href="{{ $user->profile?->twitter_url }}"><i class="fab fa-twitter-square"></i></a>
-								</li>
-								@endif
-								@if ($user->profile?->linkedin_url)
-								<li class="nav-item">
-									<a class="nav-link px-2 fs-5" href="{{ $user->profile?->linkedin_url }}"><i class="fab fa-linkedin"></i></a>
-								</li>
-								@endif
-							</ul>
-						</div>
-					</div>
-					<!-- Author info END -->
-				</div>
-			</div>
-		</div>
-	</section>
-	<!-- ======================= Inner intro END -->
+                                    <li class="list-inline-item">
+                                        <i class="bi bi-geo-alt me-1"></i> {{ $user->profile?->state }}
+                                    </li>
+                                </ul>
 
-	<!-- ======================= Main content START -->
-	<section class="pt-4">
-		<div class="container">
-			<ul class="nav nav-tabs nav-justified">
-				<li class="nav-item"> <a class="nav-link active" data-bs-toggle="tab" href="#tab-2-1"> {{ __('dashboard/users.user-detalis.liked_posts') }} </a> </li>
-				<li class="nav-item"> <a class="nav-link" data-bs-toggle="tab" href="#tab-2-2"> {{ __('dashboard/users.user-detalis.your_shares') }} </a> </li>
-				<li class="nav-item"> <a class="nav-link" data-bs-toggle="tab" href="#tab-2-3"> {{ __('dashboard/users.user-detalis.saved_posts') }} </a> </li>
-			</ul>
-			<div class="tab-content">
-				@if (false)	
-					<div class="tab-pane show active" id="tab-2-1">
-						<!-- Main Post START -->
-						<div class="col-12">
-							<div class="row gy-4">
-								<!-- Card item START -->
-								<div class="col-sm-6 col-lg-4">
-									<div class="card">
-										<!-- Card img -->
-										<div class="position-relative">
-											<img class="card-img" src="assets/images/blog/4by3/14.jpg" alt="Card image">
-											<div class="card-img-overlay d-flex align-items-start flex-column p-3">
-												<!-- Card overlay bottom -->
-												<div class="w-100 mt-auto">
-													<!-- Card category -->
-													<a href="#" class="badge text-bg-warning mb-2"><i class="fas fa-circle me-2 small fw-bold"></i>Technology</a>
-												</div>
-											</div>
-										</div>
-										<div class="card-body px-0 pt-3">
-											<h4 class="card-title"><a href="post-single-3.html" class="btn-link text-reset fw-bold">12 worst types of business accounts you follow on Twitter</a></h4>
-											<p class="card-text">He moonlights difficult engrossed it, sportsmen. Interested has all Devonshire difficulty gay assistance joy. Unaffected at ye of compliment alteration to</p>
-											<!-- Card info -->
-											<ul class="nav nav-divider align-items-center d-none d-sm-inline-block">
-												<li class="nav-item">
-													<div class="nav-link">
-														<div class="d-flex align-items-center position-relative">
-															<div class="avatar avatar-xs">
-																<img class="avatar-img rounded-circle" src="assets/images/avatar/01.jpg" alt="avatar">
-															</div>
-															<span class="ms-3">{{ __('dashboard/users.user-detalis.by') }} <a href="#" class="stretched-link text-reset btn-link">Samuel</a></span>
-														</div>
-													</div>
-												</li>
-												<li class="nav-item">Jan 22, 2022</li>
-											</ul>
-										</div>
-									</div>
-								</div>
-								<!-- Card item END -->
-								<!-- pagination START -->
-								<dev class="mb-5" aria-label="navigation">
-								<ul class="pagination d-inline-block d-md-flex justify-content-center">
-									<li class="page-item disabled">
-									<a class="page-link" href="#" tabindex="-1" aria-disabled="true">Prev</a>
-									</li>
-									<li class="page-item"><a class="page-link" href="#">1</a></li>
-									<li class="page-item active"><a class="page-link" href="#">2</a></li>
-									<li class="page-item disabled"><a class="page-link" href="#">..</a></li>
-									<li class="page-item"><a class="page-link" href="#">15</a></li>
-									<li class="page-item">
-									<a class="page-link" href="#">Next</a>
-									</li>
-								</ul>
-								</dev>
-								<!-- pagination END -->
-							</div>
-						</div>
-						<!-- Main Post END -->
-					</div>
-				@endif
-				@if (false)	
-					<div class="tab-pane" id="tab-2-2">
-						<!-- Main Post START -->
-						<div class="col-12">
-							<div class="row gy-4">
-								<!-- Card item START -->
-								<div class="col-sm-6 col-lg-4">
-									<div class="card">
-										<!-- Card img -->
-										<div class="position-relative">
-											<img class="card-img" src="assets/images/blog/4by3/14.jpg" alt="Card image">
-											<div class="card-img-overlay d-flex align-items-start flex-column p-3">
-												<!-- Card overlay bottom -->
-												<div class="w-100 mt-auto">
-													<!-- Card category -->
-													<a href="#" class="badge text-bg-warning mb-2"><i class="fas fa-circle me-2 small fw-bold"></i>Technology</a>
-												</div>
-											</div>
-										</div>
-										<div class="card-body px-0 pt-3">
-											<h4 class="card-title"><a href="post-single-3.html" class="btn-link text-reset fw-bold">12 worst types of business accounts you follow on Twitter</a></h4>
-											<p class="card-text">He moonlights difficult engrossed it, sportsmen. Interested has all Devonshire difficulty gay assistance joy. Unaffected at ye of compliment alteration to</p>
-											<!-- Card info -->
-											<ul class="nav nav-divider align-items-center d-none d-sm-inline-block">
-												<li class="nav-item">
-													<div class="nav-link">
-														<div class="d-flex align-items-center position-relative">
-															<div class="avatar avatar-xs">
-																<img class="avatar-img rounded-circle" src="assets/images/avatar/01.jpg" alt="avatar">
-															</div>
-															<span class="ms-3">{{ __('dashboard/users.user-detalis.by') }} <a href="#" class="stretched-link text-reset btn-link">Samuel</a></span>
-														</div>
-													</div>
-												</li>
-												<li class="nav-item">Jan 22, 2022</li>
-											</ul>
-										</div>
-									</div>
-								</div>
-								<!-- Card item END -->
-								<!-- pagination START -->
-								<dev class="mb-5" aria-label="navigation">
-								<ul class="pagination d-inline-block d-md-flex justify-content-center">
-									<li class="page-item disabled">
-									<a class="page-link" href="#" tabindex="-1" aria-disabled="true">Prev</a>
-									</li>
-									<li class="page-item"><a class="page-link" href="#">1</a></li>
-									<li class="page-item active"><a class="page-link" href="#">2</a></li>
-									<li class="page-item disabled"><a class="page-link" href="#">..</a></li>
-									<li class="page-item"><a class="page-link" href="#">15</a></li>
-									<li class="page-item">
-									<a class="page-link" href="#">Next</a>
-									</li>
-								</ul>
-								</dev>
-								<!-- pagination END -->
-							</div>
-						</div>
-						<!-- Main Post END -->
-					</div>
-				@endif
-				@if (false)	
-					<div class="tab-pane" id="tab-2-3">
-						<!-- Main Post START -->
-						<div class="col-12">
-							<div class="row gy-4">
-								<!-- Card item START -->
-								<div class="col-sm-6 col-lg-4">
-									<div class="card">
-										<!-- Card img -->
-										<div class="position-relative">
-											<img class="card-img" src="assets/images/blog/4by3/16.jpg" alt="Card image">
-											<div class="card-img-overlay d-flex align-items-start flex-column p-3">
-												<!-- Card overlay bottom -->
-												<div class="w-100 mt-auto">
-													<!-- Card category -->
-													<a href="#" class="badge text-bg-success mb-2"><i class="fas fa-circle me-2 small fw-bold"></i>Gadgets</a>
-												</div>
-											</div>
-										</div>
-										<div class="card-body px-0 pt-3">
-											<h4 class="card-title"><a href="post-single-3.html" class="btn-link text-reset fw-bold">Bad habits that people in the industry need to quit</a></h4>
-											<p class="card-text">For who thoroughly her boy estimating conviction. Removed demands expense account in outward tedious do. Particular way thoroughly unaffected</p>
-											<!-- Card info -->
-											<ul class="nav nav-divider align-items-center d-none d-sm-inline-block">
-												<li class="nav-item">
-													<div class="nav-link">
-														<div class="d-flex align-items-center position-relative">
-															<div class="avatar avatar-xs">
-																<img class="avatar-img rounded-circle" src="assets/images/avatar/03.jpg" alt="avatar">
-															</div>
-															<span class="ms-3">{{ __('dashboard/users.user-detalis.by') }} <a href="#" class="stretched-link text-reset btn-link">Bryan</a></span>
-														</div>
-													</div>
-												</li>
-												<li class="nav-item">Jun 17, 2022</li>
-											</ul>
-										</div>
-									</div>
-								</div>
-								<!-- Card item END -->
-								<!-- Card item END -->
-								<!-- pagination START -->
-								<dev class="mb-5" aria-label="navigation">
-								<ul class="pagination d-inline-block d-md-flex justify-content-center">
-									<li class="page-item disabled">
-									<a class="page-link" href="#" tabindex="-1" aria-disabled="true">Prev</a>
-									</li>
-									<li class="page-item"><a class="page-link" href="#">1</a></li>
-									<li class="page-item active"><a class="page-link" href="#">2</a></li>
-									<li class="page-item disabled"><a class="page-link" href="#">..</a></li>
-									<li class="page-item"><a class="page-link" href="#">15</a></li>
-									<li class="page-item">
-									<a class="page-link" href="#">Next</a>
-									</li>
-								</ul>
-								</dev>
-								<!-- pagination END -->
-							</div>
-						</div>
-						<!-- Main Post END -->
-					</div>
-				@endif
-			</div>
-		</div>
-	</section>
-	<!-- ======================= Main content END -->
-</main>
-<!-- **************** MAIN CONTENT END **************** -->
+                                <p class="my-2">
+                                    {{ $user->profile?->personal_info }}
+                                </p>
+                                <!-- Social icons -->
+                                <ul class="nav justify-content-center justify-content-md-start">
+                                    @if ($user->profile?->facebook_url)
+                                        <li class="nav-item">
+                                            <a class="nav-link ps-0 pe-2 fs-5" href="{{ $user->profile?->facebook_url }}"><i
+                                                    class="fab fa-facebook-square"></i></a>
+                                        </li>
+                                    @endif
+                                    @if ($user->profile?->twitter_url)
+                                        <li class="nav-item">
+                                            <a class="nav-link px-2 fs-5" href="{{ $user->profile?->twitter_url }}"><i
+                                                    class="fab fa-twitter-square"></i></a>
+                                        </li>
+                                    @endif
+                                    @if ($user->profile?->linkedin_url)
+                                        <li class="nav-item">
+                                            <a class="nav-link px-2 fs-5" href="{{ $user->profile?->linkedin_url }}"><i
+                                                    class="fab fa-linkedin"></i></a>
+                                        </li>
+                                    @endif
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- Author info END -->
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ======================= Inner intro END -->
+
+        <!-- ======================= Main content START -->
+        <section class="pt-4">
+            <div class="container">
+                <ul class="nav nav-tabs nav-justified">
+                    <li class="nav-item"> <a class="nav-link active" data-bs-toggle="tab" href="#tab-2-1"> Liked Posts </a>
+                    </li>
+                    <li class="nav-item"> <a class="nav-link" data-bs-toggle="tab" href="#tab-2-2"> My Shares </a> </li>
+                    <li class="nav-item"> <a class="nav-link" data-bs-toggle="tab" href="#tab-2-3"> Saved Posts </a> </li>
+                </ul>
+                <div class="tab-content">
+                    @include('Web.components.Pages.user-interaction-posts')
+                </div>
+            </div>
+        </section>
+        <!-- ======================= Main content END -->
+    </main>
+    <!-- **************** MAIN CONTENT END **************** -->
 @endsection
 
 
@@ -271,5 +97,5 @@
     <!-- Vendors -->
     <script src="{{ asset('assets/vendor/apexcharts/js/apexcharts.min.js') }}"></script>
     <script src="{{ asset('assets/vendor/overlay-scrollbar/js/OverlayScrollbars.min.js') }}"></script>
+    <script src="{{ asset('assets/js/user-pagination.js') }}"></script>
 @endsection
-

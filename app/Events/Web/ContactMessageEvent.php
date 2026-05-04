@@ -15,7 +15,7 @@ class ContactMessageEvent implements ShouldBroadcast
     /**
      * Create a new event instance.
      */
-    public function __construct()
+    public function __construct(public $id = null, public $status = null, public $message = null)
     {
         //
     }

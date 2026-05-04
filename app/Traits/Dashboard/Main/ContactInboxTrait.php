@@ -15,9 +15,9 @@ trait ContactInboxTrait {
     /**
      * Prepare inbox page data.
      */
-    public function indexRecords($currentMessage, $request): array {
+    public function indexRecords($currentMessage): array {
         return [
-            'messages' => ContactMessages::select('id', 'name', 'subject', 'status', 'created_at')->get(),
+            'messages' => ContactMessages::select('id', 'name', 'subject', 'status', 'created_at')->paginate(50),
             'has_message_replied' => ContactMessages::where('status', 'replied')->exists(),
             'currentMessage' => $currentMessage,
         ];
@@ -44,7 +44,7 @@ trait ContactInboxTrait {
         elseif ($request->status == 'replied' && $message->status == 'read') { $messageUpdated = $message->update(['status' => 'replied']);}
 
         if ($messageUpdated) {
-            event(new ContactMessageEvent());
+            event(new ContactMessageEvent($message->id, $request->status));
             return response()->json(['status' => true]);
         }
 
@@ -71,7 +71,7 @@ trait ContactInboxTrait {
         $deleted = $message->delete();
 
         if ($deleted) {
-            event(new ContactMessageEvent());
+            event(new ContactMessageEvent($message->id, 'signle-delete'));
             return response()->json(['status' => true]);
         }
 
@@ -85,7 +85,7 @@ trait ContactInboxTrait {
         $deleted = ContactMessages::where('status', 'replied')->delete();
 
         if ($deleted) {
-            event(new ContactMessageEvent());
+            event(new ContactMessageEvent(null, 'delete-all'));
             return response()->json(['status' => true]);
         }
 
@@ -112,7 +112,7 @@ trait ContactInboxTrait {
 
             $deleted = $message->delete();
 
-            event(new ContactMessageEvent());
+            event(new ContactMessageEvent($message->id, 'delete-and-ban'));
 
             return response()->json(['status' => (bool) $deleted]);
         });

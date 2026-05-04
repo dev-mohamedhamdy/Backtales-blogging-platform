@@ -11,6 +11,7 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Cache;
 
 class Admin extends Authenticatable implements MustVerifyEmail
 {
@@ -122,5 +123,22 @@ class Admin extends Authenticatable implements MustVerifyEmail
      */
     public function followers(){
         return $this->hasMany(Follow::class);
+    }
+
+    /**
+     * The "booted" method of the model.
+     *
+     * Clears the "admins_team" cache when a record is deleted
+     * to ensure the team listing remains accurate.
+     *
+     * @return void
+     */
+    protected static function booted()
+    {
+        static::deleted(function () {
+
+            // Invalidate cached team data
+            Cache::forget('admins_team');
+        });
     }
 }

@@ -33,7 +33,9 @@ class TagPageController extends Controller {
      */
     public function index(Request $request, Tag $tag){
         $posts = $tag->posts()
-            ->with(['admin', 'category'])
+            ->getQuery()
+            ->select('posts.id', 'title', 'description', 'post_slug', 'image', 'admin_id', 'category_id', 'created_at')
+            ->with(['admin:id,f_name,l_name', 'admin.profile:id,avatar,gender,admin_id', 'category:id,name,slug'])
             ->latest()
             ->paginate(20);
 

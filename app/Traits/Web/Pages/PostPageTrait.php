@@ -39,7 +39,7 @@ trait PostPageTrait {
      * @param  \App\Models\Dashboard\Posts\Post  $post
      * @return array<string, mixed>
      */
-    public function indexRecords($post): array {
+    public function indexRecords($post, $user): array {
         /**
          * 1) Retrieve related posts:
          * - Excludes the current post
@@ -50,7 +50,14 @@ trait PostPageTrait {
          */
         $tagIds = $post->tags->pluck('id')->toArray();
 
-        $relatedPosts = Post::where('id', '!=', $post->id)
+        // Base query for candidate posts excluding the current post, with essential fields and relations
+        $baseQuery = Post::where('id', '!=', $post->id)
+            ->select('id', 'title', 'post_slug', 'image', 'admin_id', 'category_id', 'created_at')
+            ->with(['admin:id,f_name,l_name', 'category:id,name,slug'])
+            ->take(20);
+
+        // Retrieve related posts based on same category and/or shared tags
+        $relatedPosts = (clone $baseQuery)->where('id', '!=', $post->id)
             ->where(function ($query) use ($post, $tagIds) {
                 $query->whereHas('category', function ($q) use ($post) {
                     $q->where('name', $post->category->name);
@@ -62,13 +69,13 @@ trait PostPageTrait {
                     });
                 }
             })
+            ->with(['admin:id,f_name,l_name','admin.profile:id,avatar,gender,admin_id'])
             ->latest()
-            ->take(20)
             ->get();
 
-        // Fallback to 20 random posts (excluding the current one) if no related posts were found.
+        // Fallback: if no related posts found, return random posts (excluding current post)
         if ($relatedPosts->isEmpty()) {
-            $relatedPosts = Post::where('id', '!=', $post->id)->inRandomOrder()->take(20)->get();
+            $relatedPosts = $baseQuery->where('id', '!=', $post->id)->inRandomOrder()->get();
         }
 
         /**
@@ -80,11 +87,12 @@ trait PostPageTrait {
         $comments = $post->comments()
             ->withCount(['interactions as likes_count' => fn ($q) => $q->where('type', 'like')])
             ->withCount(['interactions as dislikes_count' => fn ($q) => $q->where('type', 'dislike')])
-            ->when(Auth::check(), function ($q) {
-                $q->orderByRaw('user_id = ? DESC', [$this->user?->id])
-                  ->orderByRaw('CASE WHEN user_id = ? THEN created_at END DESC', [$this->user?->id]);
+            ->when(Auth::check(), function ($q) use ($user) {
+                $q->orderByRaw('user_id = ? DESC', [$user?->id])
+                  ->orderByRaw('CASE WHEN user_id = ? THEN created_at END DESC', [$user?->id]);
             })
             ->orderByDesc('likes_count')
+            ->with(['user:id,f_name,l_name','user.profile:id,avatar,gender,user_id'])
             ->orderByDesc('created_at')
             ->get();
 
@@ -92,7 +100,7 @@ trait PostPageTrait {
          * 3) Fetch current user's comment interactions (like/dislike) for UI state.
          * Result is a map: comment_id => type
          */
-        $userCommentsAction = CommentInteraction::where('user_id', $this->user?->id)
+        $userCommentsAction = CommentInteraction::where('user_id', $user?->id)
             ->pluck('type', 'comment_id')
             ->toArray();
 
@@ -100,7 +108,7 @@ trait PostPageTrait {
          * 4) Fetch current user's comment reports for UI state.
          * Result is a map: comment_id => user_id
          */
-        $userReports = CommentReport::where('user_id', $this->user?->id)
+        $userReports = CommentReport::where('user_id', $user?->id)
             ->pluck('user_id', 'comment_id')
             ->toArray();
 
@@ -108,21 +116,21 @@ trait PostPageTrait {
          * 5) Determine whether the current user has liked this post.
          */
         $is_liked = $post->likes()
-            ->where('user_id', $this->user?->id)
+            ->where('user_id', $user?->id)
             ->exists();
 
         /**
          * 6) Determine whether the current user has saved (bookmarked) this post.
          */
         $is_saved = $post->saves()
-            ->where('user_id', $this->user?->id)
+            ->where('user_id', $user?->id)
             ->exists();
 
         /**
          * 7) Determine whether the current user is following the post author/admin.
          */
         $is_following = Follow::where('admin_id', $post->admin->id)
-            ->where('user_id', $this->user?->id)
+            ->where('user_id', $user?->id)
             ->exists();
 
         /**
@@ -156,7 +164,7 @@ trait PostPageTrait {
      * @param  mixed  $request  Must include post_id and status (boolean)
      * @return \Illuminate\Http\JsonResponse|null
      */
-    public function like($request){
+    public function like($request, $user){
         // Ensure the authenticated admin has a verified email address
         if (! Gate::forUser(Auth::user())->allows('user.verified')) {
             return response()->json([
@@ -168,7 +176,7 @@ trait PostPageTrait {
         
         if ($request->boolean('status')) {
             $likeCreated = Like::firstOrCreate([
-                'user_id' => $this->user?->id,
+                'user_id' => $user?->id,
                 'post_id' => $request->post_id,
             ]);
 
@@ -178,7 +186,7 @@ trait PostPageTrait {
         }
 
         if (!$request->boolean('status')) {
-            Like::where('user_id', $this->user?->id)
+            Like::where('user_id', $user?->id)
                 ->where('post_id', $request->post_id)
                 ->delete();
 
@@ -199,7 +207,7 @@ trait PostPageTrait {
      * @param  mixed  $request  Must include post_id and status (boolean)
      * @return void
      */
-    public function save($request){
+    public function save($request, $user){
         // Ensure the authenticated admin has a verified email address
         if (! Gate::forUser(Auth::user())->allows('user.verified')) {
             return response()->json([
@@ -211,13 +219,13 @@ trait PostPageTrait {
 
         if ($request->boolean('status')) {
             Save::firstOrCreate([
-                'user_id' => $this->user?->id,
+                'user_id' => $user?->id,
                 'post_id' => $request->post_id,
             ]);
         }
 
         if (!$request->boolean('status')) {
-            Save::where('user_id', $this->user?->id)
+            Save::where('user_id', $user?->id)
                 ->where('post_id', $request->post_id)
                 ->delete();
         }
@@ -232,7 +240,7 @@ trait PostPageTrait {
      * @param  mixed  $request  Must include post_id
      * @return void
      */
-    public function share($request){
+    public function share($request, $user){
         // Ensure the authenticated admin has a verified email address
         if (! Gate::forUser(Auth::user())->allows('user.verified')) {
             return response()->json([
@@ -243,7 +251,7 @@ trait PostPageTrait {
         }
 
         Share::firstOrCreate([
-            'user_id' => $this->user?->id,
+            'user_id' => $user?->id,
             'post_id' => $request->post_id,
         ]);
     }

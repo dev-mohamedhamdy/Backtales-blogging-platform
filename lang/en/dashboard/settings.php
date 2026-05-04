@@ -50,7 +50,6 @@ return [
     'home-setting' => [
         'header_article_notice' => 'To show an article here, go to Articles, edit it, and check "Display the article in the header".',
         'by' => 'by',
-        'min_read' => 'min read',
         'toggle_latest_articles' => 'Show/hide "Latest articles" section.',
         'latest_articles_title' => 'Latest articles',
         'latest_articles_subtitle' => 'Everything new in the world of programming',
@@ -82,14 +81,13 @@ return [
         'logo_light_note' => 'Only JPG, JPEG, SVG, and PNG. Recommended size: 600×450px (4:3). Wide logos may be cropped. Use white text/logos to ensure compatibility with dark mode.',
         'meta_description' => 'Meta Description',
         'add_description' => 'Company Name',
-        'meta_keywords' => 'Meta Keywords',
-        'add_keywords' => 'Add Keywords',
-        'keywords_note' => 'Please separate each keyword with a comma (,). Do not use spaces or other symbols as separators.',
         'footer_description' => 'Footer Description',
         'facebook' => 'Facebook',
         'twitter' => 'Twitter',
         'linkedin' => 'Linkedin',
         'youtube' => 'Youtube',
-        'footer_copyright' => 'Owner company'
+        'footer_copyright' => 'Owner company',
+        'website_favicon' => 'Website Favicon',
+        'website_favicon_note' => 'Supported formats: JPG, JPEG, SVG, and PNG only. Recommended size: 512×512px (1:1 aspect ratio). Dark Mode Compatibility: Use white text or logos to ensure visibility in dark mode.'        
     ]
 ];

@@ -7,6 +7,7 @@ use App\Http\Requests\Web\Pages\ContactUsRequest;
 use App\Models\Dashboard\Settings\ContactSetting;
 use App\Traits\Web\Pages\ContactUsTrait;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 
 /**
  * Handles rendering of the public "Contact Us" page.
@@ -30,7 +31,7 @@ class ContactUsController extends Controller {
      * @return \Illuminate\View\View
      */
     public function index(){
-        $contactUsData = ContactSetting::first();
+        $contactUsData = Cache::remember('contact_settings', now()->addDay(), function(){ return ContactSetting::first(); });
         $auth = Auth::user();
         
         return view('Web/Pages/contact-us', compact('contactUsData', 'auth'));

@@ -49,7 +49,6 @@ return new class extends Migration
             'id' => 1
         ],[
         'meta_description' => 'Default website meta description',
-        'meta_keywords' => 'laravel, php, web development',
         'is_footer_description' => true,
         'footer_description' => 'A professional tech blog delivering insightful programming content, best practices, and real-world development solutions.',
         'is_facebook' => false,

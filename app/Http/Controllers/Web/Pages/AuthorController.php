@@ -4,9 +4,8 @@ namespace App\Http\Controllers\Web\Pages;
 
 use App\Http\Controllers\Controller;
 use App\Models\Dashboard\Admins\Admin;
-use App\Models\Web\Post\Follow;
+use App\Traits\Web\Pages\AuthourPageTrait;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 /**
  * Handles displaying an author's public profile page.
@@ -17,30 +16,33 @@ use Illuminate\Support\Facades\Auth;
  * - Returning either a full page view or an AJAX partial response
  */
 class AuthorController extends Controller {
+    use AuthourPageTrait;
     /**
-     * Display the author page with their published posts.
+     * Render the author page or return AJAX payload for infinite scroll.
      *
-     * If the request is AJAX-based, a rendered posts component and
-     * pagination state are returned as a JSON-compatible array.
-     * Otherwise, the full author page view is rendered.
+     * Behavior:
+     * - Loads author dataset (posts + metadata) via indexRecords().
+     * - For AJAX requests: returns rendered posts HTML and pagination state.
+     * - For normal requests: returns the full author page view.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\Dashboard\Admins\Admin  $admin  The author instance (route model binding)
+     * @param  \App\Models\Dashboard\Admins\Admin  $admin
      * @return \Illuminate\View\View|array
      */
     public function index(Request $request, Admin $admin){
-        // Retrieve the author's posts ordered by latest and paginate them
-        $posts = $admin->posts()->latest()->paginate(9)->onEachSide(0);
 
-        // Determine if the currently authenticated user follows this author
-        $is_following = Follow::where('admin_id', $admin->id)->where('user_id', Auth::user()?->id)->exists();
+        // Retrieve author data (posts, follow state, etc.)
+        $records = $this->indexRecords($admin);
 
-        // Return partial content for AJAX requests (used in infinite scroll or load more)
+        // Extract paginated posts collection
+        $posts = $records['posts'];
+
+        // Return partial response for AJAX (e.g., infinite scroll)
         return $request->ajax()
             ? [
-                'body' => view('Web/components/Pages/posts-author', compact('posts'))->render(),
+                'body' => view('Web/components/Pages/posts-author', compact('posts', 'admin'))->render(),
                 'isLastPage' => !$posts->hasMorePages(),
             ]
-            : view('Web.Pages.author', compact('admin', 'posts', 'is_following'));
+            : view('Web.Pages.author', $records);
     }
 }

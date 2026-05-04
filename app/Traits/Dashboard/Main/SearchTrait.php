@@ -40,12 +40,14 @@ trait SearchTrait {
         // Allow searching admins and users only if the admin has admin-level access
         if (Gate::forUser(Auth::guard('admin')->user())->allows('admin.access')) {
             $admins = Admin::whereRaw("CONCAT(f_name,' ',l_name) LIKE ?", [$keywordLike])
+                ->with('profile:id,avatar,gender,admin_id')
                 ->orWhere('f_name', 'LIKE', $keywordLike)
                 ->orWhere('l_name', 'LIKE', $keywordLike)
                 ->orWhere('email', 'LIKE', $keywordLike)
                 ->get();
 
             $users = User::whereRaw("CONCAT(f_name,' ',l_name) LIKE ?", [$keywordLike])
+                ->with('profile:id,avatar,gender,user_id')
                 ->orWhere('email', 'LIKE', $keywordLike)
                 ->orWhere('f_name', 'LIKE', $keywordLike)
                 ->orWhere('l_name', 'LIKE', $keywordLike)
@@ -53,10 +55,24 @@ trait SearchTrait {
         }
 
         // 3) Search in categories table
-        $categories = Category::where('name', 'LIKE', $keywordLike)->get();
+        $categories = Category::where('name', 'LIKE', $keywordLike)
+            ->withCount('posts')
+            ->get()
+            ->map(function ($category) {
+                $category->admin_avatars = $category->posts
+                    ->unique('admin_id')
+                    ->take(3)         
+                    ->map(function ($post) {
+                        return avatar_url($post->admin, 'dashboard');
+                    });
+                unset($category->posts);
+                return $category;
+            });
 
         // 4) Search in posts table
         $posts = Post::where('title', 'LIKE', $keywordLike)
+            ->select('id', 'title', 'post_slug', 'status', 'admin_id', 'category_id', 'created_at')
+            ->with(['admin:id,f_name,l_name', 'category:id,name,slug'])
             ->orWhere('description', 'LIKE', $keywordLike)
             ->orWhere('content', 'LIKE', $keywordLike)
             ->get();

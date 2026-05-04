@@ -1,102 +1,132 @@
 @extends('Web.layout')
+@section('title', 'Contact Us | ' . config('app.name'))
+@section('description', 'Have questions or need support? Get in touch with ' . config('app.name') . '. We are here to help you.')
+@section('author', config('app.name'))
+
+@section('og-title', 'Contact Us | ' . config('app.name'))
+@section('og-description', 'Reach out to us for inquiries, feedback, or support. Our team is ready to assist you.')
+@section('og-image', asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo))
+@section('og-type', 'website')
+
+@section('twitter-title', 'Contact Us | ' . config('app.name'))
+@section('twitter-description', 'Reach out to us for inquiries, feedback, or support. Our team is ready to assist you.')
+@section('twitter-image', asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo))
 @section('main')
-<!-- **************** MAIN CONTENT START **************** -->
-<main>
+    <!-- **************** MAIN CONTENT START **************** -->
+    <main>
 
-	<!-- =======================
-	Inner intro START -->
-	<section>
-		<div class="container">
-			<div class="row">
-		<div class="col-md-9 mx-auto text-center">
-			<h1 class="display-4">Contact us</h1>   
-		</div>
-		</div>
-		</div>
-	</section>
-	<!-- =======================
-	Inner intro END -->
+        <!-- =======================
+     Inner intro START -->
+        <section>
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-9 mx-auto text-center">
+                        <h1 class="display-4">Contact us</h1>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- =======================
+     Inner intro END -->
 
-	<!-- =======================
-	Contact info START -->
-	<section class="pt-4">
-		<div class="container">
-			<div class="row">
-		<div class="col-xl-9 mx-auto">
-            @if ($contactUsData->map_path)
-			    <iframe class="w-100 h-300 grayscale" src="{{ $contactUsData->map_path }}" height="500" style="border:0;" aria-hidden="false" tabindex="0"></iframe>	
-            @endif
-			
-			<div class="row mt-5 ql-editor post-content">
-			{!! $contactUsData->contact_text !!}
-			</div>
-			
-			<hr class="my-5">
-			
-			<div class="row">
-			<div class="col-12">
-			<h2>Contact us</h2>
-			<p>Please fill in the form below and we will contact you very soon. Your email address will not be published.</p>
-			<!-- Form START -->
-			<form class="contact-form" id="contact-form">
-				<!-- Main form -->
-				<div class="row">
-				<div class="col-md-6">
-					<!-- name -->
-					<div class="mb-3">
-					<input id="con-name" name="name" type="text" class="form-control contact-input" placeholder="Name" @if ($auth) value="{{ $auth->f_name.' '.$auth->l_name }}" @endif>
-					<div id="name_error" class="alert error-ms d-none alert-danger p-0 px-1 ms_input_validate" role="alert">
-					</div>
-					</div>
-				</div>
-				<div class="col-md-6">
-					<!-- email -->
-					<div class="mb-3">
-					<input id="con-email" name="email" type="text" class="form-control contact-input" placeholder="E-mail" value="{{ $auth?->email }}">
-					<div id="email_error" class="alert error-ms d-none alert-danger p-0 px-1 ms_input_validate" role="alert">
-					</div>
-					</div>
-				</div>
-				<div class="col-md-12">
-					<!-- Subject -->
-					<div class="mb-3">
-					<input id="con-subject" name="subject" type="text" class="form-control contact-input" placeholder="Subject">
-					<div id="subject_error" class="alert error-ms d-none alert-danger p-0 px-1 ms_input_validate" role="alert">
-					</div>
-					</div>
-				</div>
-				<div class="col-md-12">
-					<!-- Message -->
-					<div class="mb-3">
-					<textarea id="con-message" name="message" cols="40" rows="6" class="form-control contact-input" placeholder="Message"></textarea>
-					<div id="message_error" class="alert error-ms d-none alert-danger p-0 px-1 ms_input_validate" role="alert">
-					</div>
-					</div>
-				</div>
-				<!-- submit button -->
-				<div class="col-md-12 text-start">
-					<button class="btn btn-primary w-100 d-flex justify-content-center align-items-center gap-3 submit-message" type="submit">
-						<div class="loader d-none"></div>
-						<span class="submit-text">Send Message</span>
-					</button>
-				</div>
-				</div>
-			</form>
-			<!-- Form END -->
-			</div>
-			</div>
-		</div>  <!-- Col END -->
-		</div>
-	</div>
-	</section>
-	<!-- =======================
-	Contact info END -->
+        <!-- =======================
+     Contact info START -->
+        <section class="pt-4">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-9 mx-auto">
+                        @if ($contactUsData->map_path)
+                            <iframe class="w-100 h-300 grayscale" src="{{ $contactUsData->map_path }}" height="500"
+                                style="border:0;" aria-hidden="false" tabindex="0"></iframe>
+                        @endif
 
-</main>
-@include('notify::components.notify')
-<meta name="contact_submit_message" content="{{ route('contact.submit.message') }}">
-<meta name="_token" content="{{ csrf_token() }}">
-<!-- **************** MAIN CONTENT END **************** -->
+                        <div class="row mt-5 ql-editor post-content">
+                            {!! $contactUsData->contact_text !!}
+                        </div>
+
+                        <hr class="my-5">
+
+                        <div class="row">
+                            <div class="col-12">
+                                <h2>Contact us</h2>
+                                <p>Please fill in the form below and we will contact you very soon. Your email address will
+                                    not be published.</p>
+                                <!-- Form START -->
+                                <form class="contact-form" id="contact-form">
+                                    <!-- Main form -->
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <!-- name -->
+                                            <div class="mb-3">
+                                                <input id="con-name" name="name" type="text"
+                                                    class="form-control contact-input" placeholder="Name"
+                                                    @if ($auth) value="{{ $auth->f_name . ' ' . $auth->l_name }}" @endif>
+                                                <div id="name_error"
+                                                    class="alert error-ms d-none alert-danger p-0 px-1 ms_input_validate"
+                                                    role="alert">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <!-- email -->
+                                            <div class="mb-3">
+                                                <input id="con-email" name="email" type="text"
+                                                    class="form-control contact-input" placeholder="E-mail"
+                                                    value="{{ $auth?->email }}">
+                                                <div id="email_error"
+                                                    class="alert error-ms d-none alert-danger p-0 px-1 ms_input_validate"
+                                                    role="alert">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <!-- Subject -->
+                                            <div class="mb-3">
+                                                <input id="con-subject" name="subject" type="text"
+                                                    class="form-control contact-input" placeholder="Subject">
+                                                <div id="subject_error"
+                                                    class="alert error-ms d-none alert-danger p-0 px-1 ms_input_validate"
+                                                    role="alert">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <!-- Message -->
+                                            <div class="mb-3">
+                                                <textarea id="con-message" name="message" cols="40" rows="6" class="form-control contact-input"
+                                                    placeholder="Message"></textarea>
+                                                <div id="message_error"
+                                                    class="alert error-ms d-none alert-danger p-0 px-1 ms_input_validate"
+                                                    role="alert">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- submit button -->
+                                        <div class="col-md-12 text-start">
+                                            <button
+                                                class="btn btn-primary w-100 d-flex justify-content-center align-items-center gap-3 submit-message"
+                                                type="submit">
+                                                <div class="loader d-none"></div>
+                                                <span class="submit-text">Send Message</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                                <!-- Form END -->
+                            </div>
+                        </div>
+                    </div> <!-- Col END -->
+                </div>
+            </div>
+        </section>
+        <!-- =======================
+     Contact info END -->
+
+    </main>
+    @include('notify::components.notify')
+    <meta name="contact_submit_message" content="{{ route('contact.submit.message') }}">
+    <meta name="_token" content="{{ csrf_token() }}">
+    <!-- **************** MAIN CONTENT END **************** -->
 @endsection
 @section('scripts')
     <!-- Vendors -->

@@ -48,7 +48,7 @@ trait ContactUsTrait {
 
         // Trigger event and return success response
         if ($message) {
-            event(new ContactMessageEvent());
+            event(new ContactMessageEvent(null, 'create-message' ,$message));
 
             return response()->json([
                 'status'  => true,

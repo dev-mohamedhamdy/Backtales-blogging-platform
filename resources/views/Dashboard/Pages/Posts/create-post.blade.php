@@ -1,4 +1,6 @@
 @extends('Dashboard.layout')
+@section('title', '')
+@section('description', '')
 @section('html')
 <html lang="en" dir="ltr">
 @php

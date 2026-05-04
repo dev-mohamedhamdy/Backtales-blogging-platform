@@ -2,17 +2,18 @@
 
 namespace App\Models\Dashboard\Posts;
 
-use App\Models\Web\Comments\Comment;
 use App\Models\Dashboard\Admins\Admin;
-use Illuminate\Database\Eloquent\Model;
-use Spatie\Translatable\HasTranslations;
-use Illuminate\Database\Eloquent\Builder;
 use App\Models\Dashboard\Categories\Category;
+use App\Models\Web\Comments\Comment;
 use App\Models\Web\Post\Like;
 use App\Models\Web\Post\Save;
 use App\Models\Web\Post\Share;
 use App\Models\Web\Views\PostView;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
+use Spatie\Translatable\HasTranslations;
 
 class Post extends Model {
     use HasUuids, HasTranslations;
@@ -125,21 +126,54 @@ class Post extends Model {
     /**
      * The "booted" method of the model.
      *
-     * Applies a global scope to automatically filter posts
-     * by status = 'live' on all queries outside the dashboard.
+     * Responsibilities:
+     * - Apply a global scope to restrict queries to published posts (status = 'live')
+     *   outside dashboard routes.
+     * - Invalidate relevant cache keys on model save/delete events to keep data fresh.
      *
-     * This ensures:
-     * - Public-facing queries only retrieve published posts
-     * - Dashboard routes remain unaffected
+     * Notes:
+     * - Dashboard routes are excluded from the global scope to allow full data access.
+     * - Cache invalidation is selective to avoid unnecessary cache clearing.
      *
      * @return void
      */
     protected static function booted()
     {
+        // Apply global scope for public routes (exclude dashboard)
         if (!request()->is('*/dashboard/*')) {
             static::addGlobalScope('status', function (Builder $builder) {
                 $builder->where('status', 'live');
             });
         }
+
+        // Handle cache invalidation on save
+        static::saved(function ($post) {
+            // Clear general post-related caches
+            Cache::forget('total_posts');
+            Cache::forget('dash_latest_posts');
+            Cache::forget('home_latest_posts');
+            Cache::forget('home_followed_demo');
+            Cache::forget('home_weekly_top_posts');
+
+            // Clear header cache if flag changed or enabled
+            if ($post->wasChanged('show_in_header') || $post->show_in_header) {
+                Cache::forget('header_posts');
+            }
+        });
+
+        // Handle cache invalidation on delete
+        static::deleted(function ($post) {
+            // Clear general post-related caches
+            Cache::forget('total_posts');
+            Cache::forget('dash_latest_posts');
+            Cache::forget('home_latest_posts');
+            Cache::forget('home_followed_demo');
+            Cache::forget('home_weekly_top_posts');
+
+            // Clear header cache if the deleted post was in header
+            if ($post->show_in_header) {
+                Cache::forget('header_posts');
+            }
+        });
     }
 }

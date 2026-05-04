@@ -25,7 +25,7 @@ return [
         'add_description_ar' => 'Add description',
         'post_body' => 'Post body',
         'add_blog_image' => 'Add blog image',
-        'note_image' => 'Note: Only JPG, JPEG and PNG. Our suggested dimensions are 600px * 450px. Larger image will be cropped to 4:3 to fit our thumbnails/previews.',
+        'note_image' => 'Note: Only JPG, JPEG and PNG. Our suggested dimensions are 600px * 450px. Larger image will be cropped to 3:2 to fit our thumbnails/previews.',
         'tags' => 'Tags',
         'delete' => 'delete',
         'type_and_enter' => 'Type and Enter',
@@ -59,7 +59,6 @@ return [
     ],
 
     'post-single' => [
-        'read' => 'read',
         'views' => 'Views',
         'comments_title' => ':count comments',
         'comments_report' => 'Report',

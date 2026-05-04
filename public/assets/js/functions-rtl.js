@@ -711,7 +711,7 @@ var e = {
           '#2163e8',
         ],
         series: [{
-          name: 'Users',
+          name: cpv.getAttribute("x-data-title"),
           data: JSON.parse(cpv.getAttribute("stats"))
         }],
         chart: {
@@ -780,21 +780,36 @@ document.querySelectorAll('.toggle-password').forEach(button => {
 
 let generalSearch = document.getElementById('general-search');
 if(generalSearch){
-    generalSearch.oninput = function(){        
-        $.ajax({
-            type: 'POST',
-            url: $(this).attr('data-route'),
-            data: {
-                _token: $(this).attr('data-csrf'),
-                search: this.value
-            },
-            success: function(response){                
-                $('.search-results').html(response);
-            },
-            error: function(Xhr){
-                console.log(Xhr);
-            }
-        });
+    generalSearch.oninput = function(){ 
+        let search = $(this).val()
+        if(search.trim().length > 0){
+            $('.search-btn').prop('disabled', false)
+            $('.default-search-result').removeClass('d-none')            
+            $('.default-result').text(search)
+        }else{
+            $('.search-btn').prop('disabled', true)
+            $('.default-search-result').addClass('d-none')
+        }
+        if(search.trim().length <= 2){
+            $('.search-results').addClass('d-none');
+        }    
+        if(search.trim().length > 2){
+            $('.search-results').removeClass('d-none');     
+            $.ajax({
+                type: 'POST',
+                url: $(this).attr('data-route'),
+                data: {
+                    _token: $(this).attr('data-csrf'),
+                    search: this.value
+                },
+                success: function(response){     
+                    $('.search-results').html(response);
+                },
+                error: function(Xhr){
+                    console.log(Xhr);
+                }
+            });
+        }
     }
 }
 

@@ -5,7 +5,7 @@
     </button>
 </div>
 @if (request()->route('currentMessage') != null)
-<div class="chat-wrapper d-flex flex-column gap-3 h-100 message-item">
+<div class="chat-wrapper d-flex flex-column gap-3 h-100 message-details">
     <div class="card shadow-sm message-card">
         <div class="card-header border-bottom p-3 d-flex justify-content-between align-items-center flex-wrap gap-3">
             <div class="d-flex align-items-center">

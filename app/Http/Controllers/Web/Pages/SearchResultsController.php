@@ -32,7 +32,7 @@ class SearchResultsController extends Controller {
      */
     public function index(Request $request){
         // Retrieve search results
-        $posts = $this->search();
+        $posts = $this->searchResults();
 
         return $request->ajax()
             ? view('Web.components.Pages.posts-search-results', compact('posts'))

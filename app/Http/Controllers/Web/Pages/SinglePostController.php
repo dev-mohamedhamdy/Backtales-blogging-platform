@@ -48,7 +48,7 @@ class SinglePostController extends Controller {
      * @return \Illuminate\View\View
      */
     public function index(Post $post){
-        $records = $this->indexRecords($post);
+        $records = $this->indexRecords($post, $this->user);
 
         return view('Web.Pages.post', $records);
     }
@@ -62,7 +62,7 @@ class SinglePostController extends Controller {
      * @return \Illuminate\Http\JsonResponse|\Illuminate\Http\Response|mixed
      */
     public function likePost(Request $request){
-        return $this->like($request);
+        return $this->like($request, $this->user);
     }
 
     /**
@@ -74,7 +74,7 @@ class SinglePostController extends Controller {
      * @return \Illuminate\Http\JsonResponse|\Illuminate\Http\Response|mixed
      */
     public function savePost(Request $request){
-        return $this->save($request);
+        return $this->save($request, $this->user);
     }
 
     /**
@@ -86,6 +86,6 @@ class SinglePostController extends Controller {
      * @return \Illuminate\Http\JsonResponse|\Illuminate\Http\Response|mixed
      */
     public function sharePost(Request $request){
-        return $this->share($request);
+        return $this->share($request, $this->user);
     }
 }

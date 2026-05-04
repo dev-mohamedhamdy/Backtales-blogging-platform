@@ -2,7 +2,7 @@
 
 namespace App\Providers;
 
-use App\Http\Controllers\Web\Components\NavBarNotificationsController;
+use App\Http\Controllers\Dashboard\Components\NavBarNotificationsController;
 use App\Models\Dashboard\Admins\Admin;
 use App\Models\Dashboard\Categories\Category;
 use App\Models\Dashboard\Posts\Tag;
@@ -50,11 +50,16 @@ class AppServiceProvider extends ServiceProvider
             return $admin->id == $post->admin_id;
         });
 
+        // Allow the action only if the user's email address has been verified.
+        Gate::define('user.verified', function (User $user) {
+            return $user->email_verified_at;
+        });
+
         View::composer('*', function ($view) {
             // Retrieve the global website settings.
             // These settings are shared across all views to provide
             // consistent access to site-wide configuration (e.g. logo, meta data).
-            $webSettings = WebSetting::first();
+            $webSettings = Cache::rememberForever('web_settings', function () { return WebSetting::first(); });
 
             // Make the website settings available to all views.
             $view->with('webSettings', $webSettings);
@@ -64,17 +69,17 @@ class AppServiceProvider extends ServiceProvider
         View::composer('web.components.footer', function ($view) {
             // Cache the top categories displayed in the footer to reduce database queries.
             // The cache is refreshed every hour to keep the data reasonably up to date.
-            $categories = Cache::remember('footer_top_categories', now()->addHours(1), function () {
+            $categories = Cache::remember('footer_top_categories', now()->addDay(), function () {
                 return Category::withCount('posts')
                     ->orderByDesc('posts_count')
-                    ->limit(4)
+                    ->limit(8)
                     ->get();
             });
 
             // Cache the most popular tags for the footer.
             // This improves performance by avoiding repeated aggregation queries
             // on every page load.
-            $tags = Cache::remember('footer_top_tags', now()->addHours(1), function () {
+            $tags = Cache::remember('footer_top_tags', now()->addDay(), function () {
                 return Tag::withCount('posts')
                     ->orderByDesc('posts_count')
                     ->limit(9)
@@ -85,11 +90,7 @@ class AppServiceProvider extends ServiceProvider
             $view->with(compact('categories', 'tags'));
         });
         
-        // Allow the action only if the user's email address has been verified.
-        Gate::define('user.verified', function (User $user) {
-            return $user->email_verified_at;
-        });
-
+        
         // Bind navbar notifications data to the dashboard header view.
         View::composer('Dashboard.components.header', function ($view) {
             $data = app(NavBarNotificationsController::class)->data();

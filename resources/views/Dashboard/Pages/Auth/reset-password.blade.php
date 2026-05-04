@@ -1,10 +1,12 @@
 @extends('Dashboard.layout')
+@section('title', 'Verify Reset Code | Dashboard')
+@section('description', 'Enter the security code sent to your email to verify your identity and proceed with resetting your password.')
 @section('main')
     <!-- **************** MAIN CONTENT START **************** -->
     <main>
 
         <!-- =======================
-        Inner intro START -->
+            Inner intro START -->
         <section>
             <div class="container">
                 <div class="row">
@@ -12,7 +14,8 @@
                         <div class="p-4 p-sm-5 bg-primary bg-opacity-10 rounded">
                             <h2>{{ __('auth.password-reset.title') }}</h2>
                             <!-- Form START -->
-                            <form class="mt-4 text-center" method="POST" action="{{ route('reset.password.verification.check') }}">
+                            <form class="mt-4 text-center" method="POST"
+                                action="{{ route('reset.password.verification.check') }}">
                                 @csrf
                                 <!-- OTP -->
                                 <div class="mb-4 mx-4">
@@ -33,7 +36,8 @@
                                         </div>
                                     @enderror
                                     @if ($errors->has('message'))
-                                        <div class="alert text-danger text-nowrap p-0 mt-2 ms_input_validate" role="alert">
+                                        <div class="alert text-danger text-nowrap p-0 mt-2 ms_input_validate"
+                                            role="alert">
                                             {{ $errors->first('message') }}
                                         </div>
                                     @endif
@@ -51,13 +55,8 @@
                                 <div class="col-12 text-center">
                                     <span id="resendWrapper" style="text-wrap: nowrap;">
                                         {{ __('auth.password-reset.not_received') }}
-                                        <button
-                                            type="button"
-                                            id="resendBtn"
-                                            class="btn btn-link mt-1 p-0"
-                                            disabled
-                                            style="pointer-events: none;"
-                                        >
+                                        <button type="button" id="resendBtn" class="btn btn-link mt-1 p-0" disabled
+                                            style="pointer-events: none;">
                                             <u>{{ __('dashboard/buttons.resend') }}</u>
                                         </button>
                                     </span>
@@ -76,7 +75,7 @@
             </div>
         </section>
         <!-- =======================
-        Inner intro END -->
+            Inner intro END -->
 
 
     </main>
@@ -86,7 +85,7 @@
 
 @section('scripts')
     <!-- =======================
-                JS libraries, plugins and custom scripts -->
+                    JS libraries, plugins and custom scripts -->
     <!-- Bootstrap JS -->
     <script src="{{ asset('assets/vendor/bootstrap/dist/js/bootstrap.bundle.min.js') }}"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>

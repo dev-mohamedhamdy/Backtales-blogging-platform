@@ -82,14 +82,13 @@ return [
         'logo_light_note' => 'يُسمح فقط بصيغ SVG وJPG وJPEG وPNG. الابعاد المطلوبه: 600×450 بكسل (4:3). قد يتم قص الشعارات العريضة. استخدم نصوصًا بالون فاتح لضمان التوافق مع الوضع الداكن.',
         'meta_description' => 'الوصف التعريفي (Meta Description)',
         'add_description' => 'اسم الشركة',
-        'meta_keywords' => 'الكلمات المفتاحية (Meta Keywords)',
-        'add_keywords' => 'إضافة كلمات مفتاحية',
-        'keywords_note' => 'يرجى فصل كل كلمة مفتاحية بفاصلة (،). لا تستخدم مسافات أو رموز أخرى كفواصل.',
         'footer_description' => 'وصف الفوتر',
         'facebook' => 'فيسبوك',
         'twitter' => 'تويتر',
         'linkedin' => 'لينكدإن',
         'youtube' => 'يوتيوب',
-        'footer_copyright' => 'الشركة المالكة'
+        'footer_copyright' => 'الشركة المالكة',
+        'website_favicon' => 'أيقونة الموقع (Favicon)',
+        'website_favicon_note' => 'الصيغ المدعومة: JPG، JPEG، SVG، و PNG فقط. المقاس الموصى به: 512×512 بكسل (نسبة عرض 1:1). التوافق مع الوضع الداكن: يفضل استخدام نصوص أو شعارات بيضاء لضمان الوضوح.'
     ]
 ];

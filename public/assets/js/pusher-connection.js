@@ -22,20 +22,90 @@ document.addEventListener('DOMContentLoaded', function () {
         var contact_channel = pusher.subscribe('private-contact-messages');
 
         // Handle incoming new contact messages
-        contact_channel.bind('contact.message.created', function() {  
+        contact_channel.bind('contact.message.created', function(data) {  
             let path = window.location.pathname.split('/');          
             
             // Refresh the notifications dropdown/body from the server
             $(".notifications-body").load("/"+path[1]+"/dashboard/post/add .notifications-body > *");
-            
-            // Ensure the notification indicator is visible
-            $('.notif-impty').removeClass('d-none');
-            
+                        
             // If the user is currently viewing the messages list page, refresh the list dynamically
             let messagesList = $('.messages-list');    
             if(messagesList.length !== 0){
-                let contact_inbox = $('meta[name="contact-inbox"]').attr('content');
-                messagesList.load(contact_inbox+" .messages-list > *");
+                if(data.status == 'create-message'){
+                    $('.no-messages-list').addClass('d-none');
+                    if(Number($("input[name='messages_count']").val()) < 50){                        
+                        let message = data.message;
+                        let contact_inbox = $('meta[name="contact_inbox"]').attr('content');
+                        let messageHtml = `
+                            <li class="p-3 border-bottom bg-body-tertiary message-item">
+                                <a href="${contact_inbox+'/'+message.id}" 
+                                class="d-flex btn justify-content-between align-items-center send-data message-btn"
+                                x-message-id="${message.id}" 
+                                x-message-status="${message.status}">
+    
+                                    <div class="d-flex align-items-center">
+                                        <img src="/assets/images/avatar/default/default-avatar.png" class="rounded-circle me-3 shadow-sm" width="40" height="40">
+                                        
+                                        <div>
+                                            <p class="fw-bold mb-0">${message.name}</p>
+                                            <p class="small mb-0 ${message.status === 'replied' ? 'text-muted' : ''}">
+                                                ${message.subject}
+                                            </p>
+                                        </div>
+                                    </div>
+    
+                                    <div class="text-end">
+                                        <p class="small mb-1 ${message.status === 'replied' ? 'text-muted' : ''}">
+                                            1 seconds ago
+                                        </p>
+    
+                                        <span class="badge bg-success ${message.status !== 'new' ? 'd-none' : ''}">
+                                            new
+                                        </span>
+    
+                                        <span class="badge bg-dark ${message.status !== 'replied' ? 'd-none' : ''}">
+                                            replied
+                                        </span>
+                                    </div>
+                                </a>
+                            </li>`;
+                        let lastMessage = $('.messages-ul .message-item:last');
+                        if (lastMessage.length > 0) {
+                            lastMessage.after(messageHtml);
+                        } else {
+                            $('.messages-ul').append(messageHtml);
+                        }
+                    }else{                        
+                        $('.list-loader').removeClass('d-none')
+                    }
+                }
+                let messageItem = $(`.message-btn[x-message-id="${data.id}"]`);  
+                if(data.status == 'read'){
+                    let contact_inbox = $('meta[name="contact-inbox"]').attr('content');
+                    messageItem.find('.badge.bg-success').addClass('d-none');
+                    messageItem.attr('x-message-status', 'read');
+                }           
+                if(data.status == 'replied'){
+                    messageItem.find('.badge.bg-success').removeClass('d-none').addClass('bg-dark').removeClass('bg-success').text('replied');
+                    messageItem.attr('x-message-status', 'replied');
+                    $('.delete_all_container').removeClass('d-none');
+                }           
+                if(data.status == 'delete-all'){
+                    $('.messages-ul li a[x-message-status="replied"]').closest('li').remove();
+                    $('.delete_all_container').addClass('d-none');
+                    if($('.messages-ul li').length == 1){
+                        $('.no-messages-list').removeClass('d-none');
+                    }  
+                }           
+                if(data.status == 'signle-delete' || data.status == 'delete-and-ban'){
+                    messageItem.closest('li').remove();
+                    if($('.messages-ul li a[x-message-status="replied"]').length == 0){
+                        $('.delete_all_container').addClass('d-none');
+                    }
+                    if($('.messages-ul li').length == 1){
+                        $('.no-messages-list').removeClass('d-none');
+                    }                                        
+                }           
             }
         });
 
@@ -48,7 +118,11 @@ document.addEventListener('DOMContentLoaded', function () {
         // Listen for report-related events (Add/Delete)
         report_channel.bind('report.channel', function(data) { 
             let current_user_id = $('meta[name="user_id"]').attr('content');
-
+            let path = window.location.pathname.split('/');          
+            
+            // Refresh the notifications dropdown/body from the server
+            $(".notifications-body").load("/"+path[1]+"/dashboard/post/add .notifications-body > *");
+            
             /**
              * Only update UI if:
              * 1. The action was performed by a different user (to avoid duplicate UI updates).
@@ -65,13 +139,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 // Update UI visibility and styling based on whether there are active reports
                 if (newCount > 0) {
-                    $('.reports-count-nav, .notif-badge').removeClass('d-none');
                     $('.no-reports-board').addClass('d-none');
                     $('.reports-count-container')
                         .removeClass('bg-success-subtle text-success')
                         .addClass('bg-danger-subtle text-danger');
                 } else {
-                    $('.reports-count-nav, .notif-badge').addClass('d-none');
                     $('.no-reports-board').removeClass('d-none');
                     $('.reports-count-container')
                         .addClass('bg-success-subtle text-success')

@@ -67,7 +67,7 @@ trait UpdateAdminTrait {
             'f_name' => $request->f_name,
             'l_name' => $request->l_name,
         ]) &&
-        Admin::find($id)?->profile()?->update([
+        Admin::find($id)?->profile?->update([
             'gender' => config('admins.gender.' . $request->gender),
             'show_in_team' => $request->boolean('show_in_team'),
         ]);
@@ -105,7 +105,7 @@ trait UpdateAdminTrait {
                 'role' => config('admins.role.' . $oldRequest->role),
                 'email_verified_at' => $oldRequest->email != $admin->email ? null : $admin->email_verified_at,
             ]) &&
-            $admin?->profile()?->update([
+            $admin?->profile?->update([
                 'gender' => config('admins.gender.' . $oldRequest?->gender),
                 'show_in_team' => property_exists($oldRequest, 'show_in_team'),
             ]);

@@ -44,7 +44,7 @@ trait SearchResultsTrait {
      *
      * @return \Illuminate\Contracts\Pagination\LengthAwarePaginator
      */
-    public function search(){
+    public function searchResults(){
         // Normalize the incoming search query.
         $q = strtolower(trim((string) request('q')));
         $baseQuery = Post::query();
@@ -100,62 +100,64 @@ trait SearchResultsTrait {
         // load minimal related data, and paginate the final result set.
         $posts = Post::fromSub($baseQuery, 'searched_posts')
             ->where('score', '>', 0)
+            ->select('id','title','post_slug','image','category_id','admin_id','created_at')
             ->with([
                 'category:id,name',
                 'admin:id,f_name',
+                'admin.profile:id,avatar,gender,admin_id'
             ])
             ->orderByDesc('score')
             ->paginate(20)
             ->withQueryString();
-
         return $posts;
     }
 
     /**
-     * Retrieve a compact list of matching posts for live-search suggestions.
+     * Retrieve a lightweight set of posts for live search suggestions.
      *
-     * Live search behavior:
-     * - Uses the request-provided search term
-     * - Normalizes the term using multibyte lowercase conversion
-     * - Returns no results when the keyword is empty or shorter than 2 characters
-     * - Searches only within post titles (English and Arabic)
-     * - Joins the post views table to rank suggestions by popularity
-     * - Limits the result set to 5 items for fast UI rendering
+     * Behavior:
+     * - Accepts a raw search query from the request.
+     * - Normalizes input using multibyte lowercase handling.
+     * - Ignores queries shorter than 2 characters to reduce unnecessary load.
+     * - Performs case-insensitive search on localized JSON fields (title, description).
+     * - Ranks results by popularity using aggregated views count.
+     * - Limits results to 5 records for optimal frontend performance.
      *
-     * Returned payload:
-     * - posts : matching post collection
-     * - q     : original raw search term
+     * Response:
+     * - posts : collection of matched posts (id, title, slug, views_count)
+     * - q     : original search query (unmodified)
      *
      * @param  mixed  $request
      * @return array<string, mixed>
      */
-    public function liveSearch($request){
-        // Normalize the search term in a multibyte-safe way.
+    public function liveSearch($request) {
+
+        // Normalize input: trim spaces + convert to lowercase (multibyte-safe)
         $q = trim(mb_strtolower((string) $request->q));
 
-        // Skip live search for empty or too-short input values.
-        if ($q === '' || mb_strlen($q) < 2) {
-            return [];
+        // Prevent execution for very short queries (performance optimization)
+        if (mb_strlen($q) < 2) {
+            return ['posts' => [], 'q' => $request->q];
         }
 
-        // Build the wildcard pattern used in title matching.
+        // Prepare LIKE pattern for partial matching
         $like = "%{$q}%";
 
-        // Fetch the most relevant title matches and rank them by recorded views.
+        // Build query for matching posts
         $posts = Post::query()
-            ->select('posts.id', 'posts.title', 'posts.post_slug')
-            ->selectRaw('MAX(COALESCE(post_views.count, 0)) as views_count')
-            ->leftJoin('post_views', 'post_views.post_id', '=', 'posts.id')
+            ->select('id', 'title', 'post_slug')
+            ->withSum('views as views_count', 'count') 
             ->where(function ($query) use ($like) {
-                $query
-                    ->whereRaw("LOWER(JSON_UNQUOTE(JSON_EXTRACT(posts.title, '$.en'))) LIKE ?", [$like])
-                    ->orWhereRaw("LOWER(JSON_UNQUOTE(JSON_EXTRACT(posts.title, '$.ar'))) LIKE ?", [$like]);
+                $query->whereRaw("LOWER(title->> '$.en') LIKE ?", [$like])
+                    ->orWhereRaw("LOWER(title->> '$.ar') LIKE ?", [$like])
+                    ->orWhereRaw("LOWER(description->> '$.en') LIKE ?", [$like])
+                    ->orWhereRaw("LOWER(description->> '$.ar') LIKE ?", [$like]);
             })
-            ->groupBy('posts.id', 'posts.title', 'posts.post_slug')
             ->orderByDesc('views_count')
             ->limit(5)
             ->get();
 
+        // Return structured response
         return [
             'posts' => $posts,
             'q' => $request->q,

@@ -2,8 +2,9 @@
 
 namespace App\Models\Dashboard\Settings;
 
-use Spatie\Translatable\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
+use Spatie\Translatable\HasTranslations;
 
 /**
  * Model representing the "Contact" settings for the website.
@@ -39,4 +40,21 @@ class ContactSetting extends Model {
      * @var bool
      */
     public $timestamps = false; // Disable timestamps
+
+    /**
+     * The "booted" method of the model.
+     *
+     * Clears the cached contact settings whenever the model is saved
+     * to ensure updated configuration is reflected immediately.
+     *
+     * @return void
+     */
+    protected static function booted()
+    {
+        static::saved(function () {
+
+            // Invalidate cached contact settings
+            Cache::forget('contact_settings');
+        });
+    }
 }

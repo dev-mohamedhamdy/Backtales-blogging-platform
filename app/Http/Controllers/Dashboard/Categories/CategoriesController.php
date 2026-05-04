@@ -12,15 +12,17 @@ use App\Traits\Dashboard\Categories\UpdateCategoryTrait; // Trait for updating c
 use App\Traits\Dashboard\Categories\DestroyCategoryTrait; // Trait for deleting categories
 use App\Http\Requests\Dashboard\Categories\UpdateCategoryRequest; // Form request to validate update
 use App\Http\Requests\Dashboard\Categories\CreateCategoryRequest; // Form request to validate creation
+use App\Traits\Dashboard\Categories\CategoriesTrait;
 
 class CategoriesController extends Controller
 {
     // Using traits to handle create, update, and delete functionality
-    use CreateCategoryTrait, UpdateCategoryTrait, DestroyCategoryTrait;
+    use CreateCategoryTrait, UpdateCategoryTrait, DestroyCategoryTrait, CategoriesTrait;
 
     // Display a list of categories, placing the 'other' category at the end
     public function index(){
-        $categories = Category::orderByRaw("CASE WHEN name = 'other' THEN 1 ELSE 0 END")->get();
+        $categories = $this->indexRecord();
+        // dd($categories);
         return view('Dashboard.Pages.Categories.categories-list', compact('categories'));
     }
 
@@ -77,7 +79,7 @@ class CategoriesController extends Controller
     
     // Handle showing a single category page with its posts
     public function category(Category $category) {
-        $posts = $category->posts()->latest()->paginate(10)->onEachSide(0);
-        return view('Dashboard.Pages.Categories.single-category', compact('category', 'posts'));
+        $records = $this->categoryPosts($category);
+        return view('Dashboard.Pages.Categories.single-category', $records);
     }
 }

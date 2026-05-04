@@ -28,12 +28,6 @@ class Like extends Model {
      */
     protected $guarded = [];
 
-    /**
-     * Indicates if the model should be timestamped.
-     *
-     * @var bool
-     */
-    public $timestamps = false;
 
     /**
      * Get the user who liked the post.

@@ -223,5 +223,13 @@ Route::group(['middleware' => 'auth:admin'], function () {
     Route::post('signout', [SignOutController::class, "signOut"])->name("signout"); 
 });
 
+// Helpe page
+Route::view('help','Dashboard.Pages.Main.help')->name('dashboard.help');
+
+// Terms & Conditions page
+Route::view('terms','Dashboard.Pages.Main.terms')->name('dashboard.terms');
+
+// Privacy page
+Route::view('privacy','Dashboard.Pages.Main.privacy')->name('dashboard.privacy');
 // ===================== Routes for Guest Admins ===================== //
 require __DIR__ . '/admin-auth.php';

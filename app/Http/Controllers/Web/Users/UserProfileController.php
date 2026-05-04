@@ -39,6 +39,6 @@ class UserProfileController extends Controller {
 
         return $request->ajax()
             ? view('Web.components.Pages.user-interaction-posts', $records)->render()
-            : view('Web.Pages.user-profile', ['user' => $user, ...$records]);
+            : view('Web.Pages.user-profile', $records);
     }
 }

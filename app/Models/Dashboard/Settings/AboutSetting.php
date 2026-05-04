@@ -3,6 +3,7 @@
 namespace App\Models\Dashboard\Settings;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 use Spatie\Translatable\HasTranslations;
 
 /**
@@ -39,4 +40,19 @@ class AboutSetting extends Model {
      * @var bool
      */
     public $timestamps = false; // Disable timestamps
+
+    /**
+     * The "booted" method of the model.
+     *
+     * Clears the cached "about" page settings on save to ensure fresh content.
+     *
+     * @return void
+     */
+    protected static function booted()
+    {
+        static::saved(function () {
+            // Invalidate cached about page settings
+            Cache::forget('about_settings');
+        });
+    }
 }

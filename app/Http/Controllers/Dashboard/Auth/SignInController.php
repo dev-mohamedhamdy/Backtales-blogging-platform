@@ -25,7 +25,7 @@ class SignInController extends Controller
      * @return \Illuminate\Http\RedirectResponse
      */
     function signInCheck(SignInRequest $request){
-        Auth::guard('admin')->attempt(
+        $logged = Auth::guard('admin')->attempt(
             $request->except('_token','remember_me'),
             $request->boolean('remember_me')
         );
@@ -34,7 +34,7 @@ class SignInController extends Controller
         $admin = Admin::where('email', $request->email)->first();
 
         // Check if the admin has enabled login alert notifications
-        if ($admin->setting->login_alert) {
+        if ($logged && $admin->setting->login_alert) {
             // Dispatch a queued email job to send a login notification
             // The email will be sent after a 10-second delay
             SendEmailJob::dispatch($admin, new LoginNotification($admin))->delay(now()->addSeconds(10));

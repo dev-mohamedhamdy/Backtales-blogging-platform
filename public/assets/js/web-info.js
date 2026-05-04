@@ -31,6 +31,12 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById('image-input-light'),
     document.getElementById('preview-img-light')
   );
+
+  viewImage(
+    document.getElementById('trigger-favicon'),
+    document.getElementById('input-favicon'),
+    document.getElementById('image-favicon')
+  );
 });
 
 // checkbox social media

@@ -4,6 +4,9 @@ namespace App\Http\Controllers\Web\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Web\Auth\SignInRequest;
+use App\Jobs\Auth\SendEmailJob;
+use App\Models\Web\Users\User;
+use App\Notifications\Web\User\LoginNotification;
 use Illuminate\Support\Facades\Auth;
 
 class SignInController extends Controller {
@@ -28,11 +31,15 @@ class SignInController extends Controller {
      */
     public function signinRecord(SignInRequest $request) {
         // Attempt to authenticate the user with the provided credentials.
-        Auth::attempt(
+        $logged = Auth::attempt(
             $request->except('_token', 'remember_me'),
             $request->boolean('remember_me')
         );
 
+        $user = User::where('email', $request->email)->first();
+        if($logged && $user->setting->email_login_notification){
+            SendEmailJob::dispatch($user, new LoginNotification($user))->delay(now()->addSeconds(10));
+        }
         // Redirect to the home page after the login attempt.
         // (In production, you may want to handle failed attempts with an error message.)
         return redirect()->route('home');

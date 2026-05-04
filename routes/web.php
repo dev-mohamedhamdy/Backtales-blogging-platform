@@ -71,6 +71,9 @@ Route::get('search', [SearchResultsController::class, 'index'])->name('search.pa
 // Live search
 Route::post('live-search', [SearchResultsController::class, 'liveSearchBar'])->name('live.search');
 
+// Helpe page
+Route::view('help','Web.Pages.help')->name('web.help');
+
 // Routes accessible only to authenticated web users.
 Route::group(['middleware' => 'auth:web'], function () {
 

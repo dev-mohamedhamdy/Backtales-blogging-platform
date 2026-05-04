@@ -21,43 +21,74 @@ class AdminProfileController extends Controller {
 
     // Show the admin profile page
     public function index(Request $request){
-        $admin = $this->admin;
-        $posts = $this->admin->posts()->latest()->paginate(9)->onEachSide(0);
+        $records = $this->indexRecords($this->admin);
         return $request->ajax()
             ? [
-                'body' => view('Dashboard/components/Pages/posts-profile', compact('posts'))->render(),
-                'isLastPage' => !$posts->hasMorePages(),
+                'body' => view('Dashboard/components/Pages/posts-profile', $records)->render(),
+                'isLastPage' => !$records['posts']->hasMorePages(),
             ]
-            : view('Dashboard.Pages.Admins.admin-profile', compact('admin', 'posts'));
+            : view('Dashboard.Pages.Admins.admin-profile', $records);
     }
 
     // Show the admin profile settings page
     public function profileSettings() {
-        $admin = $this->admin;
+        $admin = $this->admin->load(['profile', 'setting']);
         return view('Dashboard.Pages.Admins.admin-profile-settings', compact('admin'));
     }
 
-    // Handle profile settings updates based on the request type
+    /**
+     * Handle admin profile/settings updates based on the provided "type".
+     *
+     * Supported types:
+     * - profile                        : Update basic profile information
+     * - presonal_info                  : Update extended personal information
+     * - social_links                   : Update social media links
+     * - update_password                : Update account password
+     * - notification_and_setting_taps  : Update dynamic settings (JSON-based flags)
+     *
+     * Notes:
+     * - Uses match expression for clear routing of operations.
+     * - Wraps execution in try/catch to standardize error responses.
+     *
+     * @param  \App\Http\Requests\AdminSettingsRequest  $request
+     * @return \Illuminate\Http\JsonResponse|mixed
+     */
     public function profileSettingsUpdate(AdminSettingsRequest $request){
-        if($request->type == 'profile'){
-            return $this->updateProfile($request);
+        try {
+            return match ($request->type) {
+                'profile'                       => $this->updateProfile($request, $this->admin),
+                'presonal_info'                 => $this->updatePresonalInfo($request, $this->admin),
+                'social_links'                  => $this->updateSocialLinks($request, $this->admin),
+                'update_password'               => $this->updatePassword($request, $this->admin),
+                'notification_and_setting_taps' => $this->updateDynamicSettings($request),
+                default                         => throw new \Exception('Invalid request type'),
+            };
+        } catch (\Exception $e) {
+            return response()->json(['status' => false, 'message' => $e->getMessage()], 400);
         }
+    }
 
-        if($request->type == 'presonal_info'){
-            return $this->updatePresonalInfo($request);
-        }
+    /**
+     * Update dynamic admin settings stored in a related settings model.
+     *
+     * Workflow:
+     * - Decode JSON value from request.
+     * - Update the corresponding setting key dynamically.
+     * - Return success status as JSON response.
+     *
+     * @param  mixed  $request
+     * @return \Illuminate\Http\JsonResponse
+     */
+    private function updateDynamicSettings($request){
+        $value = json_decode($request->value, true);
 
-        if($request->type == 'social_links'){
-            return $this->updateSocialLinks($request);
-        }
+        $updated = $this->admin->setting()->update([
+            $request->name => $value
+        ]);
 
-        if($request->type == 'update_password'){
-            return $this->updatePassword($request);
-        }
-
-        if($request->type == 'notification_and_setting_taps'){
-            // Update admin notification and settings preferences
-            $this->admin->setting()->update([$request->name => json_decode($request->value)]);
-        }
+        return response()->json([
+            'status'  => (bool) $updated,
+            'message' => __('Settings updated successfully')
+        ]);
     }
 }

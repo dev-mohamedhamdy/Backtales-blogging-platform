@@ -21,19 +21,26 @@ Footer START -->
 			<!-- Footer Widget -->
 			<div class="col-md-6 col-lg-3 mb-4">
 				<h5 class="mb-4">Navigation</h5>
+				@php
+					$half = ceil($categories->count() / 2);
+				@endphp
+
 				<div class="row">
 					<div class="col-6">
-						<ul class="nav flex-column" style="text-wrap: nowrap;">
-							<li class="nav-item"><a class="nav-link" href="#">All Articles</a></li> <!-- all -->
-							 <li class="nav-item"><a class="nav-link pt-0" href="#" style="text-wrap: nowrap;">Popular Articles</a></li> <!-- views -->
-							<li class="nav-item"><a class="nav-link" href="#">Recent Posts</a></li><!-- liks -->
-							<li class="nav-item"><a class="nav-link" href="#">Most Read</a></li><!-- read -->
-						</ul>
-					</div>
- 					<div class="col-6">
 						<ul class="nav flex-column">
 							@foreach ($categories as $category)
-							<li class="nav-item"><a class="nav-link" href="#">{{ $category->name }}</a></li>
+								@if ($loop->index == $half)
+									</ul>
+								</div>
+								<div class="col-6">
+									<ul class="nav flex-column">
+								@endif
+
+								<li class="nav-item">
+									<a class="nav-link" href="{{ route('categories.page', $category) }}">
+										{{ $category->name }}
+									</a>
+								</li>
 							@endforeach
 						</ul>
 					</div>

@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Storage;
  * - Email (with password confirmation and email re-verification)
  *
  * Expected context:
- * - The consuming class must expose the authenticated user via $this->user.
+ * - The consuming class must expose the authenticated user via $user.
  * - Requests should be validated using a dedicated FormRequest.
  * - Responses are JSON to support AJAX-based forms.
  */
@@ -40,13 +40,13 @@ trait UserProfileTrait {
      * @param  mixed  $request
      * @return \Illuminate\Http\JsonResponse
      */
-    public function updateProfile($request){
+    public function updateProfile($request, $user){
         // Preserve current avatar as a default
-        $imageName = $this->user->profile->avatar;
+        $imageName = $user->profile->avatar;
 
         // Handle avatar upload (replace existing image)
         if ($request->hasFile('avatar')) {
-            $oldPath = 'Web/assets/images/avatar/' . $this->user->profile->avatar;
+            $oldPath = 'Web/assets/images/avatar/' . $user->profile->avatar;
 
             // Delete old avatar file if it exists
             if (Storage::disk('public')->exists($oldPath)) {
@@ -59,10 +59,10 @@ trait UserProfileTrait {
         }
 
         // Update main user info and related profile info in a single operation
-        $updateUserInfo = $this->user->update([
+        $updateUserInfo = $user->update([
             'f_name' => $request->f_name,
             'l_name' => $request->l_name,
-        ]) && $this->user->profile()->update([
+        ]) && $user->profile()->update([
             'avatar'        => json_decode($request->has_delete_avatar) ? null : $imageName,
             'personal_info' => $request->personal_info,
             'gender'        => $request->gender == 1 ? 'male' : 'female',
@@ -87,8 +87,8 @@ trait UserProfileTrait {
      * @param  mixed  $request
      * @return \Illuminate\Http\JsonResponse
      */
-    public function updatePresonalInfo($request){
-        $updateAdminPersonalInfo = $this->user->profile()->update([
+    public function updatePersonalInfo($request, $user){
+        $updateAdminPersonalInfo = $user->profile()->update([
             'address' => $request->address,
             'state'   => $request->state,
         ]);
@@ -112,8 +112,8 @@ trait UserProfileTrait {
      * @param  mixed  $request
      * @return \Illuminate\Http\JsonResponse
      */
-    public function updateSocialLinks($request){
-        $updateAdminSocialLinks = $this->user->profile()->update([
+    public function updateSocialLinks($request, $user){
+        $updateAdminSocialLinks = $user->profile()->update([
             'facebook_url' => $request->facebook_url,
             'linkedin_url' => $request->linkedin_url,
             'twitter_url'  => $request->twitter_url,
@@ -145,10 +145,10 @@ trait UserProfileTrait {
      * @param  mixed  $request
      * @return \Illuminate\Http\JsonResponse
      */
-    public function updatePassword($request){
+    public function updatePassword($request, $user){
         // Allow social users (no existing password) to set a password directly
-        if ($request->boolean('password_is_null') && $this->user->social_id != null) {
-            $this->user->update([
+        if ($request->boolean('password_is_null') && $user->social_id != null) {
+            $user->update([
                 'password' => Hash::make($request->password),
             ]);
 
@@ -160,8 +160,8 @@ trait UserProfileTrait {
         }
 
         // Verify current password before updating
-        if (Hash::check($request->current_password, $this->user->password)) {
-            $this->user->update([
+        if (Hash::check($request->current_password, $user->password)) {
+            $user->update([
                 'password' => Hash::make($request->password),
             ]);
 
@@ -189,9 +189,9 @@ trait UserProfileTrait {
      * @param  mixed  $request
      * @return \Illuminate\Http\JsonResponse
      */
-    public function updateEmail($request){
-        if (Hash::check($request->your_password, $this->user->password)) {
-            $this->user->update([
+    public function updateEmail($request, $user){
+        if (Hash::check($request->your_password, $user->password)) {
+            $user->update([
                 'email'             => $request->new_email,
                 'email_verified_at' => null,
             ]);

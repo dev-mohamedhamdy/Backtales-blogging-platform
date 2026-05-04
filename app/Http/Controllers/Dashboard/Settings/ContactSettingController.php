@@ -3,11 +3,12 @@
 namespace App\Http\Controllers\Dashboard\Settings;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Gate;
+use App\Http\Requests\Dashboard\Settings\ContactSettingRequest;
 use App\Models\Dashboard\Settings\ContactSetting;
 use App\Traits\Dashboard\Settings\ContactSettingTrait;
-use App\Http\Requests\Dashboard\Settings\ContactSettingRequest;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Gate;
 
 /**
  * Controller responsible for handling Contact settings in the Dashboard.
@@ -30,7 +31,7 @@ class ContactSettingController extends Controller {
         if(! Gate::forUser(Auth::guard('admin')->user())->allows('owner.access')){
             return abort(403);
         }
-        $contactSetting = ContactSetting::first(); // Fetch the first (and likely only) contact setting record
+        $contactSetting = Cache::remember('contact_settings', now()->addDay(), function(){ return ContactSetting::first(); }); // Fetch the first (and likely only) contact setting record
         return view('Dashboard.Pages.Settings.contact-setting', compact('contactSetting'));
     }
 

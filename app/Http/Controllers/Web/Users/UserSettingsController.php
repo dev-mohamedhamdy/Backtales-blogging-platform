@@ -7,6 +7,7 @@ use App\Http\Requests\Web\Users\UserSettingsRequest;
 use App\Models\Web\Pages\EmailSubscriber;
 use App\Models\Web\Users\User;
 use App\Traits\Web\Users\UserProfileTrait;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 /**
@@ -59,50 +60,61 @@ class UserSettingsController extends Controller {
      * Handle user settings updates based on the provided "type".
      *
      * Supported types:
-     * - profile          : Update basic profile information
-     * - presonal_info    : Update personal information (typo kept for compatibility)
-     * - social_links     : Update social links
-     * - update_password  : Update account password
-     * - change_email     : Update email and reset verification state
-     * - privacy_settings : Update privacy flags stored in the settings relation
+     * - profile           : Update basic profile information
+     * - personal_info     : Update extended personal details
+     * - social_links      : Update social media links
+     * - update_password   : Update account password
+     * - change_email      : Update email and reset verification state
+     * - privacy_settings  : Update boolean flags in user settings
      *
-     * The corresponding update logic (except privacy settings) is delegated to
-     * {@see UserProfileTrait} methods.
+     * Notes:
+     * - Most operations are delegated to UserProfileTrait methods.
+     * - Privacy settings are handled internally via a config-driven mapping.
+     * - Returns a JSON response for invalid or unsupported types.
      *
      * @param  \App\Http\Requests\Web\Users\UserSettingsRequest  $request
      * @return \Illuminate\Http\JsonResponse|\Illuminate\Http\Response|mixed|null
      */
     public function SettingUpdate(UserSettingsRequest $request){
-        if ($request->type === 'profile') {
-            return $this->updateProfile($request);
+        // Get authenticated user instance
+        $user = $this->user;
+
+        // Route request to the appropriate handler based on type
+        return match ($request->type) {
+            'profile'           => $this->updateProfile($request, $user),
+            'personal_info'     => $this->updatePersonalInfo($request, $user),
+            'social_links'      => $this->updateSocialLinks($request, $user),
+            'update_password'   => $this->updatePassword($request, $user),
+            'change_email'      => $this->updateEmail($request, $user),
+            'privacy_settings'  => $this->handlePrivacyUpdate($request),
+            default             => response()->json(null, 400),
+        };
+    }
+
+    /**
+     * Handle updates to user privacy settings.
+     *
+     * Workflow:
+     * - Resolve the corresponding database column via config mapping.
+     * - Validate that the config key exists.
+     * - Persist the boolean value into the user's settings relation.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\JsonResponse|null
+     */
+    protected function handlePrivacyUpdate(Request $request){
+
+        // Resolve setting key from configuration (prevents direct column manipulation)
+        $configKey = config("user-settings.{$request->id}");
+
+        // Validate config key existence
+        if (!$configKey) {
+            return response()->json(null, 422);
         }
 
-        if ($request->type === 'presonal_info') {
-            return $this->updatePresonalInfo($request);
-        }
-
-        if ($request->type === 'social_links') {
-            return $this->updateSocialLinks($request);
-        }
-
-        if ($request->type === 'update_password') {
-            return $this->updatePassword($request);
-        }
-
-        if ($request->type === 'change_email') {
-            return $this->updateEmail($request);
-        }
-
-        if ($request->type === 'privacy_settings') {
-            // Update a single privacy setting key resolved from configuration.
-            // The value is expected to be JSON-encoded (e.g., true/false).
-            $this->user->setting()->update([
-                config("user-settings.$request->id") => json_decode($request->value),
-            ]);
-
-            return null;
-        }
-
-        return null;
+        // Update user settings (value expected as JSON-encoded boolean)
+        $this->user->setting()->update([
+            $configKey => json_decode($request->value),
+        ]);
     }
 }

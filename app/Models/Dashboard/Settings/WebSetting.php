@@ -3,6 +3,7 @@
 namespace App\Models\Dashboard\Settings;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 
 /**
  * Model representing the "Web" settings for the website.
@@ -26,4 +27,20 @@ class WebSetting extends Model {
      * @var bool
      */
     public $timestamps = false; // Disable timestamps
+
+    /**
+     * The "booted" method of the model.
+     *
+     * Clears the cached web settings whenever the model is saved
+     * to ensure updated configuration is immediately reflected.
+     *
+     * @return void
+     */
+    protected static function booted()
+    {
+        static::saved(function () {
+            // Invalidate cached web settings
+            Cache::forget('web_settings');
+        });
+    }
 }

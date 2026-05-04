@@ -57,11 +57,13 @@ $(document).ready(function () {
                 data: {
                     _token,
                     messageId,
-                    status:'read'
+                    status: 'read'
                 },
                 success: function (response) {
-                    if(response.status){
-                        $('.messages-list').load(window.location.href+" .messages-list > *");
+                    if(response.status) {
+                        let messageItem = $(`.message-btn[x-message-id="${messageId}"]`);                        
+                        messageItem.find('.badge.bg-success').addClass('d-none');
+                        messageItem.attr('x-message-status', 'read');
                     }
                 },
                 error: function (xhr) {
@@ -71,6 +73,43 @@ $(document).ready(function () {
         }
     });
 
+        let page = 1;
+    let isLoading = false;
+    let hasMorePages = true;
+
+    // Load more    
+    if ($('.messages-ul li').length > 1) {        
+        const container = document.querySelector('#messages-container');
+        const sentinel = document.querySelector('#load-more-sentinel');
+        const inboxBaseUrl = window.location.origin + window.location.pathname;
+        const observer = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting && !isLoading && hasMorePages) {
+                isLoading = true;
+                
+                $.ajax({
+                    url: inboxBaseUrl,
+                    headers: { 'X-Inbox-Load': 'false' },
+                    type: 'GET',
+                    data: {
+                        page: ++page,
+                    },
+                    success: function(response){   
+                        isLoading = false;
+                        $('.main-content').append(response.body);
+                        if(!response.hasMorePage){
+                            $('.list-loader').addClass('d-none');
+                        };
+                        
+                    },
+                    error: function(xhr){
+                        console.log(xhr);
+                    }
+                })
+                
+            }
+        }, { threshold: 1.0 });
+        observer.observe(sentinel);
+    }
 
     $(document).on('click', '.btn-modal',function(){
         let actionType = $(this).attr('data-x-submit');
@@ -97,8 +136,12 @@ $(document).ready(function () {
                     if(response.status){
                         history.pushState({}, '', contact_inbox);
                         $('.message-empty-state').removeClass('d-none');
-                        $('.message-item').addClass('d-none');
-                        $('.messages-list').load(window.location.href+" .messages-list > *");
+                        $('.message-details').addClass('d-none');
+                        let messageItem = $(`.message-btn[x-message-id="${messageId}"]`);  
+                        messageItem.closest('li').remove();
+                        if($('.messages-ul li').length == 1){
+                            $('.no-messages-list').removeClass('d-none');
+                        }
                     }
                     if(response.status == false){
                         laravelNotify(response.type, response.title, response.message);
@@ -129,8 +172,15 @@ $(document).ready(function () {
                     if(response.status){
                         history.pushState({}, '', contact_inbox);
                         $('.message-empty-state').removeClass('d-none');
-                        $('.message-item').addClass('d-none');
-                        $('.messages-list').load(window.location.href+" .messages-list > *");
+                        $('.message-details').addClass('d-none');
+                        let messageItem = $(`.message-btn[x-message-id="${messageId}"]`);  
+                        messageItem.closest('li').remove();
+                        if($('.messages-ul li a[x-message-status="replied"]').length == 0){
+                            $('.delete_all_container').addClass('d-none');
+                        }
+                        if($('.messages-ul li').length == 1){
+                            $('.no-messages-list').removeClass('d-none');
+                        }
                     }
                     if(response.status == false){
                         laravelNotify(response.type, response.title, response.message);
@@ -159,8 +209,12 @@ $(document).ready(function () {
                     if(response.status){
                         history.pushState({}, '', contact_inbox);
                         $('.message-empty-state').removeClass('d-none');
-                        $('.message-item').addClass('d-none');
-                        $('.messages-list').load(window.location.href+" .messages-list > *");
+                        $('.message-details').addClass('d-none');
+                        $('.messages-ul li a[x-message-status="replied"]').closest('li').remove();
+                        $('.delete_all_container').addClass('d-none');
+                        if($('.messages-ul li').length == 1){
+                            $('.no-messages-list').removeClass('d-none');
+                        }  
                     }
                 },
                 error: function(xhr){
@@ -233,7 +287,10 @@ $(document).ready(function () {
             },
             success: function(response){
                 if(response.status){
-                    $('.messages-list').load(window.location.href+" .messages-list > *");
+                let messageItem = $(`.message-btn[x-message-id="${messageId}"]`);                                            
+                messageItem.find('.badge.bg-success').removeClass('d-none').addClass('bg-dark').removeClass('bg-success').text('replied');
+                messageItem.attr('x-message-status', 'replied');
+                $('.delete_all_container').removeClass('d-none');
                 }
             },
             error: function(xhr){

@@ -93,6 +93,7 @@ class PostController extends Controller
      * Display a single post page.
      */
     public function post(Post $post) {
-        return view('Dashboard.Pages.Posts.Post-single', compact('post'));
+        $records = $this->postRecords($post);
+        return view('Dashboard.Pages.Posts.Post-single', $records);
     }
 }

@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Gate;
 use App\Models\Dashboard\Settings\WebSetting;
 use App\Traits\Dashboard\Settings\WebSettingTrait;
 use App\Http\Requests\Dashboard\Settings\WebSettingRequest;
+use Illuminate\Support\Facades\Cache;
 
 /**
  * Controller responsible for handling Website settings in the Dashboard.
@@ -30,7 +31,7 @@ class WebSettingController extends Controller {
         if(! Gate::forUser(Auth::guard('admin')->user())->allows('owner.access')){
             return abort(403);
         }
-        $webSetting = WebSetting::first(); // Fetch the first (main) website setting record
+        $webSetting = Cache::rememberForever('web_settings', function () { return WebSetting::first(); }); // Fetch the first (main) website setting record
         return view('Dashboard.Pages.Settings.web-setting', compact('webSetting'));
     }
 

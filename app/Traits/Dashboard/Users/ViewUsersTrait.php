@@ -70,7 +70,12 @@ trait ViewUsersTrait {
             });
         }
 
-        // Return paginated results: 5 users per page, no extra side links
-        return $query->paginate(5)->onEachSide(0);
+        // Retrieve users with an aggregated count of reports on their comments, paginated 5 per page
+        return $query->withCount(['comments as reports_count' => function ($q) {
+            $q->join('comment_reports', 'comments.id', '=', 'comment_reports.comment_id');
+        }])
+        ->with('profile:id,gender,avatar,user_id')
+        ->paginate(5)
+        ->onEachSide(0);
     }
 }

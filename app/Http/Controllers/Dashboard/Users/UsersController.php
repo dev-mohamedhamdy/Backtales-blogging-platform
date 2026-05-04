@@ -9,6 +9,7 @@ use App\Traits\Dashboard\Users\ViewUsersTrait;
 use App\Traits\Dashboard\Users\DestroyUserTrait;
 use App\Traits\Dashboard\Users\EmailSubscriberTrait;
 use App\Traits\Dashboard\Users\UpdateUserStatusTrait;
+use App\Traits\Web\Users\ManagesPostInteractionsTrait;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 
@@ -20,7 +21,7 @@ class UsersController extends Controller
      * - Deleting users
      * - Updating user status
      */
-    use DestroyUserTrait, UpdateUserStatusTrait, ViewUsersTrait, EmailSubscriberTrait;
+    use DestroyUserTrait, UpdateUserStatusTrait, ViewUsersTrait, EmailSubscriberTrait, ManagesPostInteractionsTrait;
 
     /**
      * Display the users list.
@@ -103,13 +104,14 @@ class UsersController extends Controller
      * @param  User  $user
      * @return \Illuminate\View\View
      */
-    public function user(User $user)
+    public function user(User $user, Request $request)
     {
-        // Check if the admin has permission to access using Gate
-        if (! Gate::forUser(Auth::guard('admin')->user())->allows('admin.access')) {
-            return abort(403);
-        }
-        return view('Dashboard.Pages.Users.user-detalis', compact('user'));
+        // Prepare user-related post interaction records
+        $records = $this->indexRecords($user);
+
+        return $request->ajax()
+            ? view('Web.components.Pages.user-interaction-posts', $records)->render()
+            : view('Dashboard.Pages.Users.user-detalis', $records);
     }
 
     /**

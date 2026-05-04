@@ -6,14 +6,18 @@ $(document).on('click', '.categories-list > a', function (e) {
     $(this).addClass('active-category');
 
     if(window.location.href !== targetUrl){
-        $('.page-loader').removeClass('d-none');
         $.ajax({
             url: targetUrl,
             type: 'GET',
+            beforeSend: function () {
+                $('.page-loader').removeClass('d-none');
+            },
+            complete: function () {
+                $('.page-loader').addClass('d-none');
+            },
             success: function(response){
                 history.pushState({}, '', targetUrl);                
                 $('.body').html(response);
-                $('.page-loader').addClass('d-none');
             },
             error: function(xhr){
                 console.log(xhr);                                                                                 
