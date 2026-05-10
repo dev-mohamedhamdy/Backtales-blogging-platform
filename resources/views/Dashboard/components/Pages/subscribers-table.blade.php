@@ -9,9 +9,9 @@
                 <!-- Short by filter -->
                 <form>
                     <select class="form-select z-index-9 bg-transparent" id="sort-select" aria-label=".form-select-sm">
-                    <option value="">Sort by</option>
-                    <option value="user" @selected(request()->get('sort') == 'user')>User</option>
-                    <option value="guest" @selected(request()->get('sort') == 'guest')>Guest</option>
+                    <option value="">{{ __('dashboard/users.email-subscribers.sort_by') }}</option>
+                    <option value="user" @selected(request()->get('sort') == 'user')>{{ __('dashboard/users.email-subscribers.user') }}</option>
+                    <option value="guest" @selected(request()->get('sort') == 'guest')>{{ __('dashboard/users.email-subscribers.guest') }}</option>
                     </select>
                 </form>
             </div>
@@ -29,10 +29,10 @@
                         <thead class="table-dark">
                             <tr>
                                 <th scope="col" class="border-0" ><p class="text-nowrap d-inline">#</p></th>
-                                <th scope="col" class="border-0" ><p class="text-nowrap d-inline">Email</p></th>
-                                <th scope="col" class="border-0" ><p class="text-nowrap d-inline">Join date</p></th>
-                                <th scope="col" class="border-0" ><p class="text-nowrap d-inline">Type</p></th>
-                                <th scope="col" class="border-0" ><p class="text-nowrap d-inline">Action</p></th>
+                                <th scope="col" class="border-0" ><p class="text-nowrap d-inline">{{ __('dashboard/users.email-subscribers.email') }}</p></th>
+                                <th scope="col" class="border-0" ><p class="text-nowrap d-inline">{{ __('dashboard/users.email-subscribers.join_date') }}</p></th>
+                                <th scope="col" class="border-0" ><p class="text-nowrap d-inline">{{ __('dashboard/users.email-subscribers.type') }}</p></th>
+                                <th scope="col" class="border-0" ><p class="text-nowrap d-inline">{{ __('dashboard/users.email-subscribers.action') }}</p></th>
                             </tr>
                         </thead>
 
@@ -53,7 +53,7 @@
                                         }}
                                     </td>
                                     <!-- Table data -->
-                                    <td>{{ ucfirst($subscriber->type) }}</td>
+                                    <td>{{ $subscriber->type == 'user' ? __('dashboard/users.email-subscribers.user') : __('dashboard/users.email-subscribers.guest') }}</td>
                                     <!-- Table data -->
                                     <td>
                                         <button 
@@ -62,13 +62,13 @@
                                             data-bs-target="#generalModal" 
                                             data-x-id="{{ $subscriber->email }}" 
                                             data-x-name="{{ $subscriber->email }}"
-                                            data-message-modal="Do you really want to delete "
-                                            data-header-modal="Delete Email"
+                                            data-message-modal="{{ __('dashboard/users.email-subscribers.modal_delete_msg') }}"
+                                            data-header-modal="{{ __('dashboard/users.email-subscribers.modal_delete_header') }}"
                                             data-btn-class-modal="btn-danger"
                                             data-btn-class-rem-modal="btn-success"
-                                            data-btn-content-modal="Delete" 
+                                            data-btn-content-modal="{{ __('dashboard/users.email-subscribers.modal_delete_btn') }}" 
                                             data-bs-placement="top" 
-                                            title="delete"
+                                            title="{{ __('dashboard/users.email-subscribers.delete_title') }}"
                                         ><i class="bi bi-trash"></i>
                                         </button>
                                     </td>
@@ -83,11 +83,11 @@
                             <i class="bi bi-inbox fs-1 text-muted mb-3"></i>
                             <!-- Title -->
                             <h5 class="fw-bold mb-1">
-                                No Subscribers Yet
+                                {{ __('dashboard/users.email-subscribers.no_subscribers_yet') }}
                             </h5>
                             <!-- Description -->
                             <p class="text-muted mb-0">
-                                When users subscribe, they will appear here.
+                                {{ __('dashboard/users.email-subscribers.no_subscribers_desc') }}
                             </p>
                         </div>
                     </div>

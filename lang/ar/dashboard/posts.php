@@ -72,7 +72,10 @@ return [
             'owner-title' => ' لمدونة Back Tales',
             'admin-writer-title' => ' في مدونة Back Tales',
             'request-title' => ' قيد المراجعة'
-        ]
+        ],
+        'comments'        => 'تعليقات',
+        'be_the_first'    => 'كن أول من يعلق على هذا المنشور',
+        'no_comments_yet' => 'لا توجد تعليقات حتى الآن. شاركنا رأيك وابدأ النقاش',
     ],
 
     'update-post' => [

@@ -24,54 +24,75 @@ return [
         'title' => 'تأكيد عنوان البريد الإلكتروني',
         'description' => 'لتفعيل هذا الحساب والاستمرار في استخدامه، يرجى إدخال رمز التحقق المكوّن من 6 أرقام الذي تم إرساله إلى <span class="fw-bold">:email</span>.',
         'not_received' => 'في حال لم تستلم الرمز!',
-        'expire_note' => 'يرجى العلم أن هذا الرمز صالح لمدة 30 دقيقة فقط.'
+        'expire_note' => 'يرجى العلم أن هذا الرمز صالح لمدة 30 دقيقة فقط.',
+        'submit_btn' => 'تأكيد'
     ],
 
     'reset-password-email-form' => [
-        'title' => 'يرجى إدخال عنوان بريدك الإلكتروني حتى نتمكن من مساعدتك في إعادة تعيين كلمة المرور الخاصة بك.',
+        'title' => 'يرجى إدخال عنوان بريدك الإلكتروني حتى نتمكن من مساعدتك.',
         'email_label' => 'البريد الإلكتروني',
-        'email_placeholder' => 'البريد الإلكتروني',
-        'email_hint' => 'لن نشارك بريدك الإلكتروني مع أي جهة أخرى.'
+        'email_placeholder' => 'ادخل بريدك الإلكتروني',
+        'email_hint' => 'لن نشارك بريدك الإلكتروني مع أي جهة أخرى.',
+        'submit_btn' => 'إرسال'
     ],
 
     'reset-password-form' => [
         'title' => 'إنشاء كلمة مرور جديدة',
         'password_label' => 'كلمة المرور الجديدة',
         'confirm_password_label' => 'تأكيد كلمة المرور الجديدة',
-        'password_placeholder' => '*********'
+        'password_placeholder'          => 'أدخل كلمة المرور',
+        'confirm_password_placeholder'  => 'تأكيد كلمة المرور',
+        'submit_btn' => 'تأكيد'
     ],
 
     'password-reset' => [
         'title' => 'إعادة تعيين كلمة المرور',
         'description' => 'للمتابعة، يرجى إدخال رمز التحقق المكوّن من 6 أرقام الذي تم إرساله إلى <span class="fw-bold">:email</span>.',
         'not_received' => 'لم يصلك الرمز؟',
-        'note' => 'يرجى ملاحظة أن رمز التحقق صالح لمدة 30 دقيقة فقط.'
+        'note' => 'يرجى ملاحظة أن رمز التحقق صالح لمدة 30 دقيقة فقط.',
+        'submit_btn' => 'تأكيد'
     ],
 
     'signin' => [
-        'title' => 'تسجيل الدخول إلى لوحة التحكم',
-        'email_label' => 'البريد الإلكتروني',
-        'email_placeholder' => 'البريد الإلكتروني',
-        'password_label' => 'كلمة المرور',
-        'password_placeholder' => '*********',
-        'remember_me' => 'تذكرني',
-        'no_account' => 'ليس لديك حساب؟ <a href=":url"><u>إنشاء حساب</u></a>'
+        'sign_in_title'        => 'تسجيل الدخول',
+        'sign_in_desc'         => 'قم بتسجيل الدخول إلى حسابك للوصول إلى لوحة التحكم، والإعدادات، وتجربتك المخصصة.',
+        'sign_in_heading'      => 'تسجيل الدخول إلى حسابك',
+        'email_address'        => 'البريد الإلكتروني',
+        'email_placeholder'    => 'البريد الإلكتروني',
+        'password'             => 'كلمة المرور',
+        'password_placeholder' => 'ادخل كلمه المرور',
+        'keep_signed_in'       => 'تذكرني',
+        'forgot_password'      => 'هل نسيت كلمة المرور؟',
+        'sign_in_btn'          => 'تسجيل الدخول',
+        'no_account'           => 'ليس لديك حساب؟',
+        'sign_up_link'         => 'إنشاء حساب',
+        'social_sign_in'       => 'سجل دخولك باستخدام شبكات التواصل الاجتماعي للوصول السريع',
+        'facebook_sign_in'     => 'المتابعة باستخدام فيسبوك',
+        'google_sign_in'       => 'المتابعة باستخدام جوجل',
     ],
 
     'signup' => [
-        'title' => 'إنشاء حساب لإدارة النظام',
-        'first_name_label' => 'الاسم الأول',
-        'first_name_placeholder' => 'الاسم الأول',
-        'last_name_label' => 'اسم العائلة',
-        'last_name_placeholder' => 'اسم العائلة',
-        'email_label' => 'البريد الإلكتروني',
-        'email_placeholder' => 'البريد الإلكتروني',
-        'email_help' => 'لن نشارك بريدك الإلكتروني مع أي جهة أخرى.',
-        'password_label' => 'كلمة المرور',
-        'confirm_password_label' => 'تأكيد كلمة المرور',
-        'password_placeholder' => '*********',
-        'remember_me' => 'تذكرني',
-        'have_account' => 'لديك حساب بالفعل؟ <a href=":url"><u>تسجيل الدخول</u></a>'
+        'sign_up_title'                 => 'إنشاء حساب جديد',
+        'sign_up_desc'                  => 'انضم إلينا اليوم! سجل للحصول على حساب جديد لاستكشاف ميزاتنا والبدء.',
+        'sign_up_heading'               => 'إنشاء حساب للبدء',
+        'first_name'                    => 'الاسم الأول',
+        'first_name_placeholder'        => 'اسمك الأول',
+        'last_name'                     => 'الاسم الأخير',
+        'last_name_placeholder'         => 'اسمك الأخير',
+        'email_help'                    => 'لن نقوم بمشاركة بريدك الإلكتروني مع أي جهة أخرى.',
+        'email_address'                 => 'البريد الالكتروني',
+        'email_placeholder'             => 'ادخل بريدك الالكتروني',
+        'password'                      => 'كلمة المرور',
+        'password_placeholder'          => 'أدخل كلمة المرور',
+        'confirm_password_placeholder'  => 'تأكيد كلمة المرور',
+        'confirm_password'              => 'تأكيد كلمة المرور',
+        'remember_me'                   => 'تذكرني',
+        'sign_up_btn'                   => 'إنشاء حساب',
+        'have_account'                  => 'لديك حساب بالفعل؟',
+        'sign_in_link'                  => 'تسجيل الدخول',
+        'social_sign_up'                => 'سجل حسابك باستخدام شبكات التواصل الاجتماعي للوصول السريع',
+        'facebook_sign_up'              => 'المتابعة باستخدام فيسبوك',
+        'google_sign_up'                => 'المتابعة باستخدام جوجل',
     ],
 
     'comments' => [

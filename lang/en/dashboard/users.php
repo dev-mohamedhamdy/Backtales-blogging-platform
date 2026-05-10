@@ -19,7 +19,19 @@ return [
         'liked_posts' => 'Liked Posts',
         'your_shares' => 'Your Shares',
         'saved_posts' => 'Saved Posts',
-        'by' => 'by'
+        'by' => 'by',
+        'no_liked_posts'    => 'No liked posts yet',
+        'liked_posts_desc'  => 'Posts you like will appear here.',
+        'browse_posts'      => 'Browse Posts',
+        'likes_private'     => 'Likes are private.',
+        'no_shared_posts'   => 'No shared posts yet',
+        'shared_posts_desc' => 'Posts you share will appear here.',
+        'explore_posts'     => 'Explore Posts',
+        'shares_private'    => 'Shares are private.',
+        'no_saved_posts'    => 'No saved posts yet',
+        'saved_posts_desc'  => 'Saved posts will appear here for later reading.',
+        'view_latest_posts' => 'View Latest Posts',
+        'saved_private'     => 'Saved posts are private.'
     ],
 
     'user-list' =>[
@@ -49,5 +61,24 @@ return [
         'not_found_message' => 'The specified user does not exist.',
         'deleted_title' => 'User Deleted',
         'deleted_message' => 'The user account has been deleted successfully.'
+    ],
+
+    'email-subscribers' => [
+        'page_title'       => 'Email Subscribers | Dashboard',
+        'page_description' => 'Manage the newsletter subscription list, export subscriber data, and monitor audience growth and engagement.',
+        'management_title' => 'Subscription Management',
+        'sort_by'             => 'Sort by',
+        'user'                => 'User',
+        'guest'               => 'Guest',
+        'email'               => 'Email',
+        'join_date'           => 'Join date',
+        'type'                => 'Type',
+        'action'              => 'Action',
+        'modal_delete_msg'    => 'Do you really want to delete ',
+        'modal_delete_header' => 'Delete Email',
+        'modal_delete_btn'    => 'Delete',
+        'delete_title'        => 'delete',
+        'no_subscribers_yet'  => 'No Subscribers Yet',
+        'no_subscribers_desc' => 'When users subscribe, they will appear here.',
     ]
 ];

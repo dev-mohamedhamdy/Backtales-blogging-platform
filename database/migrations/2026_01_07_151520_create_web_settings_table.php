@@ -49,8 +49,10 @@ return new class extends Migration
             'id' => 1
         ],[
         'meta_description' => 'Default website meta description',
-        'is_footer_description' => true,
-        'footer_description' => 'A professional tech blog delivering insightful programming content, best practices, and real-world development solutions.',
+        'footer_description' => [
+            'en' => 'A professional tech blog delivering insightful programming content, best practices.',
+            'ar' => 'مدونة تقنية احترافية تقدم محتوى برمجياً ثاقباً وأفضل الممارسات.'
+        ],
         'is_facebook' => false,
         'is_twitter' => false,
         'is_linkedin' => false,

@@ -1,6 +1,6 @@
 @extends('Dashboard.layout')
-@section('title', 'Contact Inbox | Dashboard')
-@section('description', 'Monitor incoming messages, manage user inquiries, and track communication status and replies.')
+@section('title', __('dashboard/main.contact-inbox.page_title'))
+@section('description', __('dashboard/main.contact-inbox.page_description'))
 @section('main')
     <main class="messages-page">
         <section class="pt-4">
@@ -11,14 +11,14 @@
                         <div class="offcanvas offcanvas-start" tabindex="-1" id="messagesSidebar">
 
                             <div class="offcanvas-header border-bottom">
-                                <h5 class="offcanvas-title">Incoming Messages</h5>
+                                <h5 class="offcanvas-title">{{ __('dashboard/main.contact-inbox.incoming_messages') }}</h5>
                                 <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
                             </div>
                             <div class="offcanvas-body p-0">
                                 <div class="card shadow-sm messages-sidebar-card h-100">
 
                                     <div class="card-header bg-white border-bottom py-3 d-none d-md-block">
-                                        <h5 class="mb-0">Incoming Messages</h5>
+                                        <h5 class="mb-0">{{ __('dashboard/main.contact-inbox.incoming_messages') }}</h5>
                                     </div>
 
                                     <div class="card-body p-0 messages-sidebar-body d-flex flex-column messages-list">
@@ -31,10 +31,10 @@
 
                                                     <i class="bi bi-inbox fs-1 mb-3"></i>
 
-                                                    <h6 class="fw-bold">No messages yet</h6>
+                                                    <h6 class="fw-bold">{{ __('dashboard/main.contact-inbox.no_messages_yet') }}</h6>
 
                                                     <p class="small mb-0">
-                                                        You don't have any incoming messages right now.
+                                                        {{ __('dashboard/main.contact-inbox.no_messages_desc') }}
                                                     </p>
 
                                                 </div>
@@ -52,13 +52,13 @@
                                         <div class="p-3 border-top delete_all_container {{ !$has_message_replied ? 'd-none' : '' }}">
                                             <button data-bs-toggle="modal" data-bs-target="#generalModal"
                                                 data-x-submit="delete-all"
-                                                data-message-modal="Are you sure you deleted all the messages you replied to?"
-                                                data-header-modal="Delete all messages" data-btn-class-modal="btn-danger"
-                                                data-btn-class-rem-modal="btn-success" data-btn-content-modal="Delete"
+                                                data-message-modal="{{ __('dashboard/main.contact-inbox.modal_delete_all_msg') }}"
+                                                data-header-modal="{{ __('dashboard/main.contact-inbox.modal_delete_all_header') }}" data-btn-class-modal="btn-danger"
+                                                data-btn-class-rem-modal="btn-success" data-btn-content-modal="{{ __('dashboard/main.contact-inbox.modal_delete_btn') }}"
                                                 data-accept="false" data-bs-placement="top"
                                                 class="btn btn-outline-danger w-100" id="ignore-message-btn">
                                                 <i class="bi bi-trash me-2"></i>
-                                                Delete replied messages
+                                                {{ __('dashboard/main.contact-inbox.delete_replied_messages') }}
                                             </button>
                                         </div>
 

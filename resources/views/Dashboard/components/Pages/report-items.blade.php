@@ -18,14 +18,14 @@
                                     <h6 class="mb-0">{{ $report->user->f_name . ' ' . $report->user->l_name }}</h6>
                                 </a>
                                 <small class="text-muted">
-                                    Reported at:
+                                    {{ __('dashboard/main.reports.reported_at') }}:
                                     {{ request()->is('en/*')
                                         ? \Carbon\Carbon::parse($report->created_at)->format('d M Y')
                                         : \Carbon\Carbon::parse($report->created_at)->translatedFormat('d M Y') }}
                                 </small>
 
                                 <div class="text-danger small mt-1">
-                                    Reason: {{ $report->report }}
+                                    {{ __('dashboard/main.reports.reason') }}: {{ __('dashboard/main.reports.'.$report->report) }}
                                 </div>
                             </div>
                         </div>
@@ -36,24 +36,24 @@
                                 data-bs-toggle="modal" data-bs-target="#generalModal" data-x-submit="ignore-report"
                                 data-x-id="{{ $report->id }}"
                                 data-x-name="{{ $report->user->f_name . ' ' . $report->user->l_name }}"
-                                data-message-modal="Are you sure you will ignore the report submitted by the user   "
-                                data-header-modal="Ignore the report" data-btn-class-modal="btn-danger"
-                                data-btn-class-rem-modal="btn-success" data-btn-content-modal="Ignore"
+                                data-message-modal="{{ __('dashboard/main.reports.modal_ignore_msg') }}"
+                                data-header-modal="{{ __('dashboard/main.reports.modal_ignore_header') }}" data-btn-class-modal="btn-danger"
+                                data-btn-class-rem-modal="btn-success" data-btn-content-modal="{{ __('dashboard/main.reports.modal_ignore_btn') }}"
                                 data-accept="false" data-bs-placement="top">
                                 <span class="ignore-content d-flex justify-content-center align-items-center gap-3">
-                                    Ignore
+                                    {{ __('dashboard/main.reports.ignore') }}
                                 </span>
                                 <span
                                     class="ignore-loading d-flex justify-content-center align-items-center gap-3 d-none">
                                     <div class="loader"></div>
-                                    loading ...
+                                    {{ __('dashboard/main.reports.loading') }}
                                 </span>
                             </button>
 
                             <button
                                 class="{{ $report->user->status != 'ban' ? 'btn-danger' : 'btn-success' }} btn btn-sm ban-reporter ban-btn"
                                 data-x-status="{{ $report->user->status }}" x-user-id="{{ $report->user->id }}">
-                                {{ $report->user->status != 'ban' ? 'Ban' : 'Unban' }}
+                                {{ $report->user->status != 'ban' ? __('dashboard/main.reports.ban') : __('dashboard/main.reports.unban') }}
                             </button>
                         </div>
 
@@ -97,17 +97,17 @@
                                     data-bs-target="#generalModal" data-x-submit="delete-comment"
                                     data-x-id="{{ $report->comment->id }}"
                                     data-x-name="{{ $report->comment->user->f_name . ' ' . $report->comment->user->l_name }}"
-                                    data-message-modal="Are you sure you deleted the comment by user"
-                                    data-header-modal="Delete comment" data-btn-class-modal="btn-danger"
-                                    data-btn-class-rem-modal="btn-success" data-btn-content-modal="Delete"
+                                    data-message-modal="{{ __('dashboard/main.reports.modal_delete_msg') }}"
+                                    data-header-modal="{{ __('dashboard/main.reports.modal_delete_header') }}" data-btn-class-modal="btn-danger"
+                                    data-btn-class-rem-modal="btn-success" data-btn-content-modal="{{ __('dashboard/main.reports.modal_delete_btn') }}"
                                     data-accept="false" data-bs-placement="top">
                                     <span class="delete-content d-flex justify-content-center align-items-center gap-3">
-                                        Delete
+                                        {{ __('dashboard/main.reports.delete') }}
                                     </span>
                                     <span
                                         class="delete-loading d-flex justify-content-center align-items-center gap-3 d-none">
                                         <div class="loader"></div>
-                                        loading ...
+                                        {{ __('dashboard/main.reports.loading') }}
                                     </span>
                                 </button>
 
@@ -115,7 +115,7 @@
                                     class="{{ $report->comment->user->status != 'ban' ? 'btn-danger' : 'btn-success' }} btn btn-sm ban-author-user ban-btn"
                                     data-x-status="{{ $report->comment->user->status }}"
                                     x-user-id="{{ $report->comment->user->id }}">
-                                    {{ $report->comment->user->status != 'ban' ? 'Ban' : 'Unban' }}
+                                    {{ $report->comment->user->status != 'ban' ? __('dashboard/main.reports.ban') : __('dashboard/main.reports.unban') }}
                                 </button>
                             </div>
 
@@ -145,13 +145,12 @@
 
     <!-- Title -->
     <h4 class="fw-bold mb-2">
-        No Reports Found
+        {{ __('dashboard/main.reports.no_reports_found') }}
     </h4>
 
     <!-- Description -->
     <p class="text-muted mb-4">
-        Great job! There are currently no reported comments.
-        Everything looks clean and under control.
+        {{ __('dashboard/main.reports.no_reports_desc') }}
     </p>
 </div>
 <!-- Empty State END -->

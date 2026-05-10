@@ -6,25 +6,27 @@
         </div>
         <div class="offcanvas-body d-flex flex-column pt-0">
             <div>
-                <img class="navbar-brand-item light-mode-item"
-                    src="{{ $webSettings->logo ? asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo) : asset('assets/images/logo.svg') }}"
-                    alt="{{ __('dashboard/layout.header.logo') }}">
-                <img class="navbar-brand-item dark-mode-item"
-                    src="{{ $webSettings->logo_light ? asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo_light) : asset('assets/images/logo-light.svg') }}"
-                    alt="{{ __('dashboard/layout.header.logo') }}">                <p>The next-generation blog, news, and magazine theme for you to start sharing your stories today! </p>
+                <a href="{{ route('home') }}">
+                    <img class="navbar-brand-item light-mode-item"
+                        src="{{ $webSettings->logo ? asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo) : asset('assets/images/logo.svg') }}"
+                        alt="{{ __('dashboard/layout.header.logo') }}">
+                    <img class="navbar-brand-item dark-mode-item"
+                        src="{{ $webSettings->logo_light ? asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo_light) : asset('assets/images/logo-light.svg') }}"
+                        alt="{{ __('dashboard/layout.header.logo') }}">                
+                </a>
+                    <p>{{ __('web/layout.header.offcanvas_desc') }}</p>
                 <!-- Nav START -->
                 <ul class="nav d-block flex-column my-4">
                     <li class="nav-item h5">
                         <a class="nav-link" href="{{ route('user.signin') }}"><i class="bi bi-box-arrow-in-left"></i>
-                            Sign In</a>
+                            {{ __('web/layout.header.sign_in') }}</a>
                     </li>
                     <li class="nav-item h5">
-                        <a class="nav-link" href="{{ route('user.signup') }}"><i class="bi bi-person-plus"></i> Sign
-                            Up</a>
+                        <a class="nav-link" href="{{ route('user.signup') }}"><i class="bi bi-person-plus"></i> {{ __('web/layout.header.sign_up') }}</a>
                     </li>
                     <li class="nav-item h5">
                         <a class="nav-link" href="{{ route('web.help') }}"><i
-                                class="bi bi-info-circle fa-fw me-2"></i>Help</a>
+                                class="bi bi-info-circle fa-fw me-2"></i>{{ __('web/layout.header.help') }}</a>
                     </li>
                 </ul>
                 <!-- Nav END -->
@@ -78,7 +80,7 @@
                                             <path
                                                 d="M12 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z" />
                                             <use href="#"></use>
-                                        </svg>Light
+                                        </svg>{{ __('web/layout.header.mode_light') }}
                                     </button>
                                 </li>
                                 <li class="mb-1">
@@ -92,7 +94,7 @@
                                             <path
                                                 d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z" />
                                             <use href="#"></use>
-                                        </svg>Dark
+                                        </svg>{{ __('web/layout.header.mode_dark') }}
                                     </button>
                                 </li>
                             </ul>
@@ -160,7 +162,7 @@
                     <div class="nav-item w-100" style="position: relative">
                         <form class="rounded position-relative" action="{{ route('search.page') }}" method="GET">
                             <input class="form-control pe-5 bg-light" type="search" name="q"
-                                placeholder="Search the blog" aria-label="Search" autocomplete="off"
+                                placeholder="{{ __('web/layout.header.search_placeholder') }}" aria-label="Search" autocomplete="off"
                                 value="{{ request()->get('q') }}" />
                             <button
                                 class="btn search-btn bg-transparent border-0 px-2 py-0 position-absolute top-50 end-0 translate-middle-y"
@@ -181,24 +183,24 @@
                     <!-- Nav item 1 Demos -->
                     <li class="nav-item dropdown">
                         <a class="nav-link {{ request()->is('*/home') ? 'active' : '' }}"
-                            href="{{ route('home') }}">Home</a>
+                            href="{{ route('home') }}">{{ __('web/layout.header.nav_home') }}</a>
                     </li>
 
                     <!-- Nav item 2 Post -->
                     <li class="nav-item dropdown dropdown-fullwidth">
                         <a class="nav-link {{ request()->is('*/categories') || request()->is('*/categories/*') ? 'active' : '' }}"
-                            href="{{ route('categories.page') }}">Categories</a>
+                            href="{{ route('categories.page') }}">{{ __('web/layout.header.nav_categories') }}</a>
                     </li>
 
                     <!-- Nav item 3 Mega menu -->
                     <li class="nav-item dropdown dropdown-fullwidth">
                         <a class="nav-link {{ request()->is('*/contact') ? 'active' : '' }}"
-                            href="{{ route('contact.page') }}">Contact Us</a>
+                            href="{{ route('contact.page') }}">{{ __('web/layout.header.nav_contact') }}</a>
                     </li>
                     <!-- Nav item 4 Mega menu -->
                     <li class="nav-item dropdown">
                         <a class="nav-link {{ request()->is('*/about') ? 'active' : '' }}"
-                            href="{{ route('about.page') }}">About Us</a>
+                            href="{{ route('about.page') }}">{{ __('web/layout.header.nav_about') }}</a>
                     </li>
                 </ul>
             </div>
@@ -246,23 +248,23 @@
                         </li>
                         <!-- Links -->
                         <li><a class="dropdown-item" href="{{ route('user.profile') }}"><i
-                                    class="bi bi-person fa-fw me-2"></i>My Profile</a></li>
+                                    class="bi bi-person fa-fw me-2"></i>{{ __('web/layout.header.my_profile') }}</a></li>
                         <li><a class="dropdown-item" href="{{ route('user.settings') }}"><i
-                                    class="bi bi-gear fa-fw me-2"></i>Account Settings</a></li>
+                                    class="bi bi-gear fa-fw me-2"></i>{{ __('web/layout.header.account_settings') }}</a></li>
                         <li><a class="dropdown-item" href="{{ route('web.help') }}"><i
-                                    class="bi bi-info-circle fa-fw me-2"></i>Help</a></li>
+                                    class="bi bi-info-circle fa-fw me-2"></i>{{ __('web/layout.header.help') }}</a></li>
                         <li>
                             <form action="{{ route('user.signout') }}" method="POST">
                                 @csrf
                                 <button class="dropdown-item" type="submit"><i
-                                        class="bi bi-power fa-fw me-2"></i>Sign Out</button>
+                                        class="bi bi-power fa-fw me-2"></i>{{ __('web/layout.header.sign_out') }}</button>
                             </form>
                             <a class="dropdown-item" href="#"></a>
                         </li>
                         <li class="dropdown-divider mb-2"></li>
                         <li>
                             <div class="align-items-center text-center py-0">
-                                <span class="me-3">mode:</span>
+                                <span class="me-3">{{ __('web/layout.header.mode') }}:</span>
                                 <div class="btn-group theme-icon-active" role="group"
                                     aria-label="Default button group">
                                     <button type="button" class="btn btn-light btn-sm mb-0"
@@ -311,8 +313,10 @@
 @if (Auth::user() && is_null(Auth::user()->email_verified_at) && !request()->is('*/user/email/verification'))
     <div class="alert alert-warning alert-dismissible fade show w-100" role="alert"
         style="position: absolute; top:131px; z-index:1111;">
-        <strong>Attention:</strong> Your account is inactive. Please <a href="{{ route('user.verification.notice') }}"
-            class="d-inline text-dark text-decoration-underline">verify your email address</a> to continue.
+        <strong>{{ __('web/layout.header.attention') }}:</strong> {{ __('web/layout.header.inactive_account_msg') }} 
+        <a href="{{ route('user.verification.notice') }}"
+            class="d-inline text-dark text-decoration-underline">{{ __('web/layout.header.verify_email_link') }}</a> 
+        {{ __('web/layout.header.to_continue') }}.
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
 @endif

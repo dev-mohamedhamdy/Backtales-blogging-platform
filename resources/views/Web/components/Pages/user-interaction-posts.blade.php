@@ -15,7 +15,7 @@
                                 <div class="position-relative">
                                     <img class="card-img"
                                         src="{{ asset('storage/dashboard/assets/images/posts/'.$postLiked->image) }}"
-                                        alt="Card image">
+                                        alt="{{ __('web/pages.user-profile.card_image') }}">
 
                                     <div class="card-img-overlay d-flex align-items-start flex-column p-3">
                                         <div class="w-100 mt-auto">
@@ -39,6 +39,22 @@
                                     </h4>
 
                                     <p class="card-text">{{ $postLiked->description }}</p>
+                                    
+                                    <!-- Card info -->
+                                    <ul class="nav nav-divider align-items-center d-none d-sm-inline-block mt-2">
+                                        <li class="nav-item">
+                                            <div class="nav-link">
+                                                <div class="d-flex align-items-center position-relative">
+                                                    <div class="avatar avatar-xs">
+                                                        <img class="avatar-img rounded-circle" referrerpolicy="no-referrer"
+                                                            src="{{ avatar_url($postLiked->admin, 'dashboard') }}" alt="avatar">
+                                                    </div>
+                                                    <span class="ms-3">{{ __('web/pages.user-profile.by') }} <a href="{{ route('author', $postLiked->admin) }}"
+                                                            class="stretched-link text-reset btn-link">{{ $postLiked->admin->f_name }}</a></span>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    </ul>
                                 </div>
                             </div>
                         </div>
@@ -54,13 +70,13 @@
                                 <div class="mb-3">
                                     <i class="far fa-heart fa-3x text-muted"></i>
                                 </div>
-                                <h5 class="mb-2">No liked posts yet</h5>
+                                <h5 class="mb-2">{{ __('web/pages.user-profile.no_liked_posts') }}</h5>
                                 @if ($user->id == auth()->id())
                                 <p class="text-muted mb-3">
-                                    Posts you like will appear here.
+                                    {{ __('web/pages.user-profile.liked_posts_desc') }}
                                 </p>
                                 <a href="{{ route('home') }}" class="btn btn-primary btn-sm">
-                                    Browse Posts
+                                    {{ __('web/pages.user-profile.browse_posts') }}
                                 </a>
                                 @endif
                             </div>
@@ -72,7 +88,7 @@
                 <div class="col-12 text-center py-5">
                     <i class="fas fa-heart text-muted mb-2"></i>
                     <p class="text-muted mb-0 small">
-                        Likes are private.
+                        {{ __('web/pages.user-profile.likes_private') }}
                     </p>
                 </div>
             @endif
@@ -93,7 +109,7 @@
                         <div class="col-sm-6 col-lg-4">
                             <div class="card">
                                 <div class="position-relative">
-                                    <img class="card-img" src="{{ asset('storage/dashboard/assets/images/posts/'.$postShared->image) }}" alt="Card image">
+                                    <img class="card-img" src="{{ asset('storage/dashboard/assets/images/posts/'.$postShared->image) }}" alt="{{ __('web/pages.user-profile.card_image') }}">
 
                                     <div class="card-img-overlay d-flex align-items-start flex-column p-3">
                                         <div class="w-100 mt-auto">
@@ -117,6 +133,22 @@
                                     </h4>
 
                                     <p class="card-text">{{ $postShared->description }}</p>
+                                    
+                                    <!-- Card info -->
+                                    <ul class="nav nav-divider align-items-center d-none d-sm-inline-block mt-2">
+                                        <li class="nav-item">
+                                            <div class="nav-link">
+                                                <div class="d-flex align-items-center position-relative">
+                                                    <div class="avatar avatar-xs">
+                                                        <img class="avatar-img rounded-circle" referrerpolicy="no-referrer"
+                                                            src="{{ avatar_url($postShared->admin, 'dashboard') }}" alt="avatar">
+                                                    </div>
+                                                    <span class="ms-3">{{ __('web/pages.user-profile.by') }} <a href="{{ route('author', $postShared->admin) }}"
+                                                            class="stretched-link text-reset btn-link">{{ $postShared->admin->f_name }}</a></span>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    </ul>
                                 </div>
                             </div>
                         </div>
@@ -132,13 +164,13 @@
                                 <div class="mb-3">
                                     <i class="fas fa-share-square fa-3x text-muted"></i>
                                 </div>
-                                <h5 class="mb-2">No shared posts yet</h5>
+                                <h5 class="mb-2">{{ __('web/pages.user-profile.no_shared_posts') }}</h5>
                                 @if ($user->id == auth()->id())    
                                 <p class="text-muted mb-3">
-                                    Posts you share will appear here.
+                                    {{ __('web/pages.user-profile.shared_posts_desc') }}
                                 </p>
                                 <a href="{{ route('home') }}" class="btn btn-primary btn-sm">
-                                    Explore Posts
+                                    {{ __('web/pages.user-profile.explore_posts') }}
                                 </a>
                                 @endif
                             </div>
@@ -150,7 +182,7 @@
                 <div class="col-12 text-center py-5">
                     <i class="fas fa-share-alt text-muted mb-2"></i>
                     <p class="text-muted mb-0 small">
-                        Shares are private.
+                        {{ __('web/pages.user-profile.shares_private') }}
                     </p>
                 </div>
             @endif
@@ -173,7 +205,7 @@
                                 <div class="position-relative">
                                     <img class="card-img"
                                         src="{{ asset('storage/dashboard/assets/images/posts/'.$savedPost->image) }}"
-                                        alt="Card image">
+                                        alt="{{ __('web/pages.user-profile.card_image') }}">
 
                                     <div class="card-img-overlay d-flex align-items-start flex-column p-3">
                                         <div class="w-100 mt-auto">
@@ -197,6 +229,22 @@
                                     </h4>
 
                                     <p class="card-text">{{ $savedPost->description }}</p>
+                                    
+                                    <!-- Card info -->
+                                    <ul class="nav nav-divider align-items-center d-none d-sm-inline-block mt-2">
+                                        <li class="nav-item">
+                                            <div class="nav-link">
+                                                <div class="d-flex align-items-center position-relative">
+                                                    <div class="avatar avatar-xs">
+                                                        <img class="avatar-img rounded-circle" referrerpolicy="no-referrer"
+                                                            src="{{ avatar_url($savedPost->admin, 'dashboard') }}" alt="avatar">
+                                                    </div>
+                                                    <span class="ms-3">{{ __('web/pages.user-profile.by') }} <a href="{{ route('author', $savedPost->admin) }}"
+                                                            class="stretched-link text-reset btn-link">{{ $savedPost->admin->f_name }}</a></span>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    </ul>
                                 </div>
                             </div>
                         </div>
@@ -212,13 +260,13 @@
                                 <div class="mb-3">
                                     <i class="far fa-bookmark fa-3x text-muted"></i>
                                 </div>
-                                <h5 class="mb-2">No saved posts yet</h5>
+                                <h5 class="mb-2">{{ __('web/pages.user-profile.no_saved_posts') }}</h5>
                                 @if ($user->id == auth()->id())    
                                 <p class="text-muted mb-3">
-                                    Saved posts will appear here for later reading.
+                                    {{ __('web/pages.user-profile.saved_posts_desc') }}
                                 </p>
                                 <a href="{{ route('home') }}" class="btn btn-primary btn-sm">
-                                    View Latest Posts
+                                    {{ __('web/pages.user-profile.view_latest_posts') }}
                                 </a>
                                 @endif
                             </div>
@@ -230,7 +278,7 @@
                 <div class="col-12 text-center py-5">
                     <i class="fas fa-bookmark text-muted mb-2"></i>
                     <p class="text-muted mb-0 small">
-                        Saved posts are private.
+                        {{ __('web/pages.user-profile.saved_private') }}
                     </p>
                 </div>
             @endif

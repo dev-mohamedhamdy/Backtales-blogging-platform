@@ -67,10 +67,11 @@ class WebSettingRequest extends FormRequest {
             ],
 
             // Footer Description
-            'footer_description' => [
-                'required_if:is_footer_description,1', // Required if footer description is enabled
+            'footer_description.*' => [
+                'required',
                 'string',
-                'max:255',
+                'max:500',
+                'min:50'
             ],
 
             // Social Media URLs (conditionally required)

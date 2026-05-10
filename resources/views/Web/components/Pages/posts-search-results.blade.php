@@ -29,7 +29,7 @@
                                     <img class="avatar-img rounded-circle" referrerpolicy="no-referrer"
                                         src="{{ avatar_url($post->admin, 'dashboard') }}" alt="avatar">
                                 </div>
-                                <span class="ms-3">by <a href="{{ route('author', $post->admin) }}"
+                                <span class="ms-3">{{ __('web/pages.search.by') }} <a href="{{ route('author', $post->admin) }}"
                                         class="stretched-link text-reset btn-link">{{ $post->admin->f_name }}</a></span>
                             </div>
                         </div>
@@ -54,13 +54,12 @@
         <div class="mb-4">
             <i class="bi bi-search" style="font-size: 48px; color: #adb5bd;"></i>
         </div>
-        <h4 class="fw-bold mb-2">No Results Found</h4>
+        <h4 class="fw-bold mb-2">{{ __('web/pages.search.no_results_found_empty') }}</h4>
         <p class="text-muted mb-4">
-            We couldn't find any results matching your search.
-            Try using different keywords or check your spelling.
+            {{ __('web/pages.search.no_results_desc_empty') }}
         </p>
         <a href="{{ route('home') }}" class="btn btn-primary px-4">
-            Back to Home
+            {{ __('web/pages.search.back_to_home') }}
         </a>
     </div>
 @endforelse

@@ -9,7 +9,7 @@
                 <!-- Card img -->
                 <div class="position-relative">
                     <img class="card-img" src="{{ asset('storage/dashboard/assets/images/posts/' . $post->image) }}"
-                        alt="Card image">
+                        alt="{{ __('web/pages.tag.card_image') }}">
                     <div class="card-img-overlay d-flex align-items-start flex-column p-3">
                         <!-- Card overlay bottom -->
                         <div class="w-100 mt-auto">
@@ -39,7 +39,7 @@
                                         <img class="avatar-img rounded-circle" referrerpolicy="no-referrer"
                                             src="{{ avatar_url($post->admin, 'dashboard') }}" alt="avatar">
                                     </div>
-                                    <span class="ms-3">by <a href="{{ route('author', $post->admin) }}"
+                                    <span class="ms-3">{{ __('web/pages.tag.by') }} <a href="{{ route('author', $post->admin) }}"
                                             class="stretched-link text-reset btn-link">{{ $post->admin->f_name }}</a></span>
                                 </div>
                             </div>

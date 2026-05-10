@@ -4,6 +4,7 @@ namespace App\Models\Dashboard\Settings;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
+use Spatie\Translatable\HasTranslations;
 
 /**
  * Model representing the "Web" settings for the website.
@@ -14,6 +15,8 @@ use Illuminate\Support\Facades\Cache;
  *  - Can be extended with relationships, accessors, or custom methods as needed.
  */
 class WebSetting extends Model {
+    use HasTranslations;
+
     /**
      * The attributes that are not mass assignable.
      *
@@ -43,4 +46,9 @@ class WebSetting extends Model {
             Cache::forget('web_settings');
         });
     }
+
+    // Fields that can be translated
+    public array $translatable = [
+        'footer_description',
+    ];
 }

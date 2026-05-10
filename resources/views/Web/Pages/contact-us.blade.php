@@ -1,15 +1,15 @@
 @extends('Web.layout')
-@section('title', 'Contact Us | ' . config('app.name'))
-@section('description', 'Have questions or need support? Get in touch with ' . config('app.name') . '. We are here to help you.')
+@section('title', __('web/pages.contact-us.page_title') . ' | ' . config('app.name'))
+@section('description', __('web/pages.contact-us.page_description', ['app_name' => config('app.name')]))
 @section('author', config('app.name'))
 
-@section('og-title', 'Contact Us | ' . config('app.name'))
-@section('og-description', 'Reach out to us for inquiries, feedback, or support. Our team is ready to assist you.')
+@section('og-title', __('web/pages.contact-us.page_title') . ' | ' . config('app.name'))
+@section('og-description', __('web/pages.contact-us.og_description'))
 @section('og-image', asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo))
 @section('og-type', 'website')
 
-@section('twitter-title', 'Contact Us | ' . config('app.name'))
-@section('twitter-description', 'Reach out to us for inquiries, feedback, or support. Our team is ready to assist you.')
+@section('twitter-title', __('web/pages.contact-us.page_title') . ' | ' . config('app.name'))
+@section('twitter-description', __('web/pages.contact-us.og_description'))
 @section('twitter-image', asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo))
 @section('main')
     <!-- **************** MAIN CONTENT START **************** -->
@@ -21,7 +21,7 @@
             <div class="container">
                 <div class="row">
                     <div class="col-md-9 mx-auto text-center">
-                        <h1 class="display-4">Contact us</h1>
+                        <h1 class="display-4">{{ __('web/pages.contact-us.header_title') }}</h1>
                     </div>
                 </div>
             </div>
@@ -48,9 +48,8 @@
 
                         <div class="row">
                             <div class="col-12">
-                                <h2>Contact us</h2>
-                                <p>Please fill in the form below and we will contact you very soon. Your email address will
-                                    not be published.</p>
+                                <h2>{{ __('web/pages.contact-us.form_title') }}</h2>
+                                <p>{{ __('web/pages.contact-us.form_desc') }}</p>
                                 <!-- Form START -->
                                 <form class="contact-form" id="contact-form">
                                     <!-- Main form -->
@@ -59,7 +58,7 @@
                                             <!-- name -->
                                             <div class="mb-3">
                                                 <input id="con-name" name="name" type="text"
-                                                    class="form-control contact-input" placeholder="Name"
+                                                    class="form-control contact-input" placeholder="{{ __('web/pages.contact-us.name_placeholder') }}"
                                                     @if ($auth) value="{{ $auth->f_name . ' ' . $auth->l_name }}" @endif>
                                                 <div id="name_error"
                                                     class="alert error-ms d-none alert-danger p-0 px-1 ms_input_validate"
@@ -71,7 +70,7 @@
                                             <!-- email -->
                                             <div class="mb-3">
                                                 <input id="con-email" name="email" type="text"
-                                                    class="form-control contact-input" placeholder="E-mail"
+                                                    class="form-control contact-input" placeholder="{{ __('web/pages.contact-us.email_placeholder') }}"
                                                     value="{{ $auth?->email }}">
                                                 <div id="email_error"
                                                     class="alert error-ms d-none alert-danger p-0 px-1 ms_input_validate"
@@ -83,7 +82,7 @@
                                             <!-- Subject -->
                                             <div class="mb-3">
                                                 <input id="con-subject" name="subject" type="text"
-                                                    class="form-control contact-input" placeholder="Subject">
+                                                    class="form-control contact-input" placeholder="{{ __('web/pages.contact-us.subject_placeholder') }}">
                                                 <div id="subject_error"
                                                     class="alert error-ms d-none alert-danger p-0 px-1 ms_input_validate"
                                                     role="alert">
@@ -94,7 +93,7 @@
                                             <!-- Message -->
                                             <div class="mb-3">
                                                 <textarea id="con-message" name="message" cols="40" rows="6" class="form-control contact-input"
-                                                    placeholder="Message"></textarea>
+                                                    placeholder="{{ __('web/pages.contact-us.message_placeholder') }}"></textarea>
                                                 <div id="message_error"
                                                     class="alert error-ms d-none alert-danger p-0 px-1 ms_input_validate"
                                                     role="alert">
@@ -107,7 +106,7 @@
                                                 class="btn btn-primary w-100 d-flex justify-content-center align-items-center gap-3 submit-message"
                                                 type="submit">
                                                 <div class="loader d-none"></div>
-                                                <span class="submit-text">Send Message</span>
+                                                <span class="submit-text">{{ __('web/pages.contact-us.send_btn') }}</span>
                                             </button>
                                         </div>
                                     </div>

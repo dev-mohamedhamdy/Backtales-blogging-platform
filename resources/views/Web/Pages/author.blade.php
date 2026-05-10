@@ -1,15 +1,15 @@
 @extends('Web.layout')
-@section('title', $admin->f_name.' '.$admin->l_name . ' | Author at ' . config('app.name'))
-@section('description', 'Read the latest articles and insights contributed by ' . $admin->f_name.' '.$admin->l_name . ' on ' . config('app.name') . '.')
+@section('title', $admin->f_name.' '.$admin->l_name . ' | ' . __('web/pages.author.title_author_at') . ' ' . config('app.name'))
+@section('description', __('web/pages.author.meta_description', ['name' => $admin->f_name.' '.$admin->l_name, 'app' => config('app.name')]))
 @section('author', $admin->f_name.' '.$admin->l_name)
 
 @section('og-title', $admin->f_name.' '.$admin->l_name . ' | ' . config('app.name'))
-@section('og-description', 'Explore the profile and professional contributions of ' . $admin->f_name.' '.$admin->l_name . '.')
+@section('og-description', __('web/pages.author.og_description', ['name' => $admin->f_name.' '.$admin->l_name]))
 @section('og-image', asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo))
 @section('og-type', 'profile')
 
 @section('twitter-title', $admin->f_name.' '.$admin->l_name . ' | ' . config('app.name'))
-@section('twitter-description', 'Explore the profile and professional contributions of ' . $admin->f_name.' '.$admin->l_name . '.')
+@section('twitter-description', __('web/pages.author.og_description', ['name' => $admin->f_name.' '.$admin->l_name]))
 @section('twitter-image', asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo))
 @section('main')
     <!-- **************** MAIN CONTENT START **************** -->
@@ -17,7 +17,7 @@
         <input type="hidden" id="author_id" value="{{ $admin->id }}">
         <!-- ======================= Inner intro START -->
         <section class="pt-4">
-            <div class="containerح">
+            <div class="container">
                 <div class="row">
                     <div class="col-12">
                         <!-- Author info START -->
@@ -29,23 +29,23 @@
                                         <button type="button" data-status="{{ $is_following ? 'true' : 'false' }}"
                                             id="btn_follow"
                                             class="btn btn-sm btn-follow btn-outline-primary btn_follow_profile {{ $is_following ? 'active-follow' : '' }}"
-                                            data-status="false">{{ $is_following ? 'Unfollow' : 'Follow' }}</button>
+                                            >{{ $is_following ? __('web/pages.author.unfollow') : __('web/pages.author.follow') }}</button>
                                     @else
                                         <button type="button" data-status="{{ $is_following ? 'true' : 'false' }}"
                                             id="btn_follow"
                                             class="btn btn-sm btn-follow-maket btn-outline-primary btn_follow_profile {{ $is_following ? 'active-follow' : '' }}"
-                                            data-status="false">{{ $is_following ? 'Unfollow' : 'Follow' }}</button>
+                                            >{{ $is_following ? __('web/pages.author.unfollow') : __('web/pages.author.follow') }}</button>
                                     @endcan
                                 @else
                                     <a href="{{ route('user.signin') }}"
                                         class="btn btn-follow-maket btn-outline-primary btn-sm btn_follow_profile"
-                                        data-status="false">Follow</a>
+                                        >{{ __('web/pages.author.follow') }}</a>
                                 @endif
                                 @if ($admin->setting->show_followers_count)
                                     <p class="mb-0 text-secondary followers_text">
                                         <span
                                             class="fw-semibold followers_count">{{ number_short(count($admin->followers)) }}</span>
-                                        followers
+                                        {{ __('web/pages.author.followers') }}
                                     </p>
                                 @endif
                             </div>
@@ -59,7 +59,7 @@
                                 </div>
                                 <!-- Post count -->
                                 <div class="text-center mt-n3 position-relative">
-                                    <span class="badge bg-danger fs-6">{{ ucfirst($admin->role) }} <i
+                                    <span class="badge bg-danger fs-6">{{ __('web/pages.author.'.$admin->role) }} <i
                                             class="bi bi-person-circle"></i></span>
                                 </div>
                             </div>
@@ -116,7 +116,7 @@
             <div class="container">
                 <div class="row">
                     <div class="col-12 mb-3">
-                        <h2>The Latest from {{ $admin->f_name }}</h2>
+                        <h2>{{ __('web/pages.author.latest_from', ['name' => $admin->f_name]) }}</h2>
                     </div>
                     <!-- Main Post START -->
                     <div class="col-12 posts-container">
@@ -125,7 +125,7 @@
                     <!-- Load more START -->
                     <div class="col-12 text-center mt-5">
                         <button type="button" class="btn btn-primary-soft {{ !$posts->hasMorePages() ? 'd-none' : '' }}"
-                            id="load-more">Load more posts <i
+                            id="load-more">{{ __('web/pages.author.load_more') }} <i
                                 class="bi bi-arrow-down-circle ms-2 align-middle"></i></button>
                     </div>
                     <!-- Load more END -->

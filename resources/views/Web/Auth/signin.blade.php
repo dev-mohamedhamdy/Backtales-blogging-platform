@@ -1,6 +1,6 @@
 @extends('Web.layout')
-@section('title', 'Sign In | ' . config('app.name'))
-@section('description', 'Login to your account to access your dashboard, settings, and personalized experience.')
+@section('title', __('web/auth.signin.sign_in_title') . ' | ' . config('app.name'))
+@section('description', __('web/auth.signin.sign_in_desc'))
 @section('main')
     <!-- **************** MAIN CONTENT START **************** -->
     <main>
@@ -11,15 +11,15 @@
                 <div class="row">
                     <div class="col-md-10 col-lg-8 col-xl-6 mx-auto">
                         <div class="p-4 p-sm-5 bg-primary bg-opacity-10 rounded">
-                            <h2>Sign in to your account</h2>
+                            <h2>{{ __('web/auth.signin.sign_in_heading') }}</h2>
                             <!-- Form START -->
                             <form class="mt-4" action="{{ route('user.signin.record') }}" method="POST">
                                 @csrf
                                 <!-- Email -->
                                 <div class="mb-3">
-                                    <label class="form-label" for="exampleInputEmail1">Email address</label>
+                                    <label class="form-label" for="exampleInputEmail1">{{ __('web/auth.signin.email_address') }}</label>
                                     <input type="text" name="email" class="form-control" id="exampleInputEmail1"
-                                        placeholder="E-mail" value="{{ old('email') }}">
+                                        placeholder="{{ __('web/auth.signin.email_placeholder') }}" value="{{ old('email') }}">
                                     @error('email')
                                         <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">
                                             {{ $message }}
@@ -29,10 +29,9 @@
 
                                 <!-- Password + Toggle -->
                                 <div class="mb-3 position-relative">
-                                    <label class="form-label" for="signInPassword1">Password</label>
+                                    <label class="form-label" for="signInPassword1">{{ __('web/auth.signin.password') }}</label>
                                     <div class="input-group show_pass_container">
-                                        <input type="password" name="password" class="form-control" id="signInPassword1"
-                                            placeholder="*********">
+                                        <input type="password" name="password" class="form-control" id="signInPassword1" placeholder="{{ __('web/auth.signin.password_placeholder') }}">
                                         <i class="bi bi-eye btn_show_pass toggle-password" tabindex="-1"></i>
                                     </div>
                                     @error('password')
@@ -46,22 +45,21 @@
                                     <div>
                                         <input type="checkbox" name="remember_me" @checked(old('remember_me'))
                                             class="form-check-input" id="exampleCheck1">
-                                        <label class="form-check-label" for="exampleCheck1">Keep me signed in</label>
+                                        <label class="form-check-label" for="exampleCheck1">{{ __('web/auth.signin.keep_signed_in') }}</label>
                                     </div>
                                     <div>
                                         <a href="{{ route('reset.password.user.email') }}">
-                                            Forgot your password?
+                                            {{ __('web/auth.signin.forgot_password') }}
                                         </a>
                                     </div>
                                 </div>
                                 <!-- Button -->
                                 <div class="row align-items-center">
                                     <div class="col-sm-4">
-                                        <button type="submit" class="btn btn-success">Sign me in</button>
+                                        <button type="submit" class="btn btn-success">{{ __('web/auth.signin.sign_in_btn') }}</button>
                                     </div>
                                     <div class="col-sm-8 text-sm-end">
-                                        <span>Don't have an account? <a href="{{ route('user.signup') }}"><u>Sign
-                                                    up</u></a></span>
+                                        <span>{{ __('web/auth.signin.no_account') }} <a href="{{ route('user.signup') }}"><u>{{ __('web/auth.signin.sign_up_link') }}</u></a></span>
                                     </div>
                                 </div>
                             </form>
@@ -69,17 +67,17 @@
                             <hr>
                             <!-- Social-media btn -->
                             <div class="text-center">
-                                <p>Sign in with your social network for quick access</p>
+                                <p>{{ __('web/auth.signin.social_sign_in') }}</p>
                                 <ul class="list-unstyled d-sm-flex mt-3 justify-content-center">
                                     <li class="mx-2">
                                         <a href="{{ route('provider.redirect', 'facebook') }}"
                                             class="btn bg-facebook d-inline-block"><i class="fab fa-facebook-f me-2"></i>
-                                            Sign up with Facebook</a>
+                                            {{ __('web/auth.signin.facebook_sign_in') }}</a>
                                     </li>
                                     <li class="mx-2">
                                         <a href="{{ route('provider.redirect', 'google') }}"
-                                            class="btn bg-google d-inline-block"><i class="fab fa-google me-2"></i> Sign up
-                                            with google</a>
+                                            class="btn bg-google d-inline-block"><i class="fab fa-google me-2"></i> 
+                                            {{ __('web/auth.signin.google_sign_in') }}</a>
                                     </li>
                                 </ul>
                                 @error('user_banned')

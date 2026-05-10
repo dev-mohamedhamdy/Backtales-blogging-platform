@@ -45,7 +45,7 @@
                                 <div class="d-flex align-items-center mb-2">
                                     <div class="mx-auto col-9 row">
                                         <button type="submit" class="btn btn-success-soft">
-                                            Submit
+                                            {{ __('auth.password-reset.submit_btn') }}
                                         </button>
                                     </div>
 

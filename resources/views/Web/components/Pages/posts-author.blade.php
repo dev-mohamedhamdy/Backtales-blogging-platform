@@ -40,7 +40,7 @@
                                             src="{{ avatar_url($admin, 'dashboard') }}"
                                             class="rounded-circle avatar-img" alt="avatar">
                                     </div>
-                                    <span class="ms-3">by <p class="d-inline">
+                                    <span class="ms-3">{{ __('web/pages.author.by') }} <p class="d-inline">
                                             {{ $admin->f_name . ' ' . $admin->l_name }}</p></span>
                                 </div>
                             </div>

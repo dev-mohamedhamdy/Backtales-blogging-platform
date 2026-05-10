@@ -11,15 +11,18 @@ $('#contact-form').submit(function(e){
 
     let submit_message_url = $('meta[name="contact_submit_message"]').attr('content');    
     let formData = new FormData(this);
-
+    let path = window.location.pathname.split('/');  
+    
     $('.submit-message').prop('disabled', true);
     $('.loader').removeClass('d-none');
-    $('.submit-text').text('Sending ...');
-
+    let sendingText = path[1] == 'en' ? 'Sending ...' : 'جاري الارسال ...';
+    $('.submit-text').text(sendingText);
+    
     function stopLoder(){
         $('.submit-message').prop('disabled', false);
         $('.loader').addClass('d-none');
-        $('.submit-text').text('Send Message');
+        let sendMessageText = path[1] == 'en' ? 'Send Message' : 'إرسال الرسالة';                    
+        $('.submit-text').text(sendMessageText);
     }
     $.ajax({
         url: submit_message_url,

@@ -1,6 +1,6 @@
 @extends('Dashboard.layout')
-@section('title', 'Email Subscribers | Dashboard')
-@section('description', 'Manage the newsletter subscription list, export subscriber data, and monitor audience growth and engagement.')
+@section('title', __('dashboard/users.email-subscribers.page_title'))
+@section('description', __('dashboard/users.email-subscribers.page_description'))
 @section('main')
     <!-- **************** MAIN CONTENT START **************** -->
     <main>
@@ -11,7 +11,7 @@
                 <div class="row g-4 pb-4">
                     <div class="col-12">
                         <div class="d-sm-flex justify-content-between align-items-center">
-                            <h1 class="mb-sm-0 h2">Subscription Management </h1>
+                            <h1 class="mb-sm-0 h2">{{ __('dashboard/users.email-subscribers.management_title') }}</h1>
                         </div>
                     </div>
                 </div>

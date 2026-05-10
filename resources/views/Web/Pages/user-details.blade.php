@@ -1,15 +1,15 @@
 @extends('Web.layout')
-@section('title', $user->f_name.' '.$user->l_name . ' Profile | ' . config('app.name'))
-@section('description', 'View ' . $user->f_name.' '.$user->l_name . '\'s profile, activity, and contributions on ' . config('app.name') . '.')
+@section('title', __('web/pages.user-details.page_title', ['name' => $user->f_name.' '.$user->l_name, 'app_name' => config('app.name')]))
+@section('description', __('web/pages.user-details.page_description', ['name' => $user->f_name.' '.$user->l_name, 'app_name' => config('app.name')]))
 @section('author', $user->f_name.' '.$user->l_name)
 
-@section('og-title', $user->f_name.' '.$user->l_name . ' - Member Profile')
-@section('og-description', 'Check out the professional profile and latest updates from ' . $user->f_name.' '.$user->l_name . ' on ' . config('app.name') . '.')
+@section('og-title', __('web/pages.user-details.og_title', ['name' => $user->f_name.' '.$user->l_name]))
+@section('og-description', __('web/pages.user-details.og_description', ['name' => $user->f_name.' '.$user->l_name, 'app_name' => config('app.name')]))
 @section('og-image', avatar_url($user, 'web'))
 @section('og-type', 'profile')
 
-@section('twitter-title', $user->f_name.' '.$user->l_name . ' - Member Profile')
-@section('twitter-description', 'Check out the professional profile and latest updates from ' . $user->f_name.' '.$user->l_name . ' on ' . config('app.name') . '.')
+@section('twitter-title', __('web/pages.user-details.og_title', ['name' => $user->f_name.' '.$user->l_name]))
+@section('twitter-description', __('web/pages.user-details.og_description', ['name' => $user->f_name.' '.$user->l_name, 'app_name' => config('app.name')]))
 @section('twitter-image', avatar_url($user, 'web'))
 @section('main')
     <!-- **************** MAIN CONTENT START **************** -->
@@ -30,7 +30,7 @@
                                 </div>
                                 <!-- Post count -->
                                 <div class="text-center mt-n3 position-relative">
-                                    <span class="badge bg-success fs-6">User <i class="bi bi-person"></i></span>
+                                    <span class="badge bg-success fs-6">{{ __('web/pages.user-details.user_badge') }} <i class="bi bi-person"></i></span>
                                 </div>
                             </div>
                             <!-- Info -->
@@ -91,10 +91,10 @@
         <section class="pt-4">
             <div class="container">
                 <ul class="nav nav-tabs nav-justified">
-                    <li class="nav-item"> <a class="nav-link active" data-bs-toggle="tab" href="#tab-2-1"> Liked Posts </a>
+                    <li class="nav-item"> <a class="nav-link active" data-bs-toggle="tab" href="#tab-2-1"> {{ __('web/pages.user-details.tab_liked_posts') }} </a>
                     </li>
-                    <li class="nav-item"> <a class="nav-link" data-bs-toggle="tab" href="#tab-2-2"> My Shares </a> </li>
-                    <li class="nav-item"> <a class="nav-link" data-bs-toggle="tab" href="#tab-2-3"> Saved Posts </a> </li>
+                    <li class="nav-item"> <a class="nav-link" data-bs-toggle="tab" href="#tab-2-2"> {{ $user->id == auth()->id() ? __('web/pages.user-details.tab_my_shares') : __('web/pages.user-details.tab_your_shares')}} </a> </li>
+                    <li class="nav-item"> <a class="nav-link" data-bs-toggle="tab" href="#tab-2-3"> {{ __('web/pages.user-details.tab_saved_posts') }} </a> </li>
                 </ul>
                 <div class="tab-content">
                     @include('Web.components.Pages.user-interaction-posts')

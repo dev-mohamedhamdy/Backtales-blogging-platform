@@ -198,7 +198,7 @@ trait CommentTrait {
                 'user_id'    => $this->user->id,
             ],
             [
-                'report'     => config("reports.$request->report"),
+                'report'     => in_array($request->report, config('reports')) ? $request->report : null,
             ]
         );
 

@@ -60,7 +60,6 @@ trait WebSettingTrait {
             'logo_light'               => $logo_light,
             'favicon'               => $favicon,
             'meta_description'         => $request->meta_description,
-            'is_footer_description'    => $request->boolean('is_footer_description'),
             'footer_description'       => $request->footer_description,
             'is_facebook'              => $request->boolean('is_facebook'),
             'facebook_url'             => $request->facebook_url,

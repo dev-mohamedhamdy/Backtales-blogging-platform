@@ -287,8 +287,10 @@ $(document).ready(function () {
             },
             success: function(response){
                 if(response.status){
-                let messageItem = $(`.message-btn[x-message-id="${messageId}"]`);                                            
-                messageItem.find('.badge.bg-success').removeClass('d-none').addClass('bg-dark').removeClass('bg-success').text('replied');
+                let path = window.location.pathname.split('/');
+                let messageItem = $(`.message-btn[x-message-id="${messageId}"]`); 
+                let repliedText = path[1] == 'en' ? 'replied' : 'مُجاب عليها';                                           
+                messageItem.find('.badge.bg-success').removeClass('d-none').addClass('bg-dark').removeClass('bg-success').text(repliedText);
                 messageItem.attr('x-message-status', 'replied');
                 $('.delete_all_container').removeClass('d-none');
                 }

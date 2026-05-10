@@ -17540,7 +17540,7 @@ a.text-primary-hover:hover, button.text-primary-hover:hover {
 .profile_follow{
   position: absolute !important;
   z-index: 999 !important; 
-  right: 1rem !important; 
+  left: 1rem !important; 
   top: 1rem !important;
 }
 

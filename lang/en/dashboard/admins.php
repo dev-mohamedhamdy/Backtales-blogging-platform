@@ -41,7 +41,8 @@ return [
         'popular-blog' => 'Popular posts this month',
         'views' => ' Views',
         'recent-comments' => 'Recent comments',
-        'monthly-earning' => 'Monthly earning analytics'
+        'monthly-earning' => 'Monthly earning analytics',
+        'post_views' => 'Post Views'
     ],
 
     'admin-list' => [

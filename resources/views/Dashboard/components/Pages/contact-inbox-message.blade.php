@@ -1,7 +1,6 @@
-
 <div class="mobile-users-toggle d-md-none mb-2">
     <button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#messagesSidebar" aria-controls="messagesSidebar">
-        <i class="bi bi-list-ul me-2"></i>Messages
+        <i class="bi bi-list-ul me-2"></i>{{ __('dashboard/main.contact-inbox.messages') }}
     </button>
 </div>
 @if (request()->route('currentMessage') != null)
@@ -31,8 +30,8 @@
     <div class="card shadow-sm action-box">
         <div class="card-body p-4">
             <div class="mb-3">
-                <h6 class="mb-1">Message Actions</h6>
-                <p class="text-muted mb-0">You can reply to this message through email or ignore it for now.</p>
+                <h6 class="mb-1">{{ __('dashboard/main.contact-inbox.message_actions') }}</h6>
+                <p class="text-muted mb-0">{{ __('dashboard/main.contact-inbox.message_actions_desc') }}</p>
             </div>
 
             <div class="d-flex flex-wrap gap-2 reply-actions">
@@ -43,7 +42,7 @@
                             data-x-id="{{ $currentMessage->id }}"
                             class="btn btn-success d-none">
                             <i class="bi bi-check2-all"></i>
-                            Confirm reply
+                            {{ __('dashboard/main.contact-inbox.confirm_reply') }}
                         </button>
                         <button
                             type="button"
@@ -52,45 +51,46 @@
                             class="btn btn-primary">
                             <span class="reply-loading d-flex justify-content-center align-items-center gap-3 d-none">
                                 <div class="loader"></div>
-                                Replying ...
+                                {{ __('dashboard/main.contact-inbox.replying') }}
                             </span>
                             <span class="reply-content d-flex justify-content-center align-items-center gap-1">
                                 <i class="bi bi-envelope me-2"></i>
-                                Reply by Email
+                                {{ __('dashboard/main.contact-inbox.reply_by_email') }}
                             </span>
                         </button>
     
                         <button data-bs-toggle="modal" data-bs-target="#generalModal" 
                             data-x-id="{{ $currentMessage->id }}"
                             data-x-submit="delete-and-ban" 
-                            data-message-modal="Are you sure you want to delete this message and block this user?"
-                            data-header-modal="Delete Message"
+                            data-message-modal="{{ __('dashboard/main.contact-inbox.modal_delete_ban_msg') }}"
+                            data-header-modal="{{ __('dashboard/main.contact-inbox.modal_delete_header') }}"
                             data-btn-class-modal="btn-danger"
                             data-btn-class-rem-modal="btn-success"
-                            data-btn-content-modal="Delete"
+                            data-btn-content-modal="{{ __('dashboard/main.contact-inbox.modal_delete_btn') }}"
                             data-accept="true"
                             data-x-name="{{ $currentMessage->name }}" 
                             data-bs-placement="top" 
                             class="btn btn-outline-secondary" id="ignore-message-btn">
                             <i class="bi bi-x-circle me-2"></i>
-                            Delete and ban
+                            {{ __('dashboard/main.contact-inbox.delete_and_ban') }}
                         </button>
                     </div>
                     <div class="{{ $currentMessage->status != 'replied' ?'d-none':''}} delete-container">
+                        <!-- تم تصحيح رسالة التأكيد هنا لتكون للحذف فقط بدلاً من الحذف والحظر -->
                         <button data-bs-toggle="modal" data-bs-target="#generalModal" 
                             data-x-id="{{ $currentMessage->id }}"
                             data-x-submit="delete-single" 
-                            data-message-modal="Are you sure you want to delete this message and block this user?"
-                            data-header-modal="Delete Message"
+                            data-message-modal="{{ __('dashboard/main.contact-inbox.modal_delete_msg') }}"
+                            data-header-modal="{{ __('dashboard/main.contact-inbox.modal_delete_header') }}"
                             data-btn-class-modal="btn-danger"
                             data-btn-class-rem-modal="btn-success"
-                            data-btn-content-modal="Delete"
+                            data-btn-content-modal="{{ __('dashboard/main.contact-inbox.modal_delete_btn') }}"
                             data-accept="true"
                             data-x-name="{{ $currentMessage->name }}" 
                             data-bs-placement="top" 
                             class="btn btn-outline-secondary" id="ignore-message-btn">
                             <i class="bi bi-x-circle me-2"></i>
-                            Delete
+                            {{ __('dashboard/main.contact-inbox.delete') }}
                         </button>
                     </div>
             </div>
@@ -107,10 +107,10 @@
             <i class="bi bi-chat-square-text fs-1 text-primary opacity-50"></i>
         </div>
 
-        <h5 class="mb-2">Select a message</h5>
+        <h5 class="mb-2">{{ __('dashboard/main.contact-inbox.select_message') }}</h5>
 
         <p class="text-muted mb-0">
-            Choose a conversation from the list to view its details here.
+            {{ __('dashboard/main.contact-inbox.select_message_desc') }}
         </p>
 
     </div>
@@ -118,6 +118,6 @@
 <div class="message-loading">
     <div class="loading-center">
         <div class="spinner-border text-primary" role="status"></div>
-        <div class="loading-text mt-3">Loading message...</div>
+        <div class="loading-text mt-3">{{ __('dashboard/main.contact-inbox.loading_message') }}</div>
     </div>
 </div>

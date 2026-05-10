@@ -1,15 +1,15 @@
 @extends('Web.layout')
-@section('title', 'Tag: ' . $tag->name . ' | ' . config('app.name'))
-@section('description', 'Explore all articles and resources tagged with ' . $tag->name . ' on ' . config('app.name') . '.')
+@section('title', __('web/pages.tag.page_title', ['tag' => $tag->name, 'app_name' => config('app.name')]))
+@section('description', __('web/pages.tag.page_description', ['tag' => $tag->name, 'app_name' => config('app.name')]))
 @section('author', config('app.name'))
 
-@section('og-title', 'Posts Tagged ' . $tag->name . ' | ' . config('app.name'))
-@section('og-description', 'Browse our collection of content related to ' . $tag->name . '.')
+@section('og-title', __('web/pages.tag.og_title', ['tag' => $tag->name, 'app_name' => config('app.name')]))
+@section('og-description', __('web/pages.tag.og_description', ['tag' => $tag->name]))
 @section('og-image', asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo))
 @section('og-type', 'website')
 
-@section('twitter-title', 'Posts Tagged ' . $tag->name . ' | ' . config('app.name'))
-@section('twitter-description', 'Browse our collection of content related to ' . $tag->name . '.')
+@section('twitter-title', __('web/pages.tag.og_title', ['tag' => $tag->name, 'app_name' => config('app.name')]))
+@section('twitter-description', __('web/pages.tag.og_description', ['tag' => $tag->name]))
 @section('twitter-image', asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo))
 @section('main')
     <!-- **************** MAIN CONTENT START **************** -->
@@ -22,7 +22,7 @@
                 <div class="row justify-content-center text-center">
                     <div class="col-md-8">
                         <div class="display-1 text-primary">#{{ $tag->name }}</div>
-                        <p>{{ count($posts) }} posts in this tag</p>
+                        <p>{{ __('web/pages.tag.posts_in_tag', ['count' => count($posts)]) }}</p>
                     </div>
                 </div>
             </div>

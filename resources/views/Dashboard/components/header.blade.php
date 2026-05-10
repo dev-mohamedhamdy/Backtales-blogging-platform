@@ -234,7 +234,7 @@ Header START -->
                                             <li class="text-center py-5">
                                                 <div class="text-muted">
                                                     <i class="bi bi-bell fs-3 d-block mb-2"></i>
-                                                    <span>No new notifications</span>
+                                                    <span>{{ __('dashboard/layout.header.no_notification') }}</span>
                                                 </div>
                                             </li>
                                         @endforelse

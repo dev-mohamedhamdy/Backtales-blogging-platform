@@ -21,14 +21,14 @@
  */
 
 return [
-    'offensive'      => 'Offensive or abusive language',
-    'hate_speech'    => 'Hate speech or harassment',
-    'spam'           => 'Spam or advertising',
-    'misinformation' => 'False or misleading information',
-    'threats'        => 'Threats or violence',
-    'sexual_content' => 'Sexual or inappropriate content',
-    'impersonation'  => 'Impersonation or fake identity',
-    'privacy'        => 'Sharing personal or private information',
-    'copyright'      => 'Copyright infringement',
-    'other'          => 'Other (not listed)',
+    'offensive',      
+    'hate_speech',    
+    'spam',          
+    'misinformation', 
+    'threats',        
+    'sexual_content', 
+    'impersonation',  
+    'privacy',        
+    'copyright',      
+    'other',          
 ];

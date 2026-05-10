@@ -1,6 +1,6 @@
 @extends('Dashboard.layout')
-@section('title', 'User Reports | Dashboard')
-@section('description', 'Generate and review detailed system reports, monitor performance metrics, and analyze data logs.')
+@section('title', __('dashboard/main.reports.page_title'))
+@section('description', __('dashboard/main.reports.page_description'))
 @section('main')
     <!-- **************** MAIN CONTENT START **************** -->
     <main>
@@ -19,19 +19,17 @@
                                 <!-- Title + Description -->
                                 <div>
                                     <h4 class="mb-1 fw-bold">
-                                        Reports Management
+                                        {{ __('dashboard/main.reports.management_title') }}
                                     </h4>
                                     <p class="mb-0 text-muted">
-                                        Review and manage user reports on comments. You can take actions such as ignoring
-                                        reports, banning users, or removing inappropriate content to maintain community
-                                        standards.
+                                        {{ __('dashboard/main.reports.management_description') }}
                                     </p>
                                 </div>
 
                                 <span
                                     class="badge reports-count-container fs-6 px-3 py-2 {{ count($reports) == 0 ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger' }}">
                                     <i class="bi bi-flag"></i>
-                                    <span class="reports-count">{{ count($reports) }}</span> Reports
+                                    <span class="reports-count">{{ count($reports) }}</span> {{ __('dashboard/main.reports.reports') }}
                                 </span>
                             </div>
                         </div>

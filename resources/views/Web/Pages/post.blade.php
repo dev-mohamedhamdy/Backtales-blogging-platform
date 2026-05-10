@@ -52,13 +52,13 @@
                                 @can('user.verified', auth()->user())
                                     <button type="button" id="post_like"
                                         class="btn btn-like rounded-circle me-2 {{ $is_liked ? 'active-like' : '' }}"
-                                        data-status="{{ $is_liked ? 'true' : 'false' }}" title="Like">
+                                        data-status="{{ $is_liked ? 'true' : 'false' }}" title="{{ __('web/pages.post.like_title') }}">
                                         <i class="bi bi-heart"></i>
                                     </button>
                                 @else
                                     <button type="button" id="post_like"
                                         class="btn btn-like-maket rounded-circle me-2 {{ $is_liked ? 'active-like' : '' }}"
-                                        data-status="{{ $is_liked ? 'true' : 'false' }}" title="Like">
+                                        data-status="{{ $is_liked ? 'true' : 'false' }}" title="{{ __('web/pages.post.like_title') }}">
                                         <i class="bi bi-heart"></i>
                                     </button>
                                 @endcan
@@ -74,13 +74,13 @@
                                 @can('user.verified', auth()->user())
                                     <button type="button" id="post_save"
                                         class="btn btn-save rounded-circle {{ $is_saved ? 'active-save' : '' }}"
-                                        data-status="{{ $is_saved ? 'true' : 'false' }}" title="Save">
+                                        data-status="{{ $is_saved ? 'true' : 'false' }}" title="{{ __('web/pages.post.save_title') }}">
                                         <i class="bi bi-bookmark"></i>
                                     </button>
                                 @else
                                     <button type="button" id="post_save"
                                         class="btn btn-save-maket rounded-circle {{ $is_saved ? 'active-save' : '' }}"
-                                        data-status="{{ $is_saved ? 'true' : 'false' }}" title="Save">
+                                        data-status="{{ $is_saved ? 'true' : 'false' }}" title="{{ __('web/pages.post.save_title') }}">
                                         <i class="bi bi-bookmark"></i>
                                     </button>
                                 @endcan
@@ -123,14 +123,11 @@
                                         : \Carbon\Carbon::parse($post->created_at)->translatedFormat('d M Y') }}
                                 </li>
                                 <li class="list-inline-item d-lg-block my-lg-2">
-                                    {{ $post->reading_time ?? '0 min' }} read
-                                </li>
-                                <li class="list-inline-item d-lg-block my-lg-2">
                                     <a href="#" class="text-body"><i class="far fa-heart me-1"></i></a>
                                     <span class="likes_count">{{ number_short(count($post->likes)) }}</span>
                                 </li>
                                 <li class="list-inline-item d-lg-block my-lg-2">
-                                    <i class="far fa-eye me-1"></i> {{ number_short($views) }} Views
+                                    <i class="far fa-eye me-1"></i> {{ number_short($views) }} {{ __('web/pages.post.views') }}
                                 </li>
                             </ul>
                             <!-- Tags -->
@@ -166,7 +163,7 @@
                         <!-- Related post START -->
                         <div class="mt-5">
                             <h2 class="my-3">
-                                <i class="bi bi-symmetry-vertical me-2"></i>Related post
+                                <i class="bi bi-symmetry-vertical me-2"></i>{{ __('web/pages.post.related_post') }}
                             </h2>
                             <div class="tiny-slider arrow-hover arrow-blur arrow-white arrow-round">
                                 <div class="tiny-slider-inner" data-autoplay="false" data-hoverpause="true" data-gutter="24"
@@ -211,7 +208,7 @@
                                                                         src="{{ avatar_url($relatedPost->admin, 'dashboard') }}"
                                                                         alt="avatar" />
                                                                 </div>
-                                                                <span class="ms-3">by
+                                                                <span class="ms-3">{{ __('web/pages.post.by') }}
                                                                     <a href="{{ route('author', $relatedPost->admin) }}"
                                                                         class="stretched-link text-reset btn-link">{{ $relatedPost->admin->f_name }}</a></span>
                                                             </div>
@@ -229,7 +226,6 @@
                                     @endforeach
                                 </div>
                             </div>
-                            <!-- Slider END -->
                         </div>
                         <!-- Related post END -->
 
@@ -260,16 +256,16 @@
                                             <button type="button" data-status="{{ $is_following ? 'true' : 'false' }}"
                                                 id="btn_follow"
                                                 class="btn btn-sm btn-follow mt-3 {{ $is_following ? 'active-follow' : '' }}"
-                                                data-status="false">{{ $is_following ? 'Unfollow' : 'Follow' }}</button>
+                                                data-status="false">{{ $is_following ? __('web/pages.post.unfollow') : __('web/pages.post.follow') }}</button>
                                         @else
                                             <button type="button" data-status="{{ $is_following ? 'true' : 'false' }}"
                                                 id="btn_follow"
                                                 class="btn btn-sm btn-follow-maket mt-3 {{ $is_following ? 'active-follow' : '' }}"
-                                                data-status="false">{{ $is_following ? 'Unfollow' : 'Follow' }}</button>
+                                                data-status="false">{{ $is_following ? __('web/pages.post.unfollow') : __('web/pages.post.follow') }}</button>
                                         @endcan
                                     @else
                                         <a href="{{ route('user.signin') }}" class="btn btn-sm btn-follow-maket mt-3"
-                                            data-status="false">Follow</a>
+                                            data-status="false">{{ __('web/pages.post.follow') }}</a>
                                     @endif
                                 </div>
                                 <p class="my-2">
@@ -306,17 +302,16 @@
                         <!-- Divider -->
                         <hr />
 
-
                         <!-- Comments START -->
                         <div>
                             <!-- comment START -->
                             <div class="mb-3">
-                                <h3>Leave a comment</h3>
-                                <small>We would be happy to share your opinion with us.</small>
+                                <h3>{{ __('web/pages.post.leave_comment') }}</h3>
+                                <small>{{ __('web/pages.post.share_opinion') }}</small>
                                 <form class="row g-3 mt-2">
 
                                     <div class="col-12">
-                                        <label class="form-label">Your Comment</label>
+                                        <label class="form-label">{{ __('web/pages.post.your_comment') }}</label>
                                         <textarea class="form-control comment_text" rows="3"></textarea>
                                         <div class="alert alert-danger p-0 px-1 ms_input_validate comment_error d-none"
                                             role="alert"></div>
@@ -328,13 +323,13 @@
                                                 <i class="bi bi-send main-icon"></i>
                                                 <div class="loader d-none"></div>
                                                 <span class="btn-title">
-                                                    Send
+                                                    {{ __('web/pages.post.send') }}
                                                 </span>
                                             </button>
                                         @else
                                             <a href="{{ route('user.signin') }}"
                                                 class="btn btn-primary gap-2 align-items-center d-inline-block">
-                                                <i class="bi bi-send main-icon"></i> Send
+                                                <i class="bi bi-send main-icon"></i> {{ __('web/pages.post.send') }}
                                             </a>
                                         @endauth
                                     </div>
@@ -352,7 +347,7 @@
                     <!-- Right sidebar START -->
                     <div class="col-lg-3">
                         <div data-sticky data-margin-top="80" data-sticky-for="991">
-                            <h4>Share this article</h4>
+                            <h4>{{ __('web/pages.post.share_article') }}</h4>
                             @php
                                 $currentUrl = urlencode(url()->current());
                                 $title = urlencode($post->title ?? config('app.name'));

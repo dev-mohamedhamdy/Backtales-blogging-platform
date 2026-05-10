@@ -1,15 +1,15 @@
 @extends('Web.layout')
-@section('title', 'Categories | ' . config('app.name'))
-@section('description', 'Browse our wide range of categories to find the latest topics, news, and insights on ' . config('app.name') . '.')
+@section('title', __('web/pages.categories.page_title') . ' | ' . config('app.name'))
+@section('description', __('web/pages.categories.page_description', ['app_name' => config('app.name')]))
 @section('author', config('app.name'))
 
-@section('og-title', 'Explore Categories | ' . config('app.name'))
-@section('og-description', 'Discover various topics and stay updated with our organized categories on ' . config('app.name') . '.')
+@section('og-title', __('web/pages.categories.og_title') . ' | ' . config('app.name'))
+@section('og-description', __('web/pages.categories.og_description', ['app_name' => config('app.name')]))
 @section('og-image', asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo))
 @section('og-type', 'website')
 
-@section('twitter-title', 'Explore Categories | ' . config('app.name'))
-@section('twitter-description', 'Discover various topics and stay updated with our organized categories on ' . config('app.name') . '.')
+@section('twitter-title', __('web/pages.categories.og_title') . ' | ' . config('app.name'))
+@section('twitter-description', __('web/pages.categories.og_description', ['app_name' => config('app.name')]))
 @section('twitter-image', asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo))
 @section('main')
     <!-- **************** MAIN CONTENT START **************** -->
@@ -34,10 +34,9 @@
                                         <i class="bi bi-search text-primary fs-2"></i>
                                     </div>
                                 </div>
-                                <h4 class="fw-bold text-dark">No Results Found</h4>
+                                <h4 class="fw-bold text-dark">{{ __('web/pages.categories.no_results_found') }}</h4>
                                 <p class="text-muted mb-4 mx-auto" style="max-width: 400px;">
-                                    We couldn't find the category you're looking for. Try refining your search or explore
-                                    our popular topics below.
+                                    {{ __('web/pages.categories.no_results_desc') }}
                                 </p>
                             </div>
                         @endif
@@ -48,9 +47,8 @@
                         <div data-sticky data-margin-top="80" data-sticky-for="767">
                             <!-- Categories -->
                             <div>
-                                <h4 class="mb-3">Other Categories</h4>
+                                <h4 class="mb-3">{{ __('web/pages.categories.other_categories') }}</h4>
                                 @foreach ($topCategories as $category)
-                                    {{-- @dump($category->slug) --}}
                                     <!-- Category item -->
                                     <div class="text-center mb-3 card-bg-scale position-relative overflow-hidden rounded"
                                         style="background-image:url({{ asset('storage/dashboard/assets/images/categories/' . $category->image) }}); background-position: center left; background-size: cover;">
@@ -66,7 +64,7 @@
                                 <a href="#" class="d-block card-img-flash">
                                     <img src="{{ asset('assets/images/adv.png') }}" alt="">
                                 </a>
-                                <div class="smaller text-end mt-2">ads via <a href="#"
+                                <div class="smaller text-end mt-2">{{ __('web/pages.categories.ads_via') }} <a href="#"
                                         class="text-body-secondary"><u>Bootstrap</u></a></div>
                             </div>
                             <!-- ADV widget END -->

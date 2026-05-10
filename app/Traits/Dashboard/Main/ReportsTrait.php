@@ -46,8 +46,8 @@ trait ReportsTrait
             return response()->json([
                 'status'  => false,
                 'type'    => 'error',
-                'title'   => 'Not Found',
-                'message' => 'This comment is missing; it may have been deleted already.',
+                'title'   => __('dashboard/main.reports.comment_not_found_title'),
+                'message' => __('dashboard/main.reports.comment_not_found_msg'),
             ], 200);
         }
 
@@ -60,16 +60,16 @@ trait ReportsTrait
             return response()->json([
                 'status'  => true,
                 'type'    => 'success',
-                'title'   => 'Deleted Successfully',
-                'message' => 'The comment has been removed.',
+                'title'   => __('dashboard/main.reports.comment_deleted_title'),
+                'message' => __('dashboard/main.reports.comment_deleted_msg'),
             ], 200);
         }
 
         return response()->json([
             'status'  => false,
             'type'    => 'error',
-            'title'   => 'Server Error',
-            'message' => 'Could not delete the comment. Please try again later.',
+            'title'   => __('dashboard/main.reports.server_error_title'),
+            'message' => __('dashboard/main.reports.comment_delete_error_msg'),
         ], 200);
     }
 
@@ -91,8 +91,8 @@ trait ReportsTrait
             return response()->json([
                 'status'  => false,
                 'type'    => 'error',
-                'title'   => 'Report Not Found',
-                'message' => 'This report does not exist; it may have been handled already.',
+                'title'   => __('dashboard/main.reports.report_not_found_title'),
+                'message' => __('dashboard/main.reports.report_not_found_msg'),
             ], 200);
         }
 
@@ -105,16 +105,16 @@ trait ReportsTrait
             return response()->json([
                 'status'  => true,
                 'type'    => 'success',
-                'title'   => 'Report Ignored',
-                'message' => 'The report has been dismissed successfully.',
+                'title'   => __('dashboard/main.reports.report_ignored_title'),
+                'message' => __('dashboard/main.reports.report_ignored_msg'),
             ], 200);
         }
 
         return response()->json([
             'status'  => false,
             'type'    => 'error',
-            'title'   => 'Server Error',
-            'message' => 'Could not ignore the report. Please try again later.',
+            'title'   => __('dashboard/main.reports.server_error_title'),
+            'message' => __('dashboard/main.reports.report_ignore_error_msg'),
         ], 200);
     }
 }

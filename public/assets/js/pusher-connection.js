@@ -56,15 +56,15 @@ document.addEventListener('DOMContentLoaded', function () {
     
                                     <div class="text-end">
                                         <p class="small mb-1 ${message.status === 'replied' ? 'text-muted' : ''}">
-                                            1 seconds ago
+                                            ${path[1] == 'en' ? '1 second ago' : 'منذ ثانية واحدة'}
                                         </p>
     
                                         <span class="badge bg-success ${message.status !== 'new' ? 'd-none' : ''}">
-                                            new
+                                            ${path[1] == 'en' ? 'new' : 'جديدة'}
                                         </span>
     
                                         <span class="badge bg-dark ${message.status !== 'replied' ? 'd-none' : ''}">
-                                            replied
+                                            ${path[1] == 'en' ? 'replied' : 'مُجاب عليها'}
                                         </span>
                                     </div>
                                 </a>
@@ -86,7 +86,8 @@ document.addEventListener('DOMContentLoaded', function () {
                     messageItem.attr('x-message-status', 'read');
                 }           
                 if(data.status == 'replied'){
-                    messageItem.find('.badge.bg-success').removeClass('d-none').addClass('bg-dark').removeClass('bg-success').text('replied');
+                    let repliedText = path[1] == 'en' ? 'replied' : 'مُجاب عليها';
+                    messageItem.find('.badge.bg-success').removeClass('d-none').addClass('bg-dark').removeClass('bg-success').text(repliedText);
                     messageItem.attr('x-message-status', 'replied');
                     $('.delete_all_container').removeClass('d-none');
                 }           

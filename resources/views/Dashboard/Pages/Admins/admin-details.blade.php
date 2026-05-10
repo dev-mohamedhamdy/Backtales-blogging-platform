@@ -266,7 +266,7 @@
                             <!-- Card body -->
                             <div class="card-body">
                                 <!-- Apex chart -->
-                                <div id="apexChartTrafficStats" x-data-title="Post Views" class="mt-2"
+                                <div id="apexChartTrafficStats" x-data-title="{{ __('dashboard/admins.admin-details.post_views') }}" class="mt-2"
                                     stats='{{ json_encode(array_values($adminViewsPerMonth)) }}'
                                     @if (request()->is('en/dashboard/*')) months="{{ json_encode(array_keys($adminViewsPerMonth)) }}"
                             @else

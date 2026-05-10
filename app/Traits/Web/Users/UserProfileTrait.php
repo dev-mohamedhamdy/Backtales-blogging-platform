@@ -71,13 +71,13 @@ trait UserProfileTrait {
         return $updateUserInfo
             ? response()->json([
                 'type'    => 'success',
-                'title'   => 'Profile Updated Successfully',
-                'message' => 'Your profile information has been updated successfully.',
+                'title'   => __('web/pages.user-settings.profile_updated_title'),
+                'message' => __('web/pages.user-settings.profile_updated_msg'),
             ], 200)
             : response()->json([
                 'type'    => 'error',
-                'title'   => 'Profile Update Failed',
-                'message' => 'An error occurred while updating your profile. Please try again.',
+                'title'   => __('web/pages.user-settings.profile_update_failed_title'),
+                'message' => __('web/pages.user-settings.profile_update_failed_msg'),
             ], 200);
     }
 
@@ -96,13 +96,13 @@ trait UserProfileTrait {
         return $updateAdminPersonalInfo
             ? response()->json([
                 'type'    => 'success',
-                'title'   => 'Personal Information Updated',
-                'message' => 'Your personal information has been updated successfully.',
+                'title'   => __('web/pages.user-settings.personal_info_updated_title'),
+                'message' => __('web/pages.user-settings.personal_info_updated_msg'),
             ])
             : response()->json([
                 'type'    => 'error',
-                'title'   => 'Update Failed',
-                'message' => 'Something went wrong while updating your personal information.',
+                'title'   => __('web/pages.user-settings.update_failed_title'),
+                'message' => __('web/pages.user-settings.personal_info_failed_msg'),
             ]);
     }
 
@@ -122,13 +122,13 @@ trait UserProfileTrait {
         return $updateAdminSocialLinks
             ? response()->json([
                 'type'    => 'success',
-                'title'   => 'Social Links Updated',
-                'message' => 'Your social media links have been updated successfully.',
+                'title'   => __('web/pages.user-settings.social_links_updated_title'),
+                'message' => __('web/pages.user-settings.social_links_updated_msg'),
             ])
             : response()->json([
                 'type'    => 'error',
-                'title'   => 'Update Failed',
-                'message' => 'Unable to update your social media links. Please try again.',
+                'title'   => __('web/pages.user-settings.update_failed_title'),
+                'message' => __('web/pages.user-settings.social_links_failed_msg'),
             ]);
     }
 
@@ -154,8 +154,8 @@ trait UserProfileTrait {
 
             return response()->json([
                 'type'    => 'success',
-                'title'   => 'Password Updated',
-                'message' => 'Your password has been updated successfully.',
+                'title'   => __('web/pages.user-settings.password_updated_title'),
+                'message' => __('web/pages.user-settings.password_updated_msg'),
             ]);
         }
 
@@ -167,16 +167,16 @@ trait UserProfileTrait {
 
             return response()->json([
                 'type'    => 'success',
-                'title'   => 'Password Updated',
-                'message' => 'Your password has been updated successfully.',
+                'title'   => __('web/pages.user-settings.password_updated_title'),
+                'message' => __('web/pages.user-settings.password_updated_msg'),
             ]);
         }
 
         // Current password is incorrect
         return response()->json([
             'type'    => 'error',
-            'title'   => 'Password Update Failed',
-            'message' => 'The current password you entered is incorrect.',
+            'title'   => __('web/pages.user-settings.password_update_failed_title'),
+            'message' => __('web/pages.user-settings.password_incorrect_msg'),
         ]);
     }
 
@@ -198,15 +198,15 @@ trait UserProfileTrait {
 
             return response()->json([
                 'type'    => 'success',
-                'title'   => 'Email Updated',
-                'message' => 'Your email address has been updated successfully. Please verify your new email address.',
+                'title'   => __('web/pages.user-settings.email_updated_title'),
+                'message' => __('web/pages.user-settings.email_updated_msg'),
             ]);
         }
 
         return response()->json([
             'type'    => 'error',
-            'title'   => 'Email Update Failed',
-            'message' => 'The password you entered is incorrect.',
+            'title'   => __('web/pages.user-settings.email_update_failed_title'),
+            'message' => __('web/pages.user-settings.password_incorrect_msg'),
         ]);
     }
 }

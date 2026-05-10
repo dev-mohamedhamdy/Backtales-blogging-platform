@@ -33,8 +33,8 @@ trait ContactInboxTrait {
             return response()->json([
                 'status'  => false,
                 'type'    => 'error',
-                'title'   => 'Message is not found',
-                'message' => 'This message is missing; it may have been deleted. Please reload the page.',
+                'title'   => __('dashboard/main.contact-inbox.msg_not_found_title'),
+                'message' => __('dashboard/main.contact-inbox.msg_not_found_desc'),
             ], 200);
         }
 
@@ -63,8 +63,8 @@ trait ContactInboxTrait {
             return response()->json([
                 'status'  => false,
                 'type'    => 'error',
-                'title'   => 'Message is not found',
-                'message' => 'This message is missing; it may have been deleted. Please reload the page.',
+                'title'   => __('dashboard/main.contact-inbox.msg_not_found_title'),
+                'message' => __('dashboard/main.contact-inbox.msg_not_found_desc'),
             ], 200);
         }
 
@@ -102,8 +102,8 @@ trait ContactInboxTrait {
             return response()->json([
                 'status'  => false,
                 'type'    => 'error',
-                'title'   => 'Message is not found',
-                'message' => 'This message is missing; it may have been deleted. Please reload the page.',
+                'title'   => __('dashboard/main.contact-inbox.msg_not_found_title'),
+                'message' => __('dashboard/main.contact-inbox.msg_not_found_desc'),
             ], 200);
         }
 
@@ -129,8 +129,8 @@ trait ContactInboxTrait {
                 'status'  => false,
                 'is_impty' => true,
                 'type'    => 'error',
-                'title'   => 'Message is not found',
-                'message' => 'This message is missing; it may have been deleted. Please reload the page.',
+                'title'   => __('dashboard/main.contact-inbox.msg_not_found_title'),
+                'message' => __('dashboard/main.contact-inbox.msg_not_found_desc'),
             ], 200);
         }
 
@@ -139,14 +139,14 @@ trait ContactInboxTrait {
                 'status'  => false,
                 'is_impty' => false,
                 'type'    => 'error',
-                'title'   => 'He replied',
-                'message' => 'This message has been answered by another admin.',
+                'title'   => __('dashboard/main.contact-inbox.msg_replied_title'),
+                'message' => __('dashboard/main.contact-inbox.msg_replied_desc'),
             ], 200);
         }
 
         return response()->json([
             'status'    => true,
-            'targetUrl' => "https://mail.google.com/mail/?view=cm&fs=1" . "&to=" . urlencode($message->email) . "&su=" . rawurlencode('Re: ' . $message->subject) . "&body=" . rawurlencode("Hello {$message->name}\r\n\r\n" ."Thank you for contacting us.\r\n\r\n" ."━━━━━━━━━━━━━━━━━━━━━━\r\n\r\n" ."[Write your reply here]\r\n\r\n" ."━━━━━━━━━━━━━━━━━━━━━━\r\n" ."Original Message:\r\n" ."{$message->message}\r\n" ."━━━━━━━━━━━━━━━━━━━━━━\r\n\r\n" ."Best regards,\r\n" .Auth::user()->f_name . ' ' . Auth::user()->l_name . "\r\n" ."Support Team")
+            'targetUrl' => "https://mail.google.com/mail/?view=cm&fs=1" . "&to=" . urlencode($message->email) . "&su=" . rawurlencode('Re: ' . $message->subject) . "&body=" . rawurlencode(__('dashboard/main.contact-inbox.email_greeting', ['name' => $message->name]) . "\r\n\r\n" . __('dashboard/main.contact-inbox.email_thank_you') . "\r\n\r\n" ."━━━━━━━━━━━━━━━━━━━━━━\r\n\r\n" . __('dashboard/main.contact-inbox.email_write_reply') . "\r\n\r\n" ."━━━━━━━━━━━━━━━━━━━━━━\r\n" . __('dashboard/main.contact-inbox.email_original_msg') . ":\r\n" ."{$message->message}\r\n" ."━━━━━━━━━━━━━━━━━━━━━━\r\n\r\n" . __('dashboard/main.contact-inbox.email_best_regards') . ",\r\n" .Auth::user()->f_name . ' ' . Auth::user()->l_name . "\r\n" . __('dashboard/main.contact-inbox.email_support_team'))
         ], 200);
     }
 }

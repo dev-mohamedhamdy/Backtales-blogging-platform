@@ -230,8 +230,9 @@ return [
         'image' => 'image',
         'meta_description' => 'meta description',
         'meta_keywords' => 'meta keywords',
-        'footer_description' => 'footer description',
-        'copyright' => 'copyright',
+        'copyright' => 'owning company',
+        'footer_description.en' => 'Footer description in English',
+        'footer_description.ar' => 'Footer description in Arabic',
     ],
 
 ];

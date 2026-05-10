@@ -151,7 +151,7 @@
                                         </div>
 
                                         <!-- Meta Description -->
-                                        <div class="col-12">
+                                        <div class="col-12 mb-4">
                                             <div class="mb-0">
                                                 <label
                                                     class="form-label">{{ __('dashboard/settings.web-setting.meta_description') }}</label>
@@ -164,24 +164,96 @@
                                                 </div>
                                             @enderror
                                         </div>
-                                        <!-- Web Description -->
-                                        <div class="mb-3 mt-4">
-                                            <label class="form-label"
-                                                for="footer_description">{{ __('dashboard/settings.web-setting.footer_description') }}</label>
-                                            <div class="input-group mb-0">
-                                                <div class="input-group-text">
-                                                    <input class="form-check-input mt-0" name="is_footer_description"
-                                                        type="checkbox" @checked(old('is_footer_description') ?? $webSetting->is_footer_description)
-                                                        aria-label="Checkbox for following text input">
+                                        <!-- Footer Description -->
+                                        <div class="mb-4 ">
+                                            <!-- Section Label -->
+                                            <label class="form-label fw-semibold">
+                                                {{ __('dashboard/settings.web-setting.footer_description') }}
+                                            </label>
+                                            <div class="footer-description-wrapper">
+                                                <!-- Language Tabs -->
+                                                <ul class="nav nav-pills mb-3" id="footer-description-tabs" role="tablist">
+                                                    <!-- English Tab -->
+                                                    <li class="nav-item position-relative" role="presentation">
+                                                        @error('footer_description.en')
+                                                            <span class="notif-badge animation-blink"></span>
+                                                        @enderror
+                                                        <button
+                                                            class="nav-link active"
+                                                            id="footer-description-en-tab"
+                                                            data-bs-toggle="pill"
+                                                            data-bs-target="#footer-description-en-pane"
+                                                            type="button"
+                                                            role="tab"
+                                                            aria-controls="footer-description-en-pane"
+                                                            aria-selected="true">
+                                                            {{ __('dashboard/settings.web-setting.lang_en') }}
+                                                        </button>
+                                                    </li>
+
+                                                    <!-- Arabic Tab -->
+                                                    <li class="nav-item position-relative" role="presentation">
+                                                        @error('footer_description.ar')
+                                                            <span class="notif-badge animation-blink"></span>
+                                                        @enderror
+                                                        <button
+                                                            class="nav-link"
+                                                            id="footer-description-ar-tab"
+                                                            data-bs-toggle="pill"
+                                                            data-bs-target="#footer-description-ar-pane"
+                                                            type="button"
+                                                            role="tab"
+                                                            aria-controls="footer-description-ar-pane"
+                                                            aria-selected="false">
+                                                            {{ __('dashboard/settings.web-setting.lang_ar') }}
+                                                        </button>
+                                                    </li>
+                                                </ul>
+
+                                                <!-- Tab Content -->
+                                                <div class="tab-content border rounded p-3 bg-light" id="footer-description-tab-content">
+
+                                                    <!-- English Content -->
+                                                    <div
+                                                        class="tab-pane fade show active"
+                                                        id="footer-description-en-pane"
+                                                        role="tabpanel"
+                                                        aria-labelledby="footer-description-en-tab">
+                                                        <!-- Textarea -->
+                                                        <textarea
+                                                            name="footer_description[en]"
+                                                            id="footer_description_en"
+                                                            rows="5"
+                                                            class="form-control w-100 {{ request()->segment(1) == 'en' ? 'text-start' : 'text-end' }}"
+                                                            placeholder="{{ __('dashboard/settings.web-setting.desc_en_label') }}">{{ old('footer_description.en', $webSetting->getTranslation('footer_description', 'en')) }}</textarea>
+                                                        @error('footer_description.en')
+                                                            <div class="alert alert-danger p-0 px-1 ms_input_validate">
+                                                                {{ $message }}
+                                                            </div>
+                                                        @enderror
+                                                    </div>
+
+                                                    <!-- Arabic Content -->
+                                                    <div
+                                                        class="tab-pane fade"
+                                                        id="footer-description-ar-pane"
+                                                        role="tabpanel"
+                                                        aria-labelledby="footer-description-ar-tab">
+                                                        <!-- Textarea -->
+                                                        <textarea
+                                                            name="footer_description[ar]"
+                                                            id="footer_description_ar"
+                                                            rows="5"
+                                                            class="form-control w-100 {{ request()->segment(1) == 'en' ? 'text-end' : 'text-start' }}"
+                                                            placeholder="{{ __('dashboard/settings.web-setting.desc_ar_label') }}">{{ old('footer_description.ar', $webSetting->getTranslation('footer_description', 'ar')) }}</textarea>
+                                                        @error('footer_description.ar')
+                                                            <div class="alert alert-danger p-0 px-1 ms_input_validate">
+                                                                {{ $message }}
+                                                            </div>
+                                                        @enderror
+                                                    </div>
                                                 </div>
-                                                <textarea type="text" name="footer_description" id="footer_description" class="form-control"
-                                                    aria-label="Text input with checkbox">{{ old('footer_description') ?? $webSetting->footer_description }}</textarea>
                                             </div>
-                                            @error('footer_description')
-                                                <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">
-                                                    {{ $message }}
-                                                </div>
-                                            @enderror
                                         </div>
                                         <!-- Facebook -->
                                         <div class="mb-3">

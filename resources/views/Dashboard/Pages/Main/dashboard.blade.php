@@ -96,7 +96,7 @@
                             <!-- Card body -->
                             <div class="card-body">
                                 <!-- Apex chart -->
-                                <div id="apexChartTrafficStats" x-data-title="Total Views" class="mt-2"
+                                <div id="apexChartTrafficStats" x-data-title="{{ __('dashboard/main.dashboard.total_views') }}" class="mt-2"
                                     stats='{{ json_encode(array_values($totalViewsPerMonth)) }}'
                                     @if (request()->is('en/dashboard')) months='{{ json_encode(array_keys($totalViewsPerMonth)) }}'
 								@else

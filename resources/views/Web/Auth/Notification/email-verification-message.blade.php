@@ -56,7 +56,13 @@
 
                             <!-- Logo -->
                             <div style="text-align:center; margin-bottom:30px;">
-                                <img src="http://127.0.0.1:8000/assets/images/logo.svg" alt="Logo"
+                                @php
+                                    $logoPath = $webSettings->logo 
+                                        ? public_path('storage/dashboard/assets/images/web-setting/' . $webSettings->logo) 
+                                        : public_path('assets/images/logo-email.png');
+                                @endphp
+                                <img src="{{ $message->embed($logoPath) }}"
+                                    alt="{{ __('dashboard/layout.header.logo') }}" alt="Logo"
                                     style="height:50px;">
                             </div>
 

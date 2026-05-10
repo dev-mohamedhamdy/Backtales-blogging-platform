@@ -3,7 +3,7 @@
     <!-- Categorie Detail START -->
     <div class="mb-4">
         <h1 class="display-4">{{ $currentCategory?->name }}</h1>
-        <span class="badge text-bg-success fs-6 my-2">{{ count($currentCategory?->posts ?? []) }} posts</span>
+        <span class="badge text-bg-success fs-6 my-2">{{ count($currentCategory?->posts ?? []) }} {{ __('web/pages.categories.posts_count') }}</span>
         <p>{{ $currentCategory?->description }}</p>
     </div>
     <!-- Categorie Detail START -->
@@ -33,7 +33,7 @@
                                             <img class="avatar-img rounded-circle" referrerpolicy="no-referrer"
                                                 src="{{ avatar_url($post->admin, 'dashboard') }}" alt="avatar">
                                         </div>
-                                        <span class="ms-3">by <a href="{{ route('author', $post->admin) }}"
+                                        <span class="ms-3">{{ __('web/pages.categories.by_author') }} <a href="{{ route('author', $post->admin) }}"
                                                 class="stretched-link text-reset btn-link">{{ $post->admin->f_name }}</a></span>
                                     </div>
                                 </div>
@@ -58,9 +58,9 @@
                             <i class="bi bi-file-earmark-text text-primary fs-2"></i>
                         </div>
                     </div>
-                    <h4 class="fw-bold text-dark">No Posts Available</h4>
+                    <h4 class="fw-bold text-dark">{{ __('web/pages.categories.no_posts_available') }}</h4>
                     <p class="text-muted mb-4 mx-auto" style="max-width: 400px;">
-                        There are no posts to display right now. Try selecting another category or check back later.
+                        {{ __('web/pages.categories.no_posts_desc') }}
                     </p>
                 </div>
             </div>

@@ -41,7 +41,7 @@
                                     <div class="input-group show_pass_container">
                                         <input name="password_confirmation" type="password" class="form-control"
                                             id="signupConfirmPassword"
-                                            placeholder="{{ __('auth.reset-password-form.password_placeholder') }}">
+                                            placeholder="{{ __('auth.reset-password-form.confirm_password_placeholder') }}">
                                         <i class="bi bi-eye btn_show_pass toggle-password" tabindex="-1"></i>
                                     </div>
                                     @error('password')
@@ -56,7 +56,7 @@
                                 <div class="row align-items-center">
                                     <div class="col-12 mt-3">
                                         <button type="submit" class="btn btn-success col-12">
-                                            Submit
+                                            {{ __('auth.reset-password-form.submit_btn') }}
                                         </button>
                                     </div>
                                 </div>

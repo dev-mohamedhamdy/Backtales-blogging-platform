@@ -1,15 +1,15 @@
 @extends('Web.layout')
-@section('title', 'Account Settings | ' . config('app.name'))
-@section('description', 'Update your personal information, change your password, and manage your account security preferences.')
+@section('title', __('web/pages.user-settings.page_title') . ' | ' . config('app.name'))
+@section('description', __('web/pages.user-settings.page_description'))
 @section('author', auth()->user()->name)
 
-@section('og-title', 'Manage Account Settings')
-@section('og-description', 'Update your profile details and security settings on ' . config('app.name') . '.')
+@section('og-title', __('web/pages.user-settings.og_title'))
+@section('og-description', __('web/pages.user-settings.og_description', ['app_name' => config('app.name')]))
 @section('og-image', auth()->user()->image ? asset('storage/users/' . auth()->user()->image) : asset('assets/images/default-settings.png'))
 @section('og-type', 'website')
 
-@section('twitter-title', 'Manage Account Settings')
-@section('twitter-description', 'Update your profile details and security settings on ' . config('app.name') . '.')
+@section('twitter-title', __('web/pages.user-settings.og_title'))
+@section('twitter-description', __('web/pages.user-settings.og_description', ['app_name' => config('app.name')]))
 @section('twitter-image', auth()->user()->image ? asset('storage/users/' . auth()->user()->image) : asset('assets/images/default-settings.png'))
 @section('main')
     <!-- **************** MAIN CONTENT START **************** -->
@@ -23,13 +23,13 @@
                         <!-- Profile START -->
                         <div class="card border mb-4">
                             <div class="card-header border-bottom p-3">
-                                <h5 class="card-header-title mb-0">Profile</h5>
+                                <h5 class="card-header-title mb-0">{{ __('web/pages.user-settings.profile') }}</h5>
                             </div>
                             <div class="card-body">
                                 <form id="userProfileForm" enctype="multipart/form-data" action="javascript:void(0)">
                                     <!-- Profile picture -->
                                     <div class="mb-3">
-                                        <label class="form-label">Profile picture</label>
+                                        <label class="form-label">{{ __('web/pages.user-settings.profile_picture') }}</label>
                                         <input type="file" name="avatar" id="profileInput" class="d-none"
                                             accept="image/*">
                                         <input type="hidden" name="has_delete_avatar" value="{{ false }}">
@@ -56,7 +56,7 @@
                                             <!-- Avatar remove button -->
                                             <div class="avatar-remove">
                                                 <button type="button" id="deleteBtn"
-                                                    class="btn btn-light d-none">Delete</button>
+                                                    class="btn btn-light d-none">{{ __('web/pages.user-settings.delete') }}</button>
                                             </div>
                                         </div>
                                         <!-- Avatar upload END -->
@@ -69,12 +69,12 @@
                                     </div>
                                     <!-- Full name -->
                                     <div class="mb-3">
-                                        <label class="form-label">Full name</label>
+                                        <label class="form-label">{{ __('web/pages.user-settings.full_name') }}</label>
                                         <div class="input-group">
                                             <input type="text" name="f_name" class="form-control"
-                                                value="{{ $user->f_name }}" placeholder="First name">
+                                                value="{{ $user->f_name }}" placeholder="{{ __('web/pages.user-settings.first_name') }}">
                                             <input type="text" name="l_name" class="form-control"
-                                                value="{{ $user->l_name }}" placeholder="Last name">
+                                                value="{{ $user->l_name }}" placeholder="{{ __('web/pages.user-settings.last_name') }}">
                                         </div>
                                         <div class="d-flex">
                                             <div class="w-100 reset-ms">
@@ -93,7 +93,7 @@
                                     </div>
                                     <!-- Description -->
                                     <div class="mb-3">
-                                        <label class="form-label">Description</label>
+                                        <label class="form-label">{{ __('web/pages.user-settings.description') }}</label>
                                         <textarea class="form-control" rows="3" name="personal_info">{{ $user->profile->personal_info }}</textarea>
                                         <div class="w-100 reset-ms">
                                             <div id="personal_info_error"
@@ -101,31 +101,30 @@
                                                 role="alert">
                                             </div>
                                         </div>
-                                        <div class="form-text">Brief description for your profile.</div>
+                                        <div class="form-text">{{ __('web/pages.user-settings.brief_description') }}</div>
                                     </div>
 
                                     <!-- Gender -->
                                     <div class="mb-3 position-relative">
-                                        <p>Gender</p>
+                                        <p>{{ __('web/pages.user-settings.gender') }}</p>
                                         <div class="form-check">
                                             <input name="gender" @checked($user->profile->gender == 'male') class="form-check-input"
                                                 type="radio" id="flexRadioDefault1" value=1>
                                             <label class="form-check-label" for="flexRadioDefault1">
-                                                Male
+                                                {{ __('web/pages.user-settings.male') }}
                                             </label>
                                         </div>
                                         <div class="form-check">
                                             <input name="gender" @checked($user->profile->gender == 'female') class="form-check-input"
                                                 type="radio" id="flexRadioDefault2" value=0>
                                             <label class="form-check-label" for="flexRadioDefault2">
-                                                Female
+                                                {{ __('web/pages.user-settings.female') }}
                                             </label>
                                         </div>
                                     </div>
                                     <!-- Save button -->
                                     <div class="d-flex justify-content-end mt-4">
-                                        <button class="btn btn-primary" type="submit" id="profileBtnSubmit">Save
-                                            changes</button>
+                                        <button class="btn btn-primary" type="submit" id="profileBtnSubmit">{{ __('web/pages.user-settings.save_changes') }}</button>
                                     </div>
                                 </form>
                             </div>
@@ -135,13 +134,13 @@
                         <!-- Personal information START -->
                         <div class="card border mb-4">
                             <div class="card-header border-bottom p-3">
-                                <h5 class="card-header-title mb-0">Personal information</h5>
+                                <h5 class="card-header-title mb-0">{{ __('web/pages.user-settings.personal_information') }}</h5>
                             </div>
                             <div class="card-body">
                                 <form id="userPersonalInfo">
                                     <!-- Address -->
                                     <div class="mb-3">
-                                        <label class="form-label">Address</label>
+                                        <label class="form-label">{{ __('web/pages.user-settings.address') }}</label>
                                         <input class="form-control" type="text" name="address"
                                             value="{{ $user->profile->address }}">
                                         <div class="w-100 reset-ms">
@@ -153,7 +152,7 @@
                                     </div>
                                     <!-- State -->
                                     <div class="mb-3">
-                                        <label class="form-label">State</label>
+                                        <label class="form-label">{{ __('web/pages.user-settings.state') }}</label>
                                         <input class="form-control" type="text" name="state"
                                             value="{{ $user->profile->state }}">
                                         <div class="w-100 reset-ms">
@@ -165,8 +164,7 @@
                                     </div>
                                     <!-- Save button -->
                                     <div class="d-flex justify-content-end mt-4">
-                                        <button type="submit" id="personalInfoBtnSubmit" class="btn btn-primary">Save
-                                            changes</button>
+                                        <button type="submit" id="personalInfoBtnSubmit" class="btn btn-primary">{{ __('web/pages.user-settings.save_changes') }}</button>
                                     </div>
                                 </form>
                             </div>
@@ -176,13 +174,13 @@
                         <!-- Social links START -->
                         <div class="card border mb-4">
                             <div class="card-header border-bottom p-3">
-                                <h5 class="card-header-title mb-0"> Social links</h5>
+                                <h5 class="card-header-title mb-0"> {{ __('web/pages.user-settings.social_links') }}</h5>
                             </div>
                             <div class="card-body">
                                 <form id="userSocialLinkes">
                                     <!-- Facebook -->
                                     <div class="mb-3">
-                                        <label class="form-label">Facebook</label>
+                                        <label class="form-label">{{ __('web/pages.user-settings.facebook') }}</label>
                                         <input class="form-control" type="text" name="facebook_url"
                                             value="{{ $user->profile->facebook_url }}">
                                         <div class="w-100 reset-ms">
@@ -194,7 +192,7 @@
                                     </div>
                                     <!-- linkedin -->
                                     <div class="mb-3">
-                                        <label class="form-label">linkedin</label>
+                                        <label class="form-label">{{ __('web/pages.user-settings.linkedin') }}</label>
                                         <input class="form-control" type="text" name="linkedin_url"
                                             value="{{ $user->profile->linkedin_url }}">
                                         <div class="w-100 reset-ms">
@@ -206,7 +204,7 @@
                                     </div>
                                     <!-- Twitter -->
                                     <div class="mb-3">
-                                        <label class="form-label">Twitter</label>
+                                        <label class="form-label">{{ __('web/pages.user-settings.twitter') }}</label>
                                         <input class="form-control" type="text" name="twitter_url"
                                             value="{{ $user->profile->twitter_url }}">
                                         <div class="w-100 reset-ms">
@@ -218,8 +216,7 @@
                                     </div>
                                     <!-- Save button -->
                                     <div class="d-flex justify-content-end mt-4">
-                                        <button type="submit" id="socialLinksBtnSubmit" class="btn btn-primary">Save
-                                            changes</button>
+                                        <button type="submit" id="socialLinksBtnSubmit" class="btn btn-primary">{{ __('web/pages.user-settings.save_changes') }}</button>
                                     </div>
                                 </form>
                             </div>
@@ -229,11 +226,10 @@
                         <!-- Update password START -->
                         <div class="card border  mb-4">
                             <div class="card-header border-bottom p-3">
-                                <h5 class="card-header-title mb-0">Update password</h5>
+                                <h5 class="card-header-title mb-0">{{ __('web/pages.user-settings.update_password') }}</h5>
                             </div>
                             <div class="card-body" id="password_container">
                                 <form id="userUpdatePassword">
-                                    {{-- @if ($user->password == null && $user->social_id != null) --}}
                                     <div class="{{ $user->password != null ? 'd-none' : '' }}">
                                         <input type="hidden" name="social_id" value="{{ $user->social_id }}">
                                         <input type="checkbox" name="password_is_null" @checked($user->password == null)
@@ -242,11 +238,11 @@
                                     <!-- Password + Toggle -->
                                     <div
                                         class="mb-3 position-relative current_password_containter {{ $user->password == null ? 'd-none' : '' }}">
-                                        <label class="form-label" for="currentPassword">Current password</label>
+                                        <label class="form-label" for="currentPassword">{{ __('web/pages.user-settings.current_password') }}</label>
                                         <div class="input-group show_pass_container">
                                             <input type="password" name="current_password"
                                                 class="form-control passwordInput" id="currentPassword"
-                                                placeholder="Your current password">
+                                                placeholder="{{ __('web/pages.user-settings.your_current_password') }}">
                                             <i class="bi bi-eye btn_show_pass toggle-password" tabindex="-1"></i>
                                         </div>
                                         <div class="w-100 reset-ms">
@@ -258,10 +254,10 @@
                                     </div>
                                     <!-- New password -->
                                     <div class="mb-3 position-relative">
-                                        <label class="form-label" for="newPassword">New password</label>
+                                        <label class="form-label" for="newPassword">{{ __('web/pages.user-settings.new_password') }}</label>
                                         <div class="input-group show_pass_container">
                                             <input type="password" name="password" class="form-control passwordInput"
-                                                id="newPassword" placeholder="New password">
+                                                id="newPassword" placeholder="{{ __('web/pages.user-settings.new_password') }}">
                                             <i class="bi bi-eye btn_show_pass toggle-password" tabindex="-1"></i>
                                         </div>
                                         <div class="w-100 reset-ms">
@@ -271,13 +267,13 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- New password -->
+                                    <!-- Confirm password -->
                                     <div class="mb-3 position-relative">
-                                        <label class="form-label" for="confirmPassword">Confirm new password</label>
+                                        <label class="form-label" for="confirmPassword">{{ __('web/pages.user-settings.confirm_new_password') }}</label>
                                         <div class="input-group show_pass_container">
                                             <input type="password" name="password_confirmation"
                                                 class="form-control passwordInput" id="confirmPassword"
-                                                placeholder="Confirm the password">
+                                                placeholder="{{ __('web/pages.user-settings.confirm_the_password') }}">
                                             <i class="bi bi-eye btn_show_pass toggle-password" tabindex="-1"></i>
                                         </div>
                                         <div class="w-100 reset-ms">
@@ -289,7 +285,7 @@
                                     </div>
                                     <div class="d-flex justify-content-end mt-4">
                                         <button type="submit" id="updatePasswordBtnSubmit"
-                                            class="btn btn-primary">Change password</button>
+                                            class="btn btn-primary">{{ __('web/pages.user-settings.change_password') }}</button>
                                     </div>
                                 </form>
                             </div>
@@ -299,15 +295,15 @@
                         <!-- Change email START -->
                         <div class="card border">
                             <div class="card-header border-bottom p-3">
-                                <h5 class="card-header-title mb-0">Change Email</h5>
+                                <h5 class="card-header-title mb-0">{{ __('web/pages.user-settings.change_email') }}</h5>
                             </div>
                             <div class="card-body">
                                 <form id="userChangeEmail">
                                     <!-- New Email -->
                                     <div class="mb-3 position-relative">
-                                        <label for="newEmail" class="form-label">New Email</label>
+                                        <label for="newEmail" class="form-label">{{ __('web/pages.user-settings.new_email') }}</label>
                                         <input type="text" class="form-control" name="new_email" id="newEmail"
-                                            placeholder="E-mail" value="{{ $user->email ?? null }}">
+                                            placeholder="{{ __('web/pages.user-settings.email_placeholder') }}" value="{{ $user->email ?? null }}">
                                         <div class="w-100 reset-ms">
                                             <div id="new_email_error"
                                                 class="alert error-ms d-none alert-danger p-0 px-1 ms_input_validate"
@@ -317,11 +313,11 @@
                                     </div>
                                     <!-- Password + Toggle -->
                                     <div class="mb-3 position-relative">
-                                        <label class="form-label" for="newPassword">Password</label>
+                                        <label class="form-label" for="password">{{ __('web/pages.user-settings.password') }}</label>
                                         <div class="input-group show_pass_container">
                                             <input type="password" name="your_password"
                                                 class="form-control passwordInput" id="password"
-                                                placeholder="You'r password">
+                                                placeholder="{{ __('web/pages.user-settings.your_password') }}">
                                             <i class="bi bi-eye btn_show_pass toggle-password" tabindex="-1"></i>
                                         </div>
                                         <div class="w-100 reset-ms">
@@ -333,15 +329,14 @@
                                         @if ($user->password == null)
                                             <div class="w-100 reset-ms create_password_ms">
                                                 <p class="alert p-0 px-1 ms_input_validate text-warning" role="alert">
-                                                    Please create a password before proceeding to this step.
+                                                    {{ __('web/pages.user-settings.create_password_warning') }}
                                                 </p>
                                             </div>
                                         @endif
                                     </div>
 
                                     <div class="d-flex justify-content-end mt-4">
-                                        <button type="submit" id="changeEmailBtnSubmit" class="btn btn-primary">Change
-                                            Email</button>
+                                        <button type="submit" id="changeEmailBtnSubmit" class="btn btn-primary">{{ __('web/pages.user-settings.change_email') }}</button>
                                     </div>
                                 </form>
                             </div>
@@ -356,47 +351,43 @@
                         <!-- Privacy Settings START -->
                         <div class="card border mb-4">
                             <div class="card-header border-bottom p-3">
-                                <h5 class="card-header-title mb-0">Privacy Settings</h5>
+                                <h5 class="card-header-title mb-0">{{ __('web/pages.user-settings.privacy_settings') }}</h5>
                             </div>
                             <!-- Card body START -->
                             <div class="card-body">
-                                <p>Configure how your account information appears to public users.</p>
+                                <p>{{ __('web/pages.user-settings.privacy_desc') }}</p>
                                 <form action="#">
 
                                     <div class="form-check form-switch form-check-md mb-3">
                                         <input class="form-check-input checkboxSetting" type="checkbox" id="emailLogin"
                                             value="0" @checked($user->setting->email_login_notification)>
-                                        <label class="form-check-label" for="emailLogin">Email login notification</label>
+                                        <label class="form-check-label" for="emailLogin">{{ __('web/pages.user-settings.email_login_notification') }}</label>
                                     </div>
                                     <div class="form-check form-switch form-check-md mb-3">
                                         <input class="form-check-input checkboxSetting" type="checkbox"
                                             id="subscribeToNewsletter" value="{{ $user->email }}"
                                             @checked($isSubscribed)>
-                                        <label class="form-check-label" for="subscribeToNewsletter">Subscribe to
-                                            Newsletter</label>
+                                        <label class="form-check-label" for="subscribeToNewsletter">{{ __('web/pages.user-settings.subscribe_newsletter') }}</label>
                                     </div>
                                     <div class="form-check form-switch form-check-md mb-3">
                                         <input class="form-check-input checkboxSetting" type="checkbox" id="seeMyLikes"
                                             value="2" @checked($user->setting->show_likes)>
-                                        <label class="form-check-label" for="seeMyLikes">Allow others to see my
-                                            likes</label>
+                                        <label class="form-check-label" for="seeMyLikes">{{ __('web/pages.user-settings.allow_see_likes') }}</label>
                                     </div>
                                     <div class="form-check form-switch form-check-md mb-3">
                                         <input class="form-check-input checkboxSetting" type="checkbox" id="seeMyShared"
                                             value="3" @checked($user->setting->show_shared)>
-                                        <label class="form-check-label" for="seeMyShared">Allow others to see what you
-                                            have shared</label>
+                                        <label class="form-check-label" for="seeMyShared">{{ __('web/pages.user-settings.allow_see_shared') }}</label>
                                     </div>
                                     <div class="form-check form-switch form-check-md mb-3">
                                         <input class="form-check-input checkboxSetting" type="checkbox" id="seeMySaved"
                                             value="4" @checked($user->setting->show_saved)>
-                                        <label class="form-check-label" for="seeMySaved">Allow others to see what you have
-                                            saved</label>
+                                        <label class="form-check-label" for="seeMySaved">{{ __('web/pages.user-settings.allow_see_saved') }}</label>
                                     </div>
                                     <div class="form-check form-switch form-check-md mb-3">
                                         <input class="form-check-input checkboxSetting" type="checkbox" id="showEmail"
                                             value="5" @checked($user->setting->show_email_in_profile)>
-                                        <label class="form-check-label" for="showEmail">Show email in profile</label>
+                                        <label class="form-check-label" for="showEmail">{{ __('web/pages.user-settings.show_email') }}</label>
                                     </div>
                                 </form>
                             </div>

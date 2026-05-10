@@ -88,6 +88,10 @@ return [
         'youtube' => 'Youtube',
         'footer_copyright' => 'Owner company',
         'website_favicon' => 'Website Favicon',
-        'website_favicon_note' => 'Supported formats: JPG, JPEG, SVG, and PNG only. Recommended size: 512×512px (1:1 aspect ratio). Dark Mode Compatibility: Use white text or logos to ensure visibility in dark mode.'        
+        'website_favicon_note' => 'Supported formats: JPG, JPEG, SVG, and PNG only. Recommended size: 512×512px (1:1 aspect ratio).',     
+        'lang_en' => 'English',
+        'lang_ar' => 'Arabic',
+        'desc_en_label' => 'Description in English',
+        'desc_ar_label' => 'Description in Arabic',
     ]
 ];

@@ -35,25 +35,27 @@ $(document).ready(function () {
         let author_id = $('#author_id').val();
         let follow_author = $('meta[name="follow_author"]').attr('content');
         let btn = $(this);
-        let $btn = $(this);
-        let status = $btn.data('status');
+        let status = btn.data('status');
+        let path = window.location.pathname.split('/');
+        let followText = path[1] == 'en' ? 'Follow' : 'متابعة';
+        let unFollowText = path[1] == 'en' ? 'Unfollow' : 'إلغاء المتابعة';                    
 
         let followersText = $('.followers_count').text();
         let followers = parseFormattedNumber(followersText);
         if($(this).hasClass('btn-follow')){
             status = !status;
-            $btn.data('status', status);
+            btn.data('status', status);
         }
 
         if (status) {
-            $btn.text('Unfollow').addClass('active-follow');
+            btn.text(unFollowText).addClass('active-follow');
             if (!Number.isNaN(followers)) {
                 followers += 1;
                 $('.followers_count').text(formatNumber(followers));
             }
 
         } else {
-            $btn.text('Follow').removeClass('active-follow');
+            btn.text(followText).removeClass('active-follow');
             if (!Number.isNaN(followers)) {
                 followers -= 1;
 
@@ -80,12 +82,15 @@ $(document).ready(function () {
                 console.log(xhr);
                 let rollbackStatus = !status;
 
-                $btn.data('status', rollbackStatus);
+                btn.data('status', rollbackStatus);
 
+                let path = window.location.pathname.split('/');
                 if (rollbackStatus) {
-                    $btn.text('Unfollow').addClass('active-follow');
+                    let unFollowText = path[1] == 'en' ? 'Unfollow' : 'إلغاء المتابعة';                    
+                    btn.text(unFollowText).addClass('active-follow');
                 } else {
-                    $btn.text('Follow').removeClass('active-follow');
+                    let followText = path[1] == 'en' ? 'Follow' : 'متابعة';
+                    btn.text(followText).removeClass('active-follow');
                 }
 
 				if (!Number.isNaN(followers)) {

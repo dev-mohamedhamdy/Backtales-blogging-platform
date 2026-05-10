@@ -29,10 +29,11 @@
                             <div>
                                 <h2 class="m-0">{{ $user->f_name . ' ' . $user->l_name }}</h2>
                                 <ul class="list-inline">
-
+                                @if ($user->profile->state)
                                     <li class="list-inline-item">
                                         <i class="bi bi-geo-alt me-1"></i> {{ $user->profile?->state }}
                                     </li>
+                                @endif
                                 </ul>
 
                                 <p class="my-2">
@@ -72,13 +73,13 @@
         <section class="pt-4">
             <div class="container">
                 <ul class="nav nav-tabs nav-justified">
-                    <li class="nav-item"> <a class="nav-link active" data-bs-toggle="tab" href="#tab-2-1"> Liked Posts </a>
+                    <li class="nav-item"> <a class="nav-link active" data-bs-toggle="tab" href="#tab-2-1"> {{ __('dashboard/users.user-detalis.liked_posts') }} </a>
                     </li>
-                    <li class="nav-item"> <a class="nav-link" data-bs-toggle="tab" href="#tab-2-2"> My Shares </a> </li>
-                    <li class="nav-item"> <a class="nav-link" data-bs-toggle="tab" href="#tab-2-3"> Saved Posts </a> </li>
+                    <li class="nav-item"> <a class="nav-link" data-bs-toggle="tab" href="#tab-2-2"> {{ __('dashboard/users.user-detalis.your_shares') }} </a> </li>
+                    <li class="nav-item"> <a class="nav-link" data-bs-toggle="tab" href="#tab-2-3"> {{ __('dashboard/users.user-detalis.saved_posts') }} </a> </li>
                 </ul>
                 <div class="tab-content">
-                    @include('Web.components.Pages.user-interaction-posts')
+                    @include('Dashboard.components.Pages.user-interaction-posts')
                 </div>
             </div>
         </section>

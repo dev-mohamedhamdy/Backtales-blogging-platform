@@ -1,15 +1,15 @@
 @extends('Web.layout')
-@section('title', 'Home | ' . config('app.name') . ' - Architecting Better Backends.')
-@section('description', 'Welcome to ' . config('app.name') . '. Discover our latest services, top-rated features, and everything you need in one place.')
+@section('title', __('web/pages.home.page_title', ['app_name' => config('app.name')]))
+@section('description', __('web/pages.home.page_description', ['app_name' => config('app.name')]))
 @section('author', config('app.name'))
 
-@section('og-title', config('app.name') . ' | Home')
-@section('og-description', 'Experience the best of ' . config('app.name') . '. Explore our platform and see what we have to offer today.')
+@section('og-title', __('web/pages.home.og_title', ['app_name' => config('app.name')]))
+@section('og-description', __('web/pages.home.og_description', ['app_name' => config('app.name')]))
 @section('og-image', asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo))
 @section('og-type', 'website')
 
-@section('twitter-title', config('app.name') . ' | Home')
-@section('twitter-description', 'Experience the best of ' . config('app.name') . '. Explore our platform and see what we have to offer today.')
+@section('twitter-title', __('web/pages.home.og_title', ['app_name' => config('app.name')]))
+@section('twitter-description', __('web/pages.home.og_description', ['app_name' => config('app.name')]))
 @section('twitter-image', asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo))
 @section('main')
     <!-- **************** MAIN CONTENT START **************** -->
@@ -66,7 +66,7 @@
                                                                                     src="{{ avatar_url($post->admin, 'dashboard') }}"
                                                                                     alt="avatar">
                                                                             </div>
-                                                                            <span class="ms-3">by <a
+                                                                            <span class="ms-3">{{ __('web/pages.home.by') }} <a
                                                                                     href="{{ route('author', $post->admin) }}"
                                                                                     class="stretched-link text-reset btn-link">{{ $post->admin->f_name . ' ' . $post->admin->l_name }}</a></span>
                                                                         </div>
@@ -103,8 +103,8 @@
                         <div class="col-md-12">
                             <!-- Title -->
                             <div class="mb-4">
-                                <h2 class="m-0"><i class="bi bi-megaphone"></i> Latest articles</h2>
-                                <p class="m-0">Everything new in the world of programming</p>
+                                <h2 class="m-0"><i class="bi bi-megaphone"></i> {{ __('web/pages.home.latest_articles_title') }}</h2>
+                                <p class="m-0">{{ __('web/pages.home.latest_articles_desc') }}</p>
                             </div>
                             <div class="tiny-slider arrow-hover arrow-blur arrow-dark arrow-round mt-3">
                                 <div class="tiny-slider-inner" data-autoplay="false" data-hoverpause="true" data-gutter="24"
@@ -119,14 +119,6 @@
                                                     src="{{ asset('storage/dashboard/assets/images/posts/' . $post->image) }}"
                                                     alt="Card image">
                                                 <div class="card-img-overlay d-flex align-items-start flex-column p-3">
-                                                    <!-- Card overlay Top -->
-                                                    <div class="w-100 mb-auto d-flex justify-content-end">
-                                                        <div class="text-end ms-auto">
-                                                            <!-- Card format icon -->
-                                                            <div class="icon-md bg-white bg-opacity-10 bg-blur text-white fw-bold rounded-circle"
-                                                                title="8.5 rating">{{ $post->reading_time ?? 0 }}</div>
-                                                        </div>
-                                                    </div>
                                                     <!-- Card overlay bottom -->
                                                     <div class="w-100 mt-auto">
                                                         <a href="{{ route('categories.page', $post->category) }}"
@@ -156,7 +148,7 @@
                                                                         src="{{ avatar_url($post->admin, 'dashboard') }}"
                                                                         alt="avatar">
                                                                 </div>
-                                                                <span class="ms-3">by <a
+                                                                <span class="ms-3">{{ __('web/pages.home.by') }} <a
                                                                         href="{{ route('author', $post->admin) }}"
                                                                         class="stretched-link text-reset btn-link">{{  Str::limit( $post->admin->f_name, 6, ' ..') }}
                                                                     </a></span>
@@ -171,6 +163,7 @@
                                                 </ul>
                                             </div>
                                         </div>
+                                        <!-- Card item END -->
                                     @endforeach
 
                                 </div>
@@ -209,9 +202,8 @@
                         <div class="col-12 bg-light p-2 p-sm-4 rounded-3">
                             <!-- Title -->
                             <div class="d-sm-flex justify-content-between align-items-center mb-4">
-                                <h2 class="m-0">Explore Topics by Category</h2>
-                                <a href="{{ route('categories') }}" class="text-body text-primary-hover"><u>View all
-                                        categories</u></a>
+                                <h2 class="m-0">{{ __('web/pages.home.explore_categories_title') }}</h2>
+                                <a href="{{ route('categories') }}" class="text-body text-primary-hover"><u>{{ __('web/pages.home.view_all_categories') }}</u></a>
                             </div>
                             <!-- Slider -->
                             <div class="tiny-slider arrow-hover arrow-dark arrow-blur arrow-round">
@@ -252,8 +244,8 @@
                         <div class="col">
                             <!-- Title -->
                             <div class="mb-4">
-                                <h2 class="m-0"><i class="bi bi-bookmark-star me-2"></i>Last week top highlights</h2>
-                                <p class="m-0">Check last weeks top highlights, news, stories and headline news</p>
+                                <h2 class="m-0"><i class="bi bi-bookmark-star me-2"></i>{{ __('web/pages.home.top_highlights_title') }}</h2>
+                                <p class="m-0">{{ __('web/pages.home.top_highlights_desc') }}</p>
                             </div>
                             <div class="row gy-4">
                                 <div class="col-lg-7">
@@ -296,7 +288,7 @@
                                                                             src="{{ avatar_url($weeklyTopPosts[0]->admin, 'dashboard') }}"
                                                                             alt="avatar">
                                                                     </div>
-                                                                    <span class="ms-3">by <a
+                                                                    <span class="ms-3">{{ __('web/pages.home.by') }} <a
                                                                             href="{{ route('author', $weeklyTopPosts[0]->admin) }}"
                                                                             class="stretched-link text-reset btn-link">{{ $weeklyTopPosts[0]->admin->f_name }}</a></span>
                                                                 </div>
@@ -350,7 +342,7 @@
                                                                             src="{{ avatar_url($post->admin, 'dashboard') }}"
                                                                             alt="avatar">
                                                                     </div>
-                                                                    <span class="ms-3">by <a
+                                                                    <span class="ms-3">{{ __('web/pages.home.by') }} <a
                                                                             href="{{ route('author', $post->admin) }}"
                                                                             class="stretched-link text-reset btn-link">{{ $post->admin->f_name }}</a></span>
                                                                 </div>
@@ -386,7 +378,7 @@
                         <!-- Title -->
                         <div class="col-md-12">
                             <div class="mb-4 d-md-flex justify-content-between align-items-center">
-                                <h2 class="m-0"><i class="bi bi-megaphone me-2"></i> Followed Writers’ Posts</h2>
+                                <h2 class="m-0"><i class="bi bi-megaphone me-2"></i> {{ __('web/pages.home.followed_writers_title') }}</h2>
                             </div>
                         </div>
                     </div>
@@ -425,7 +417,7 @@
                                                                 src="{{ avatar_url($post->admin, 'dashboard') }}"
                                                                 alt="avatar">
                                                         </div>
-                                                        <span class="ms-3">by <a
+                                                        <span class="ms-3">{{ __('web/pages.home.by') }} <a
                                                                 href="{{ route('author', $post->admin) }}"
                                                                 class="stretched-link text-reset btn-link">{{ $post->admin->f_name }}</a></span>
                                                     </div>
@@ -475,26 +467,25 @@
                                 <div class="row">
                                     <div class="col-md-8 col-lg-6 mx-auto text-center py-5 position-relative">
                                         <!-- Title -->
-                                        <h2 class="display-5 text-white">Never miss a story!</h2>
-                                        <p class="text-white">Get the freshest headlines and updates sent uninterrupted to
-                                            your inbox.</p>
+                                        <h2 class="display-5 text-white">{{ __('web/pages.home.newsletter_title') }}</h2>
+                                        <p class="text-white">{{ __('web/pages.home.newsletter_desc') }}</p>
                                         <!-- Form -->
                                         <form
                                             class="row row-cols-sm-auto g-2 align-items-center justify-content-center mt-3 subscription-form">
                                             <div class="col-12">
                                                 <input name="email" class="form-control form-control-lg"
-                                                    placeholder="Enter your email address">
+                                                    placeholder="{{ __('web/pages.home.email_placeholder') }}">
                                             </div>
                                             <div class="col-12">
                                                 <button type="submit" class="btn btn-primary btn-lg m-0">
                                                     <span
                                                         class="subscribe-content-btn d-flex justify-content-center align-items-center gap-3">
-                                                        Subscribe
+                                                        {{ __('web/pages.home.subscribe_btn') }}
                                                     </span>
                                                     <span
                                                         class="subscribe-loading-btn d-flex justify-content-center align-items-center gap-3 d-none">
                                                         <div class="loader"></div>
-                                                        loading ...
+                                                        {{ __('web/pages.home.loading') }}
                                                     </span>
                                                 </button>
                                             </div>
@@ -508,10 +499,8 @@
                                                         sdwefsdrtsdfsrsf
                                                     </div>
                                                 </div>
-                                                <div class="form-text text-white opacity-6 mt-1">By subscribing you agree
-                                                    to our
-                                                    <a href="#" class="text-decoration-underline text-reset">Privacy
-                                                        Policy</a>
+                                                <div class="form-text text-white opacity-6 mt-1">{{ __('web/pages.home.agree_privacy') }}
+                                                    <a href="#" class="text-decoration-underline text-reset">{{ __('web/pages.home.privacy_policy') }}</a>
                                                 </div>
                                             </div>
                                         </form>
@@ -531,18 +520,17 @@
 
                                     <!-- Title -->
                                     <h3 class="fw-bold mb-2">
-                                        Subscription Successful 🎉
+                                        {{ __('web/pages.home.sub_success_title') }}
                                     </h3>
 
                                     <!-- Description -->
                                     <p class="text-muted mb-4">
-                                        You're now subscribed! Get ready to receive the latest updates directly in your
-                                        inbox.
+                                        {{ __('web/pages.home.sub_success_desc') }}
                                     </p>
 
                                     <!-- Action -->
                                     <button type="button" class="btn btn-primary w-100 hide-subscription-ms">
-                                        Continue Browsing
+                                        {{ __('web/pages.home.continue_browsing') }}
                                     </button>
 
                                 </div>

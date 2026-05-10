@@ -56,6 +56,7 @@ return [
         'sign_in' => 'Sign In',
         'sign_up' => 'Sign Up',
         'mode' => 'mode:',
-        'theme_mode' => 'Theme mode'
+        'theme_mode' => 'Theme mode',
+        'no_notification' => 'No new notifications'
     ]
 ];

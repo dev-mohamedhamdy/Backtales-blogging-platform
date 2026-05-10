@@ -154,7 +154,7 @@
 
                         <!-- Comments START -->
                         <div class="comments {{ count($comments) == 0 ? 'd-none' : '' }}">
-                            <h3><span class="comments_count">{{ number_short(count($comments)) }}</span> comments</h3>
+                            <h3><span class="comments_count">{{ number_short(count($comments)) }}</span> {{ __('dashboard/posts.post-single.comments') }}</h3>
                             @foreach ($comments as $comment)
                                 <!-- Comment level 1-->
                                 <div class="my-2 p-3 d-flex comment-card">
@@ -209,11 +209,11 @@
                             </div>
 
                             <h5 class="mb-2 fw-semibold">
-                                Be the first to comment on this post
+                                {{ __('dashboard/posts.post-single.be_the_first') }}
                             </h5>
 
                             <p class="text-muted mb-3">
-                                There are no comments yet. Share your thoughts and start the conversation
+                                {{ __('dashboard/posts.post-single.no_comments_yet') }}
                             </p>
 
                             <div class="d-flex justify-content-center gap-3 text-muted fs-4">

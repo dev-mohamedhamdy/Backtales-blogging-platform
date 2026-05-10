@@ -1,15 +1,15 @@
 @extends('Web.layout')
-@section('title', 'Search Results for "' . request('q') . '" | ' . config('app.name'))
-@section('description', 'Browse all results for "' . request('q') . '" on ' . config('app.name') . '. Find the articles, tutorials, and insights you are looking for.')
+@section('title', __('web/pages.search.page_title', ['query' => request('q')]) . ' | ' . config('app.name'))
+@section('description', __('web/pages.search.page_description', ['query' => request('q'), 'app_name' => config('app.name')]))
 @section('author', config('app.name'))
 
-@section('og-title', 'Search Results for "' . request('q') . '"')
-@section('og-description', 'Explore search results for "' . request('q') . '" on ' . config('app.name') . '.')
+@section('og-title', __('web/pages.search.og_title', ['query' => request('q')]))
+@section('og-description', __('web/pages.search.og_description', ['query' => request('q'), 'app_name' => config('app.name')]))
 @section('og-image', asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo))
 @section('og-type', 'website')
 
-@section('twitter-title', 'Search Results for "' . request('q') . '"')
-@section('twitter-description', 'Explore search results for "' . request('q') . '" on ' . config('app.name') . '.')
+@section('twitter-title', __('web/pages.search.og_title', ['query' => request('q')]))
+@section('twitter-description', __('web/pages.search.og_description', ['query' => request('q'), 'app_name' => config('app.name')]))
 @section('twitter-image', asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo))
 @section('main')
     <!-- **************** MAIN CONTENT START **************** -->
@@ -21,9 +21,9 @@
             <div class="container">
                 <div class="row">
                     <div class="col-lg-9 mx-auto text-center py-5">
-                        <span>Search results for</span>
+                        <span>{{ __('web/pages.search.search_results_for') }}</span>
                         <h2 class="display-5">{{ request()->get('q') }}</h2>
-                        <span class="lead">{{ count($posts) }} result found</span>
+                        <span class="lead">{{ trans_choice('web/pages.search.results_found',count($posts) ,['count' => count($posts)]) }}</span>
                     </div>
                 </div>
             </div>

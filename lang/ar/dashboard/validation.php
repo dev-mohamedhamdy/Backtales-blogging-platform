@@ -221,8 +221,9 @@ return [
         'image' => 'الصوره',
         'meta_description' => 'الوصف التعريفي',
         'meta_keywords' => 'الكلمات المفتاحية',
-        'footer_description' => 'وصف الفوتر',
-        'copyright' => 'حقوق النشر',
+        'copyright' => 'الشركه المالكة',
+        'footer_description.en' => 'وصف التذييل باللغة الإنجليزية',
+        'footer_description.ar' => 'وصف التذييل باللغة العربية',
     ],
 
 ];

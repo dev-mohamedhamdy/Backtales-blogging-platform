@@ -41,7 +41,8 @@ return [
         'popular-blog' => 'أكثر المنشورات رواجًا هذا الشهر',
         'views' => ' مشاهدة',
         'recent-comments' => 'أحدث التعليقات',
-        'monthly-earning' => 'تحليلات الأرباح الشهرية'
+        'monthly-earning' => 'تحليلات الأرباح الشهرية',
+        'post_views' => 'مشاهدات المنشورات'
     ],
 
     'admin-list' => [

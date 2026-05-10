@@ -39,7 +39,7 @@
                                 <!-- Button -->
                                 <div class="row align-items-center">
                                     <div class="col-12 mt-3">
-                                        <button type="submit" class="btn btn-success col-12">Submit</button>
+                                        <button type="submit" class="btn btn-success col-12">{{ __('auth.reset-password-email-form.submit_btn') }}</button>
                                     </div>
                                 </div>
                             </form>

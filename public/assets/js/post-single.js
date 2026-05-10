@@ -261,18 +261,20 @@ $(document).ready(function () {
 		let main_icon = $('.main-icon');
 		let loader = $('.loader');
 		let btn_title = $('.btn-title');
-
+		let path = window.location.pathname.split('/');  
+		let sendingText = path[1] == 'en' ? 'Sending ..' : 'جاري الإرسال';
+		let sendText = path[1] == 'en' ? 'Send ..' : 'إرسال';
 		// Loding status
 		main_icon.addClass('d-none');
 		loader.removeClass('d-none');
 		$('.send_comment').prop('disabled', true);
-		btn_title.text('Sending ..');
+		btn_title.text(sendingText);
 
 		function removeLoader(){
 			main_icon.removeClass('d-none');
 			loader.addClass('d-none');
 			$('.send_comment').prop('disabled', false);
-			btn_title.text('Send');
+			btn_title.text(sendText);
 		}
 		
 		$.ajax({

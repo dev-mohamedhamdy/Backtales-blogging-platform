@@ -25,12 +25,12 @@
 
                 <span
                     class="badge bg-success {{ $message->status != 'new' ? 'd-none' : '' }}">
-                    new
+                    {{ __('dashboard/main.contact-inbox.status_new') }}
                 </span>
 
                 <span
                     class="badge bg-dark {{ $message->status != 'replied' ? 'd-none' : '' }}">
-                    replied
+                    {{ __('dashboard/main.contact-inbox.status_replied') }}
                 </span>
             </div>
         </a>

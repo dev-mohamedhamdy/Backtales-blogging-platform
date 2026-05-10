@@ -1,15 +1,15 @@
 @extends('Web.layout')
-@section('title', 'About Us | ' . config('app.name'))
-@section('description', 'Learn more about ' . config('app.name') . ', our mission, vision, and the team dedicated to providing you with the best service.')
+@section('title', __('web/pages.about-us.page_title') . ' | ' . config('app.name'))
+@section('description', __('web/pages.about-us.page_description', ['app_name' => config('app.name')]))
 @section('author', config('app.name'))
 
-@section('og-title', 'About Us | ' . config('app.name'))
-@section('og-description', 'Discover our story and the values that drive us. Learn how ' . config('app.name') . ' is making a difference.')
+@section('og-title', __('web/pages.about-us.page_title') . ' | ' . config('app.name'))
+@section('og-description', __('web/pages.about-us.og_description', ['app_name' => config('app.name')]))
 @section('og-image', asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo))
 @section('og-type', 'website')
 
-@section('twitter-title', 'About Us | ' . config('app.name'))
-@section('twitter-description', 'Discover our story and the values that drive us. Learn how ' . config('app.name') . ' is making a difference.')
+@section('twitter-title', __('web/pages.about-us.page_title') . ' | ' . config('app.name'))
+@section('twitter-description', __('web/pages.about-us.og_description', ['app_name' => config('app.name')]))
 @section('twitter-image', asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo))
 @section('main')
     <!-- **************** MAIN CONTENT START **************** -->
@@ -25,7 +25,7 @@
                             <!-- Card Image overlay -->
                             <div class="card-img-overlay d-flex align-items-center p-3 p-sm-4">
                                 <div class="w-100 my-auto">
-                                    <h1 class="text-white display-4">About us</h1>
+                                    <h1 class="text-white display-4">{{ __('web/pages.about-us.header_title') }}</h1>
                                 </div>
                             </div>
                         </div>
@@ -45,7 +45,7 @@
                         </div>
 
                         <!-- Team START -->
-                        <h3 class="mb-3 mt-5">Our team</h3>
+                        <h3 class="mb-3 mt-5">{{ __('web/pages.about-us.our_team') }}</h3>
                         <div class="row g-4">
                             <div class="tiny-slider arrow-hover arrow-dark arrow-blur arrow-round">
                                 <div class="tiny-slider-inner" data-autoplay="true" data-hoverpause="true" data-gutter="24"
@@ -65,16 +65,16 @@
                                                 <p class="m-0">
                                                     @switch($admin->role)
                                                         @case('owner')
-                                                            Owner of the Back Tales blog
+                                                            {{ __('web/pages.about-us.role_owner') }}
                                                         @break
 
                                                         @case('admin')
                                                         @case('writer')
-                                                            {{ ucfirst($admin->role) }} at the Back Tales blog
+                                                            {{ __('web/pages.about-us.role_staff', ['role' => __('web/pages.about-us.'.$admin->role)]) }}
                                                         @break
 
                                                         @default
-                                                            Requested to join the Back Tales blog
+                                                            {{ __('web/pages.about-us.role_requested') }}
                                                     @endswitch
                                                 </p>
                                                 <ul class="nav justify-content-center">

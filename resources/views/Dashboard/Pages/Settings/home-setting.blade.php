@@ -124,11 +124,6 @@
                                                         src="{{ asset('storage/dashboard/assets/images/posts/' . $post->image) }}"
                                                         alt="Card image">
                                                     <div class="card-img-overlay d-flex align-items-start flex-column p-3">
-                                                        <!-- Card overlay Top -->
-                                                        <div class="w-100 mb-auto d-flex justify-content-end">
-                                                            <div class="text-end ms-auto">                                                                
-                                                            </div>
-                                                        </div>
                                                         <!-- Card overlay bottom -->
                                                         <div class="w-100 mt-auto">
                                                             <a href="{{ route('category.single', $post->category) }}"

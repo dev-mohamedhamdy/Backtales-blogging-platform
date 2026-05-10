@@ -72,7 +72,10 @@ return [
             'owner-title' => ' of the Back Tales blog',
             'admin-writer-title' => ' at the Back Tales blog',
             'request-title' => ' in progress'
-        ]
+        ],
+        'comments'        => 'comments',
+        'be_the_first'    => 'Be the first to comment on this post',
+        'no_comments_yet' => 'There are no comments yet. Share your thoughts and start the conversation',
     ],
 
     'update-post' => [
