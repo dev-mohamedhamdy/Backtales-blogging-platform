@@ -10,7 +10,7 @@ Route::group(['middleware' => 'guest:admin'], function () {
 
     // ----- Sign-in ----- //
     Route::get("/signin", [SignInController::class, 'signInView'])->name("signin"); 
-    Route::post("/signin_check", [SignInController::class, 'signInCheck'])->name("signin.check"); 
+    Route::post("/signin_check", [SignInController::class, 'signInCheck'])->middleware('throttle:dashboard-signin')->name("signin.check"); 
 
     // ----- Sign-up ----- //
     Route::get("/signup", [SignUpController::class, 'signUpView'])->name('signup'); 

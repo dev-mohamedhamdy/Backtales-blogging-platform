@@ -15,6 +15,9 @@
 return [
     'user-detalis' =>[
         'avatar' => 'الصورة الشخصية',
+        'expert_reader' => 'قارئ خبير',
+        'experienced_reader' => 'قارئ متمرس',
+        'active_user' => 'مستخدم نشط',
         'new_user' => 'مستخدم جديد',
         'liked_posts' => 'المقالات المعجب بها',
         'your_shares' => 'مشاركاته',

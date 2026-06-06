@@ -131,7 +131,7 @@
                                                     <div class="col-4  mb-3">
                                                         <div class="position-relative">
                                                             <img id="preview-img" class="rounded"
-                                                                src="{{ asset('storage/dashboard/assets/images/categories/' . $category->image) }}"
+                                                                src="{{ $category->name == 'other' ? asset('assets/images/default_other_image.jpg') : asset('storage/dashboard/assets/images/categories/' . $category->image) }}"
                                                                 alt="{{ __('dashboard/categories.update-category.image_alt') }}">
                                                             <div class="position-absolute top-0 end-0 mt-n2 me-n2">
                                                                 <button class="btn btn-icon btn-xs btn-primary"

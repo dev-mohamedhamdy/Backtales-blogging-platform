@@ -35,16 +35,6 @@
                     <tr>
                         <td class="content-wrap" style="padding:40px;">
 
-                            <!-- Logo -->
-                            <div style="text-align:center; margin-bottom:30px;">
-                                @php
-                                    $logoPath = $webSettings->logo 
-                                        ? public_path('storage/dashboard/assets/images/web-setting/' . $webSettings->logo) 
-                                        : public_path('assets/images/logo-email.png');
-                                @endphp
-                                <img src="{{ $message->embed($logoPath) }}" alt="Logo" style="height:50px; width:auto;">
-                            </div>
-
                             <!-- Header Section -->
                             <div style="text-align:center; margin-bottom:40px;">
                                 <h1 style="color:#111827; font-size:24px; font-weight:800; margin-bottom:12px;">Daily Performance Report</h1>

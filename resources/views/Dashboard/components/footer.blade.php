@@ -23,7 +23,7 @@ Footer START -->
             <ul class="dropdown-menu min-w-auto" aria-labelledby="languageSwitcher">
                 @foreach(LaravelLocalization::getSupportedLocales() as $localeCode => $properties)
                     <li>
-                        <a rel="alternate" class="dropdown-item" hreflang="{{ $localeCode }}" href="{{ LaravelLocalization::getLocalizedURL($localeCode, null, [], true) }}">
+                        <a rel="alternate" class="dropdown-item {{ request()->segment(1) == $localeCode ? 'disabled':'' }}" hreflang="{{ $localeCode }}" href="{{ LaravelLocalization::getLocalizedURL($localeCode, null, [], true) }}">
                             {{ $properties['native'] }}
                         </a>
                     </li>

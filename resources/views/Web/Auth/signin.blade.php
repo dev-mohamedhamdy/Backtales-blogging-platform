@@ -39,6 +39,11 @@
                                             {{ $message }}
                                         </div>
                                     @enderror
+                                    @error('web-limit')
+                                        <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
                                 </div>
                                 <div class="mb-3 form-check d-flex justify-content-between">
                                     <!-- Checkbox -->

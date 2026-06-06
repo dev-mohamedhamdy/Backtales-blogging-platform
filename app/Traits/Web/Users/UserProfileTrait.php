@@ -58,6 +58,14 @@ trait UserProfileTrait {
             $request->avatar->storeAs('Web/assets/images/avatar', $imageName);
         }
 
+        // Delete the existing avatar image if the user requested avatar removal.
+        if(json_decode($request->has_delete_avatar) && $imageName){
+            $imagePath = 'Web/assets/images/avatar/'.$imageName;
+            if (Storage::disk('public')->exists($imagePath)) {
+                Storage::disk('public')->delete($imagePath);
+            }
+        }
+
         // Update main user info and related profile info in a single operation
         $updateUserInfo = $user->update([
             'f_name' => $request->f_name,

@@ -10,7 +10,7 @@
                 <div class="row">
                     <div class="col-lg-9 mx-auto text-center py-5">
                         <span>{{ __('dashboard/main.search-page.search_results_for') }}</span>
-                        <h2 class="display-5">{{ $_GET['search'] }}</h2>
+                        <h2 class="display-5">{{ request('search', '') }}</h2>
                         <span class="lead">{{ count($results) }}
                             {{ __('dashboard/main.search-page.result_found') }}</span>
                     </div>
@@ -118,7 +118,7 @@
                                                 <div class="card border h-100">
                                                     <!-- Card header -->
                                                     <div class="card-header border-bottom p-0 overflow-hidden"
-                                                        style="background-image:url({{ asset('storage/dashboard/assets/images/categories/' . $category->image) }}); background-position: center left; background-size: cover;">
+                                                        style="background-image:url({{ $category->name == 'other' ? asset('assets/images/default_other_image.jpg') : asset('storage/dashboard/assets/images/categories/' . $category->image) }}); background-position: center left; background-size: cover;">
                                                         <div class="bg-dark-overlay-4 p-4">
                                                             <h3 class="mb-0 ms-3 text-white">{{ $category->name }}</h3>
                                                         </div>

@@ -41,6 +41,6 @@ trait EmailVerificationTrait {
         // Clear session flag that prevents generating multiple codes per session.
         $this->authMailService->endSession();
 
-        return redirect()->route('home');
+        return redirect()->intended(route('home'));
     }
 }

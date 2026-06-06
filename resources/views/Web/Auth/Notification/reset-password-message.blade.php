@@ -54,18 +54,6 @@
                     <tr>
                         <td class="content-wrap " style="padding:30px;">
 
-                            <!-- Logo -->
-                            <div style="text-align:center; margin-bottom:30px;">
-                                @php
-                                    $logoPath = $webSettings->logo 
-                                        ? public_path('storage/dashboard/assets/images/web-setting/' . $webSettings->logo) 
-                                        : public_path('assets/images/logo-email.png');
-                                @endphp
-                                <img src="{{ $message->embed($logoPath) }}"
-                                    alt="{{ __('dashboard/layout.header.logo') }}" alt="Logo"
-                                    style="height:50px;">
-                            </div>
-
                             <!-- Title -->
                             <h1 style="text-align:center; margin-bottom:20px; color:#333;">From Back Tales Team</h1>
 
@@ -82,7 +70,7 @@
 
                             <!-- Code -->
                             <p
-                                style="display:inline-block; padding:12px 20px; background-color:#c5f5d3; font-size:20px; letter-spacing:4px; border-radius:3px; margin-bottom:30px;">
+                                style="display:inline-block; padding:12px 20px; background-color:#eae6f8; color:#4c3b9b; font-weight:bold; font-size:20px; letter-spacing:4px; border-radius:3px; margin-bottom:30px;">
                                 {{ $code ?? '0000' }}
                             </p>
 

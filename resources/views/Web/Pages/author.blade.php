@@ -28,17 +28,17 @@
                                     @can('user.verified', auth()->user())
                                         <button type="button" data-status="{{ $is_following ? 'true' : 'false' }}"
                                             id="btn_follow"
-                                            class="btn btn-sm btn-follow btn-outline-primary btn_follow_profile {{ $is_following ? 'active-follow' : '' }}"
+                                            class="btn btn-sm btn-follow btn-outline-primary btn_follow_profile d-inline-flex align-items-center justify-content-center {{ $is_following ? 'active-follow' : '' }}"
                                             >{{ $is_following ? __('web/pages.author.unfollow') : __('web/pages.author.follow') }}</button>
                                     @else
                                         <button type="button" data-status="{{ $is_following ? 'true' : 'false' }}"
                                             id="btn_follow"
-                                            class="btn btn-sm btn-follow-maket btn-outline-primary btn_follow_profile {{ $is_following ? 'active-follow' : '' }}"
+                                            class="btn btn-sm btn-follow-maket btn-outline-primary btn_follow_profile d-inline-flex align-items-center justify-content-center {{ $is_following ? 'active-follow' : '' }}"
                                             >{{ $is_following ? __('web/pages.author.unfollow') : __('web/pages.author.follow') }}</button>
                                     @endcan
                                 @else
                                     <a href="{{ route('user.signin') }}"
-                                        class="btn btn-follow-maket btn-outline-primary btn-sm btn_follow_profile"
+                                        class="btn btn-follow-maket btn-outline-primary btn-sm btn_follow_profile d-inline-flex align-items-center justify-content-center"
                                         >{{ __('web/pages.author.follow') }}</a>
                                 @endif
                                 @if ($admin->setting->show_followers_count)

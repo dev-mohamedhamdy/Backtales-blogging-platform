@@ -63,7 +63,7 @@ return [
         'page_description' => 'Find answers to frequently asked questions and get the support you need to navigate :app_name.',
         'og_title'         => 'Help & Support',
         'og_description'   => 'Need assistance? Browse our help guides and tutorials to make the most of our services.',
-        
+
         'header_title'     => 'How can we guide you today?',
         'header_desc'      => 'Explore our tailored guides designed to help you master your dashboard and elevate your content. Find instant solutions to all your questions in one place.',
         'support_online'   => 'Support Online',
@@ -203,15 +203,13 @@ return [
 
         'newsletter_title' => 'Never miss a story!',
         'newsletter_desc'  => 'Get the freshest headlines and updates sent uninterrupted to your inbox.',
-        'email_placeholder'=> 'Enter your email address',
+        'email_placeholder' => 'Enter your email address',
         'subscribe_btn'    => 'Subscribe',
         'loading'          => 'loading ...',
-        'agree_privacy'    => 'By subscribing you agree to our',
-        'privacy_policy'   => 'Privacy Policy',
-
-        'sub_success_title'=> 'Subscription Successful 🎉',
+        'email_privacy'   => 'We will not share your email address with any external parties outside the administration.',
+        'sub_success_title' => 'Subscription Successful 🎉',
         'sub_success_desc' => "You're now subscribed! Get ready to receive the latest updates directly in your inbox.",
-        'continue_browsing'=> 'Continue Browsing',
+        'continue_browsing' => 'Continue Browsing',
     ],
 
     'post' => [
@@ -275,25 +273,28 @@ return [
         'page_description' => 'View :name\'s profile, activity, and contributions on :app_name.',
         'og_title'         => ':name - Member Profile',
         'og_description'   => 'Check out the professional profile and latest updates from :name on :app_name.',
-        'user_badge'       => 'User',
+        'expert_reader' => 'Expert Reader',
+        'experienced_reader' => 'Skilled Reader',
+        'active_user' => 'Active User',
+        'new_user' => 'New User',
         'tab_liked_posts'  => 'Liked Posts',
         'tab_my_shares'    => 'My Shares',
         'tab_your_shares'    => 'you\'r Shares',
         'tab_saved_posts'  => 'Saved Posts',
         'card_image'        => 'Card image',
-    
+
         // Liked Posts
         'no_liked_posts'    => 'No liked posts yet',
         'liked_posts_desc'  => 'Posts you like will appear here.',
         'browse_posts'      => 'Browse Posts',
         'likes_private'     => 'Likes are private.',
-        
+
         // Shared Posts
         'no_shared_posts'   => 'No shared posts yet',
         'shared_posts_desc' => 'Posts you share will appear here.',
         'explore_posts'     => 'Explore Posts',
         'shares_private'    => 'Shares are private.',
-        
+
         // Saved Posts
         'no_saved_posts'    => 'No saved posts yet',
         'saved_posts_desc'  => 'Saved posts will appear here for later reading.',
@@ -307,25 +308,28 @@ return [
         'og_title'         => 'My Account - :name',
         'og_description'   => 'Access your personal dashboard and manage your account details.',
         'settings'         => 'Settings',
-        'user_badge'       => 'User',
+        'expert_reader' => 'Expert Reader',
+        'experienced_reader' => 'Skilled Reader',
+        'active_user' => 'Active User',
+        'new_user' => 'New User',
         'tab_liked_posts'  => 'Liked Posts',
         'tab_my_shares'    => 'My Shares',
         'tab_saved_posts'  => 'Saved Posts',
         'by'                => 'by',
         'card_image'        => 'Card image',
-        
+
         // Liked Posts
         'no_liked_posts'    => 'No liked posts yet',
         'liked_posts_desc'  => 'Posts you like will appear here.',
         'browse_posts'      => 'Browse Posts',
         'likes_private'     => 'Likes are private.',
-        
+
         // Shared Posts
         'no_shared_posts'   => 'No shared posts yet',
         'shared_posts_desc' => 'Posts you share will appear here.',
         'explore_posts'     => 'Explore Posts',
         'shares_private'    => 'Shares are private.',
-        
+
         // Saved Posts
         'no_saved_posts'    => 'No saved posts yet',
         'saved_posts_desc'  => 'Saved posts will appear here for later reading.',

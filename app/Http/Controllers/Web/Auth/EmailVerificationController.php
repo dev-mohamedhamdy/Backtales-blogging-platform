@@ -52,6 +52,13 @@ class EmailVerificationController extends Controller {
         // Generate a new verification code (and send it through the service).
         $this->authMailService->generateSecurityCode();
 
+        // Store the previous URL as the intended destination,
+        // excluding email verification pages from redirect tracking.
+        $previousUrl = url()->previous();
+        if (!str_contains($previousUrl, 'user/email/verification')) {
+            session(['url.intended' => $previousUrl]);
+        }
+
         // Render the verification page with the authenticated user context.
         return view('Web.Auth.email-verification', ['user' => $this->user]);
     }

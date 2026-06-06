@@ -9,10 +9,10 @@ Header START -->
                 @if (auth()->guard('admin')->user()?->can('admin.access')) href="{{ route('admin.list') }}" @endif
                 @if (!auth()->guard('admin')->user()?->can('admin.access')) href="{{ route('post.list') }}" @endif>
                 <img class="navbar-brand-item light-mode-item"
-                    src="{{ $webSettings->logo ? asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo) : asset('assets/images/logo.svg') }}"
+                    src="{{ $webSettings->logo ? asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo) : asset('assets/images/logo.png') }}"
                     alt="{{ __('dashboard/layout.header.logo') }}">
                 <img class="navbar-brand-item dark-mode-item"
-                    src="{{ $webSettings->logo_light ? asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo_light) : asset('assets/images/logo-light.svg') }}"
+                    src="{{ $webSettings->logo_light ? asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo_light) : asset('assets/images/logo-light.png') }}"
                     alt="{{ __('dashboard/layout.header.logo') }}">
             </a>
             <!-- Logo END -->
@@ -197,7 +197,8 @@ Header START -->
                                 <div
                                     class="card-header bg-transparent border-bottom p-3 d-flex justify-content-between align-items-center">
                                     <h6 class="m-0">{{ __('dashboard/layout.header.notifications') }}
-                                        <input type="hidden" name="messages_count" value="{{ $allNotificationsCount }}">
+                                        <input type="hidden" name="messages_count"
+                                            value="{{ $allNotificationsCount }}">
                                         @if ($newNotificationsCount > 0)
                                             <span
                                                 class="badge bg-danger bg-opacity-10 text-danger ms-2">{{ $newNotificationsCount > 99 ? '99+' : $newNotificationsCount }}

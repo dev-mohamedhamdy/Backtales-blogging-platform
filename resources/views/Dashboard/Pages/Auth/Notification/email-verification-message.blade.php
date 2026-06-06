@@ -54,12 +54,6 @@
                     <tr>
                         <td class="content-wrap " style="padding:30px;">
 
-                            <!-- Logo -->
-                            <div style="text-align:center; margin-bottom:30px;">
-                                <img src="http://127.0.0.1:8000/assets/images/logo.svg" alt="Logo"
-                                    style="height:50px;">
-                            </div>
-
                             <!-- Title -->
                             <h1 style="text-align:center; margin-bottom:20px; color:#333;">From Back Tales Management
                             </h1>
@@ -74,8 +68,7 @@
                             </p>
 
                             <!-- Code -->
-                            <p
-                                style="display:inline-block; padding:12px 20px; background-color:#c5f5d3; font-size:20px; letter-spacing:4px; border-radius:3px; margin-bottom:30px;">
+                            <p style="display:inline-block; padding:12px 20px; background-color:#eae6f8; color:#4c3b9b; font-weight:bold; font-size:20px; letter-spacing:4px; border-radius:3px; margin-bottom:30px;">
                                 {{ $code ?? '0000' }}
                             </p>
 

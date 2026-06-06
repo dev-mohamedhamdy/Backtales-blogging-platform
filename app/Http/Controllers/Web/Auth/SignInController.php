@@ -16,6 +16,13 @@ class SignInController extends Controller {
      * This endpoint only renders the authentication view (no business logic).
      */
     public function signinView() {
+        // Capture the previous URL as the intended redirect destination,
+        // while excluding authentication-related pages (signin/signup) to avoid redirect loops.
+        $previousUrl = url()->previous();
+        if (!str_contains($previousUrl, 'signin') && !str_contains($previousUrl, 'signup')) {
+            session(['url.intended' => $previousUrl]);
+        }
+
         return view('Web.Auth.signin');
     }
 
@@ -40,8 +47,10 @@ class SignInController extends Controller {
         if($logged && $user->setting->email_login_notification){
             SendEmailJob::dispatch($user, new LoginNotification($user))->delay(now()->addSeconds(10));
         }
-        // Redirect to the home page after the login attempt.
-        // (In production, you may want to handle failed attempts with an error message.)
-        return redirect()->route('home');
+
+        // Redirect the user to their intended destination before login, 
+        // or fall back to the home page if no previous destination exists.
+        // (In production, ensure you handle failed authentication attempts with proper error messages.)
+        return redirect()->intended(route('home'));
     }
 }

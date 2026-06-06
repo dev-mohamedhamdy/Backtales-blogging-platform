@@ -30,7 +30,7 @@ Route::group(['middleware' => 'guest:web'], function () {
     Route::get('/signin', [SignInController::class, 'signinView'])->name('user.signin');
 
     // Handle the user sign-in form submission.
-    Route::post('/signin_record', [SignInController::class, 'signinRecord'])->name('user.signin.record');
+    Route::post('/signin_record', [SignInController::class, 'signinRecord'])->middleware('throttle:web-signin')->name('user.signin.record');
 
     // ====================== Social Authentication ==================== //
 

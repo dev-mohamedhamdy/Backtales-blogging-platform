@@ -221,10 +221,11 @@ Route::group(['middleware' => 'auth:admin'], function () {
 
     // Logout route
     Route::post('signout', [SignOutController::class, "signOut"])->name("signout"); 
+    
+    // Helpe page
+    Route::view('help','Dashboard.Pages.Main.help')->name('dashboard.help');
 });
 
-// Helpe page
-Route::view('help','Dashboard.Pages.Main.help')->name('dashboard.help');
 
 // Terms & Conditions page
 Route::view('terms','Dashboard.Pages.Main.terms')->name('dashboard.terms');

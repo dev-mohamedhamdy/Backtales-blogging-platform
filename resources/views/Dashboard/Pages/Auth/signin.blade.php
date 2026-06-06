@@ -51,6 +51,11 @@
                                                 {{ $message }}
                                             </div>
                                         @enderror
+                                        @error('dashboard-limit')
+                                            <div class="alert alert-danger p-0 px-1 ms_input_validate" role="alert">
+                                                {{ $message }}
+                                            </div>
+                                        @enderror
                                     </div>
                                 </div>
 

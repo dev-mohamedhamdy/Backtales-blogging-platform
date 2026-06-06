@@ -40,8 +40,7 @@ class LoginNotification extends Notification
         // Send a custom email view for login notification
         return (new MailMessage)
             ->subject('New login detected on your account')
-            ->view(
-                'Web.Notification.login-message',
+            ->view('Web.Auth.Notification.login-message',
                 [
                     'firstName' => $firstName,
                     'date' => $date,

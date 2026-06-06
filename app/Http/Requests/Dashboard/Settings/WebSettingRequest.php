@@ -39,16 +39,16 @@ class WebSettingRequest extends FormRequest {
             'logo' => [
                 'nullable',                              // Optional field
                 'image',                                 // Must be an image
-                'mimes:jpg,jpeg,png,svg',                // Allowed file types
+                'mimes:png',                             // Allowed file types
                 'max:2048',                              // Max size 2MB
-                'dimensions:ratio=4/3,min_width=600,min_height=450', // Enforce aspect ratio and minimum dimensions
+                'dimensions:ratio=4.5/1'                 // Enforce aspect ratio and minimum dimensions
             ],
             'logo_light' => [
                 'nullable',
                 'image',
-                'mimes:jpg,jpeg,png,svg',
+                'mimes:png',
                 'max:2048',
-                'dimensions:ratio=4/3,min_width=600,min_height=450',
+                'dimensions:ratio=4.5/1'
             ],
 
             // Favicon validation

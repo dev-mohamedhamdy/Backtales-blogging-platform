@@ -54,7 +54,8 @@ return [
         'password_label' => 'Password',
         'password_placeholder' => '*********',
         'remember_me' => 'Remember Me',
-        'no_account' => 'Don\'t have an account? <a href=":url"><u>Sign up</u></a>'
+        'no_account' => 'Don\'t have an account? <a href=":url"><u>Sign up</u></a>',
+        'dashboard-limit' => 'Too many login attempts. Dashboard access suspended for 20 minutes'
     ],
 
     'signup' => [

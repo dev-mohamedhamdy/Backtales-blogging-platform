@@ -36,6 +36,6 @@ class SearchController extends Controller {
      */
     public function searchBar(Request $request) {
         $results = $this->searchResults($request);
-        return view('Dashboard.components.search-results', compact('results'))->render();
+        return view('Dashboard.components.search-results', ['results' => $results ?? collect()])->render();
     }
 }

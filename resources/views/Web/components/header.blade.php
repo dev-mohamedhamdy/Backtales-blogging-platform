@@ -7,14 +7,14 @@
         <div class="offcanvas-body d-flex flex-column pt-0">
             <div>
                 <a href="{{ route('home') }}">
-                    <img class="navbar-brand-item light-mode-item"
-                        src="{{ $webSettings->logo ? asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo) : asset('assets/images/logo.svg') }}"
+                    <img class="navbar-brand-item light-mode-item w-75"
+                        src="{{ $webSettings->logo ? asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo) : asset('assets/images/logo.png') }}"
                         alt="{{ __('dashboard/layout.header.logo') }}">
-                    <img class="navbar-brand-item dark-mode-item"
-                        src="{{ $webSettings->logo_light ? asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo_light) : asset('assets/images/logo-light.svg') }}"
-                        alt="{{ __('dashboard/layout.header.logo') }}">                
+                    <img class="navbar-brand-item dark-mode-item w-75"
+                        src="{{ $webSettings->logo_light ? asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo_light) : asset('assets/images/logo-light.png') }}"
+                        alt="{{ __('dashboard/layout.header.logo') }}">
                 </a>
-                    <p>{{ __('web/layout.header.offcanvas_desc') }}</p>
+                <p class="mt-3">{{ __('web/layout.header.offcanvas_desc') }}</p>
                 <!-- Nav START -->
                 <ul class="nav d-block flex-column my-4">
                     <li class="nav-item h5">
@@ -22,7 +22,8 @@
                             {{ __('web/layout.header.sign_in') }}</a>
                     </li>
                     <li class="nav-item h5">
-                        <a class="nav-link" href="{{ route('user.signup') }}"><i class="bi bi-person-plus"></i> {{ __('web/layout.header.sign_up') }}</a>
+                        <a class="nav-link" href="{{ route('user.signup') }}"><i class="bi bi-person-plus"></i>
+                            {{ __('web/layout.header.sign_up') }}</a>
                     </li>
                     <li class="nav-item h5">
                         <a class="nav-link" href="{{ route('web.help') }}"><i
@@ -50,7 +51,8 @@
 
                         <ul class="dropdown-menu">
                             @foreach (LaravelLocalization::getSupportedLocales() as $localeCode => $properties)
-                                <li><a class="dropdown-item" hreflang="{{ $localeCode }}"
+                                <li><a class="dropdown-item {{ request()->segment(1) == $localeCode ? 'disabled' : '' }}"
+                                        hreflang="{{ $localeCode }}"
                                         href="{{ LaravelLocalization::getLocalizedURL($localeCode, null, [], true) }}">{{ $properties['native'] }}</a>
                                 </li>
                             @endforeach
@@ -105,8 +107,8 @@
                     <ul class="nav d-none d-md-flex">
                         <li class="nav-item">
                             @if ($webSettings->is_facebook)
-                                <a class="nav-link px-2 fs-5" href="{{ $webSettings->facebook_url }}" target="_blank"><i
-                                        class="fab fa-facebook-square"></i></a>
+                                <a class="nav-link px-2 fs-5" href="{{ $webSettings->facebook_url }}"
+                                    target="_blank"><i class="fab fa-facebook-square"></i></a>
                             @endif
                         </li>
                         <li class="nav-item">
@@ -140,10 +142,10 @@
             <!-- Logo START -->
             <a class="navbar-brand" href="{{ route('home') }}">
                 <img class="navbar-brand-item light-mode-item"
-                    src="{{ $webSettings->logo ? asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo) : asset('assets/images/logo.svg') }}"
+                    src="{{ $webSettings->logo ? asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo) : asset('assets/images/logo.png') }}"
                     alt="{{ __('dashboard/layout.header.logo') }}" alt="logo" />
                 <img class="navbar-brand-item dark-mode-item"
-                    src="{{ $webSettings->logo_light ? asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo_light) : asset('assets/images/logo-light.svg') }}"
+                    src="{{ $webSettings->logo_light ? asset('storage/dashboard/assets/images/web-setting/' . $webSettings->logo_light) : asset('assets/images/logo-light.png') }}"
                     alt="{{ __('dashboard/layout.header.logo') }}" alt="logo" />
             </a>
             <!-- Logo END -->
@@ -162,8 +164,8 @@
                     <div class="nav-item w-100" style="position: relative">
                         <form class="rounded position-relative" action="{{ route('search.page') }}" method="GET">
                             <input class="form-control pe-5 bg-light" type="search" name="q"
-                                placeholder="{{ __('web/layout.header.search_placeholder') }}" aria-label="Search" autocomplete="off"
-                                value="{{ request()->get('q') }}" />
+                                placeholder="{{ __('web/layout.header.search_placeholder') }}" aria-label="Search"
+                                autocomplete="off" value="{{ request()->get('q') }}" />
                             <button
                                 class="btn search-btn bg-transparent border-0 px-2 py-0 position-absolute top-50 end-0 translate-middle-y"
                                 type="submit" disabled>
@@ -182,24 +184,24 @@
                 <ul class="navbar-nav navbar-nav-scroll ms-auto">
                     <!-- Nav item 1 Demos -->
                     <li class="nav-item dropdown">
-                        <a class="nav-link {{ request()->is('*/home') ? 'active' : '' }}"
+                        <a class="nav-link {{ request()->is('*/home') ? 'active disabled' : '' }}"
                             href="{{ route('home') }}">{{ __('web/layout.header.nav_home') }}</a>
                     </li>
 
                     <!-- Nav item 2 Post -->
                     <li class="nav-item dropdown dropdown-fullwidth">
-                        <a class="nav-link {{ request()->is('*/categories') || request()->is('*/categories/*') ? 'active' : '' }}"
+                        <a class="nav-link {{ request()->is('*/categories') || request()->is('*/categories/*') ? 'active disabled' : '' }}"
                             href="{{ route('categories.page') }}">{{ __('web/layout.header.nav_categories') }}</a>
                     </li>
 
                     <!-- Nav item 3 Mega menu -->
                     <li class="nav-item dropdown dropdown-fullwidth">
-                        <a class="nav-link {{ request()->is('*/contact') ? 'active' : '' }}"
+                        <a class="nav-link {{ request()->is('*/contact') ? 'active disabled' : '' }}"
                             href="{{ route('contact.page') }}">{{ __('web/layout.header.nav_contact') }}</a>
                     </li>
                     <!-- Nav item 4 Mega menu -->
                     <li class="nav-item dropdown">
-                        <a class="nav-link {{ request()->is('*/about') ? 'active' : '' }}"
+                        <a class="nav-link {{ request()->is('*/about') ? 'active disabled' : '' }}"
                             href="{{ route('about.page') }}">{{ __('web/layout.header.nav_about') }}</a>
                     </li>
                 </ul>
@@ -248,11 +250,14 @@
                         </li>
                         <!-- Links -->
                         <li><a class="dropdown-item" href="{{ route('user.profile') }}"><i
-                                    class="bi bi-person fa-fw me-2"></i>{{ __('web/layout.header.my_profile') }}</a></li>
+                                    class="bi bi-person fa-fw me-2"></i>{{ __('web/layout.header.my_profile') }}</a>
+                        </li>
                         <li><a class="dropdown-item" href="{{ route('user.settings') }}"><i
-                                    class="bi bi-gear fa-fw me-2"></i>{{ __('web/layout.header.account_settings') }}</a></li>
+                                    class="bi bi-gear fa-fw me-2"></i>{{ __('web/layout.header.account_settings') }}</a>
+                        </li>
                         <li><a class="dropdown-item" href="{{ route('web.help') }}"><i
-                                    class="bi bi-info-circle fa-fw me-2"></i>{{ __('web/layout.header.help') }}</a></li>
+                                    class="bi bi-info-circle fa-fw me-2"></i>{{ __('web/layout.header.help') }}</a>
+                        </li>
                         <li>
                             <form action="{{ route('user.signout') }}" method="POST">
                                 @csrf
@@ -313,9 +318,9 @@
 @if (Auth::user() && is_null(Auth::user()->email_verified_at) && !request()->is('*/user/email/verification'))
     <div class="alert alert-warning alert-dismissible fade show w-100" role="alert"
         style="position: absolute; top:131px; z-index:1111;">
-        <strong>{{ __('web/layout.header.attention') }}:</strong> {{ __('web/layout.header.inactive_account_msg') }} 
+        <strong>{{ __('web/layout.header.attention') }}:</strong> {{ __('web/layout.header.inactive_account_msg') }}
         <a href="{{ route('user.verification.notice') }}"
-            class="d-inline text-dark text-decoration-underline">{{ __('web/layout.header.verify_email_link') }}</a> 
+            class="d-inline text-dark text-decoration-underline">{{ __('web/layout.header.verify_email_link') }}</a>
         {{ __('web/layout.header.to_continue') }}.
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>

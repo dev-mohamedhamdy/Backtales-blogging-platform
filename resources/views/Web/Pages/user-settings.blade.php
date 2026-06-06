@@ -364,7 +364,7 @@
                                         <label class="form-check-label" for="emailLogin">{{ __('web/pages.user-settings.email_login_notification') }}</label>
                                     </div>
                                     <div class="form-check form-switch form-check-md mb-3">
-                                        <input class="form-check-input checkboxSetting" type="checkbox"
+                                        <input class="form-check-input checkboxSetting" @disabled($user->email == null) type="checkbox"
                                             id="subscribeToNewsletter" value="{{ $user->email }}"
                                             @checked($isSubscribed)>
                                         <label class="form-check-label" for="subscribeToNewsletter">{{ __('web/pages.user-settings.subscribe_newsletter') }}</label>

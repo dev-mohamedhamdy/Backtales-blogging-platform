@@ -205,7 +205,7 @@
                                                 <div class="ms-3 w-100">
                                                     <p class="mb-1">
                                                         <a class="h6 fw-normal text-dark text-decoration-none"
-                                                            href="#">
+                                                            href="{{ route('post', $comment->post).'#comment-'.$comment->id }}">
                                                             {{ Str::limit($comment->content, 120) }}
                                                         </a>
                                                     </p>

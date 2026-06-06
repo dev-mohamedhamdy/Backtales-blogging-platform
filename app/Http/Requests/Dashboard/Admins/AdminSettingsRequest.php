@@ -58,9 +58,9 @@ class AdminSettingsRequest extends FormRequest {
         // Validation rules for social links
         if($type == 'social_links'){
             return [
-                'facebook_url' => 'required|url|max:255',
-                'linkedin_url' => 'required|url|max:255',
-                'twitter_url'  => 'required|url|max:255',
+                'facebook_url' => 'nullable|url|max:255',
+                'linkedin_url' => 'nullable|url|max:255',
+                'twitter_url'  => 'nullable|url|max:255',
             ];
         }
 

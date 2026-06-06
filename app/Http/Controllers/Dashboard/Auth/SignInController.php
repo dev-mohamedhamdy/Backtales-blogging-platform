@@ -3,11 +3,11 @@
 namespace App\Http\Controllers\Dashboard\Auth;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Auth;
-use App\Jobs\Auth\SendEmailJob;
 use App\Http\Requests\Dashboard\Auth\SignInRequest;
+use App\Jobs\Auth\SendEmailJob;
 use App\Models\Dashboard\Admins\Admin;
 use App\Notifications\Dashboard\Admin\LoginNotification;
+use Illuminate\Support\Facades\Auth;
 
 class SignInController extends Controller
 {

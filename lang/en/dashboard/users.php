@@ -13,8 +13,11 @@
 */
 
 return [
-    'user-detalis' =>[
+    'user-detalis' => [
         'avatar' => 'avatar',
+        'expert_reader' => 'Expert Reader',
+        'experienced_reader' => 'Skilled Reader',
+        'active_user' => 'Active User',
         'new_user' => 'New User',
         'liked_posts' => 'Liked Posts',
         'your_shares' => 'Your Shares',
@@ -34,7 +37,7 @@ return [
         'saved_private'     => 'Saved posts are private.'
     ],
 
-    'user-list' =>[
+    'user-list' => [
         'users_list' => 'Users list',
         'search_placeholder' => 'Search',
         'search_aria' => 'Search',

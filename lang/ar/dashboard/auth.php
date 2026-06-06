@@ -55,7 +55,8 @@ return [
         'password_label' => 'كلمة المرور',
         'password_placeholder' => '*********',
         'remember_me' => 'تذكرني',
-        'no_account' => 'ليس لديك حساب؟ <a href=":url"><u>إنشاء حساب</u></a>'
+        'no_account' => 'ليس لديك حساب؟ <a href=":url"><u>إنشاء حساب</u></a>',
+        'dashboard-limit' => 'محاولات تسجيل دخول كثيرة. تم تعليق الوصول للوحة التحكم لمدة 20 دقيقة.'
     ],
 
     'signup' => [

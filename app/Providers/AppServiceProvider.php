@@ -126,5 +126,39 @@ class AppServiceProvider extends ServiceProvider
                 });
             }
         });
+
+        // Apply rate limiting for web user sign-in attempts based on IP address
+        RateLimiter::for('web-signin', function (Request $request) {
+            return Limit::perMinutes(10, 10)->by($request->ip())
+                // Return validation error response when limit is exceeded
+                ->response(function () {
+                    return redirect()
+                        ->back()
+                        ->withErrors([
+                            'web-limit' => __('auth.signin.web-limit')
+                        ]);
+                });
+        });
+
+        // Apply stricter rate limiting for dashboard admin sign-in attempts
+        RateLimiter::for('dashboard-signin', function (Request $request) {
+            // Handle excessive failed login attempts
+            return Limit::perMinutes(20, 5)->by($request->ip())->response(function () use ($request) {
+                    // Auto-suspend admin account if email exists and conditions are met
+                    if ($request->filled('email')) {
+                        $admin = Admin::where('email', $request->email)->first();
+
+                        // Prevent suspending owners or already suspended accounts
+                        if ($admin && $admin->status !== 'suspended' && $admin->role !== 'owner') {
+                            $admin->update([
+                                'status' => 'suspended'
+                            ]);
+                        }
+                    }
+
+                    // Redirect back with rate limit error message
+                    return redirect()->back()->withErrors(['dashboard-limit' => __('auth.signin.dashboard-limit')]);
+                });
+        });
     }
 }

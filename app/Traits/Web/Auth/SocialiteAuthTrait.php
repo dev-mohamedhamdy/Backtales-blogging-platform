@@ -7,48 +7,57 @@ use App\Models\Web\Users\User;
 trait SocialiteAuthTrait
 {
     /**
-     * Register or retrieve a user using social authentication data.
+     * Register a new user or retrieve an existing one using social authentication data.
      *
-     * This method handles social login scenarios by:
-     * - Checking if a user already exists using the provider email.
-     * - Falling back to the provider's unique social ID when no email is available.
-     * - Creating or updating the user record accordingly.
+     * This method ensures a seamless login flow by:
+     * 1- Checking if the user has logged in with this social account before (via social_id).
+     * 2- Linking the social account to an existing email profile if found, preventing duplicate accounts.
+     * 3- Intelligently splitting compound full names into first and last names.
+     * 4- Creating a secure, idempotent user record if no match exists.
      *
-     * @param  mixed  $socialiteRecord  The user data returned by the social provider.
-     * @return \App\Models\Dashboard\Users\User
+     * @param  mixed  $socialiteRecord  The payload returned by the Socialite driver.
+     * @return \App\Models\Web\Users\User
      */
     public function userRegister($socialiteRecord)
     {
-        // Initialize a base query for the User model.
-        $query = User::query();
+        $email = $socialiteRecord->getEmail();
+        $socialId = $socialiteRecord->getId();
 
-        // If the provider supplies an email and it already exists,
-        // retrieve the existing user to avoid duplicate accounts.
-        if (
-            $socialiteRecord->getId() &&
-            $query->where('social_id', $socialiteRecord->getId())->exists()
-        ) {
-            $user = $query->where('social_id', $socialiteRecord->getId())->first();
-        } else {
-            // Split the full name into first and last names (when available).
-            $fullName = explode(' ', $socialiteRecord->getName());
-
-            // Create or update the user using the social provider's unique ID.
-            // This ensures idempotent behavior for repeated social logins.
-            $user = $query->updateOrCreate(
-                [
-                    'social_id' => $socialiteRecord->getId(),
-                ],
-                [
-                    'f_name' => $fullName[0],
-                    'l_name' => $fullName[1] ?? null,
-                    'email'  => $socialiteRecord->getEmail() ?? null,
-                    'email_verified_at' => now()
-                ]
-            );
+        // Primary Check: Lookup by unique Social ID for fastest execution
+        if ($socialId) {
+            $user = User::where('social_id', $socialId)->first();
+            if ($user) {
+                return $user;
+            }
         }
 
-        // Return the resolved user instance.
-        return $user;
+        // Secondary Check: Lookup by Email to link existing native accounts
+        if ($email) {
+            $user = User::where('email', $email)->first();
+            if ($user) {
+                // Link the social identity to this existing profile for future logins
+                $user->update(['social_id' => $socialId]);
+                return $user;
+            }
+        }
+
+        // The limit (2) ensures that everything after the first space stays together in the second element
+        $nameParts = explode(' ', trim($socialiteRecord->getName()), 2);
+
+        $f_name = $nameParts[0]; // Captures the very first word (e.g., "Mohamed")
+        $l_name = $nameParts[1] ?? null; // Captures everything else remaining (e.g., "Hamdy mohamed")
+
+        // Persistence: Provision a new user safely without query state mutations
+        return User::updateOrCreate(
+            [
+                'social_id' => $socialId,
+            ],
+            [
+                'f_name'            => $f_name,
+                'l_name'            => $l_name ?? null,
+                'email'             => $email ?? null,
+                'email_verified_at' => now(),
+            ]
+        );
     }
 }

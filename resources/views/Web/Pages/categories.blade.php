@@ -51,7 +51,7 @@
                                 @foreach ($topCategories as $category)
                                     <!-- Category item -->
                                     <div class="text-center mb-3 card-bg-scale position-relative overflow-hidden rounded"
-                                        style="background-image:url({{ asset('storage/dashboard/assets/images/categories/' . $category->image) }}); background-position: center left; background-size: cover;">
+                                        style="background-image:url({{ $category->name == 'other' ? asset('assets/images/default_other_image.jpg') : asset('storage/dashboard/assets/images/categories/' . $category->image) }}); background-position: center left; background-size: cover;">
                                         <div class="bg-dark-overlay-4 p-3 categories-list">
                                             <a href="{{ route('categories.page', $category) }}"
                                                 class="stretched-link btn-link fw-bold text-white h5 {{ request()->route('category') == $category->name ? 'active-category' : '' }}">{{ $category->name }}</a>

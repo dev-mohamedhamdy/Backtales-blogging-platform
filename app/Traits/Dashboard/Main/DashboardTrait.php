@@ -42,7 +42,7 @@ trait DashboardTrait {
 
         // Get comments ordered by the highest number of 'like' interactions
         $highestRatedComments = Cache::remember('highest_rated_comments', now()->addHour(), function(){ 
-            return Comment::select('id','content','user_id')->with(['user:id,f_name,l_name', 'user.profile:id,avatar,gender,user_id'])
+            return Comment::select('id','content','user_id', 'post_id')->with(['post:id,post_slug', 'user:id,f_name,l_name', 'user.profile:id,avatar,gender,user_id'])
             ->withCount(['interactions as likes_count' => function ($query) {
                 $query->where('type', 'like');
             }])

@@ -2,7 +2,7 @@
     <h3><span class="comments_count">{{ number_short(count($comments)) }}</span> {{ __('web/pages.post.comments') }}</h3>
     @foreach ($comments as $comment)
         <!-- Comment level 1-->
-        <div class="my-2 p-3 d-flex comment-card">
+        <div class="my-2 p-3 d-flex comment-card" id="comment-{{ $comment->id }}">
             <img class="avatar avatar-md rounded-circle float-start me-3" referrerpolicy="no-referrer"
                 src="{{ avatar_url($comment->user, 'web') }}" alt="avatar" />
             <div class="w-100">

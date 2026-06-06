@@ -1,6 +1,5 @@
 <?php
 
-use App\Models\Dashboard\Settings\WebSetting;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -43,22 +42,6 @@ return new class extends Migration
             // Copyright
             $table->string('copyright_text', 150);
         });
-
-        // Seed a default WebSetting record if it does not exist
-        WebSetting::firstOrCreate([
-            'id' => 1
-        ],[
-        'meta_description' => 'Default website meta description',
-        'footer_description' => [
-            'en' => 'A professional tech blog delivering insightful programming content, best practices.',
-            'ar' => 'مدونة تقنية احترافية تقدم محتوى برمجياً ثاقباً وأفضل الممارسات.'
-        ],
-        'is_facebook' => false,
-        'is_twitter' => false,
-        'is_linkedin' => false,
-        'is_youtube' => false,
-        'copyright_text' => 'BackTales',
-    ]);
     }
 
     /**

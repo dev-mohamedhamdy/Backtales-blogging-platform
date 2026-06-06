@@ -68,6 +68,7 @@ return [
         'social_sign_in'       => 'Sign in with your social network for quick access',
         'facebook_sign_in'     => 'Sign in with Facebook',
         'google_sign_in'       => 'Sign in with Google',
+        'web-limit'            => 'Too many sign-in attempts. Please try again in 10 minutes.'
     ],
 
     'signup' => [
@@ -76,7 +77,7 @@ return [
         'sign_up_heading'               => 'Sign up to get started',
         'first_name'                    => 'First name',
         'first_name_placeholder'        => 'your first name',
-        'last_name'                     => 'Last name',
+        'last_name'                     => 'Last name (optional)',
         'last_name_placeholder'         => 'your last name',
         'email_help'                    => "We'll never share your email with anyone else.",
         'email_address'                 => 'Email address',

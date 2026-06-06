@@ -45,6 +45,7 @@
                         </div>
 
                         <!-- Team START -->
+                        @if (count($adminsTeam) > 0)    
                         <h3 class="mb-3 mt-5">{{ __('web/pages.about-us.our_team') }}</h3>
                         <div class="row g-4">
                             <div class="tiny-slider arrow-hover arrow-dark arrow-blur arrow-round">
@@ -110,6 +111,7 @@
                                 </div>
                             </div>
                         </div>
+                        @endif
                     </div> <!-- Col END -->
                 </div>
             </div>

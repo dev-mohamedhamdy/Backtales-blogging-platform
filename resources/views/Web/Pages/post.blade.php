@@ -255,17 +255,17 @@
                                         @can('user.verified', auth()->user())
                                             <button type="button" data-status="{{ $is_following ? 'true' : 'false' }}"
                                                 id="btn_follow"
-                                                class="btn btn-sm btn-follow mt-3 {{ $is_following ? 'active-follow' : '' }}"
-                                                data-status="false">{{ $is_following ? __('web/pages.post.unfollow') : __('web/pages.post.follow') }}</button>
+                                                class="btn btn-sm btn-follow mt-3 d-inline-flex align-items-center justify-content-center {{ $is_following ? 'active-follow' : '' }}"
+                                                >{{ $is_following ? __('web/pages.post.unfollow') : __('web/pages.post.follow') }}</button>
                                         @else
                                             <button type="button" data-status="{{ $is_following ? 'true' : 'false' }}"
                                                 id="btn_follow"
-                                                class="btn btn-sm btn-follow-maket mt-3 {{ $is_following ? 'active-follow' : '' }}"
-                                                data-status="false">{{ $is_following ? __('web/pages.post.unfollow') : __('web/pages.post.follow') }}</button>
+                                                class="btn btn-sm btn-follow-maket mt-3 d-inline-flex align-items-center justify-content-center {{ $is_following ? 'active-follow' : '' }}"
+                                                >{{ $is_following ? __('web/pages.post.unfollow') : __('web/pages.post.follow') }}</button>
                                         @endcan
                                     @else
-                                        <a href="{{ route('user.signin') }}" class="btn btn-sm btn-follow-maket mt-3"
-                                            data-status="false">{{ __('web/pages.post.follow') }}</a>
+                                        <a href="{{ route('user.signin') }}" class="btn btn-sm btn-follow-maket mt-3 d-inline-flex align-items-center justify-content-center"
+                                            >{{ __('web/pages.post.follow') }}</a>
                                     @endif
                                 </div>
                                 <p class="my-2">

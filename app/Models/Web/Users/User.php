@@ -201,4 +201,48 @@ class User extends Authenticatable implements MustVerifyEmail {
     public function setting(){
         return $this->hasOne(UserSetting::class);
     }
+
+    /**
+     * Determine the user badge based on account age.
+     *
+     * Badge levels:
+     * - expert_reader      : Account older than 5 years
+     * - experienced_reader : Account older than 1 year
+     * - active_user        : Account older than 1 month
+     * - new_user           : Recently created account
+     *
+     * Returned structure:
+     * - class    : Bootstrap/theme color identifier
+     * - text_key : Translation key for badge label
+     *
+     * @return array{class: string, text_key: string}
+     */
+    public function getBadgeAttribute(): array {
+
+        return match (true) {
+            // Users registered for more than 5 years
+            $this->created_at <= now()->subYears(5) => [
+                'class' => 'warning',
+                'text_key' => 'expert_reader',
+            ],
+
+            // Users registered for more than 1 year
+            $this->created_at <= now()->subYear() => [
+                'class' => 'primary',
+                'text_key' => 'experienced_reader',
+            ],
+
+            // Users registered for more than 1 month
+            $this->created_at <= now()->subMonth() => [
+                'class' => 'info',
+                'text_key' => 'active_user',
+            ],
+
+            // Newly registered users
+            default => [
+                'class' => 'success',
+                'text_key' => 'new_user',
+            ],
+        };
+    }
 }

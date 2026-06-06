@@ -54,18 +54,6 @@
                     <tr>
                         <td class="content-wrap " style="padding:30px;">
 
-                            <!-- Logo -->
-                            <div style="text-align:center; margin-bottom:30px;">
-                                @php
-                                    $logoPath = $webSettings->logo 
-                                        ? public_path('storage/dashboard/assets/images/web-setting/' . $webSettings->logo) 
-                                        : public_path('assets/images/logo-email.png');
-                                @endphp
-                                <img src="{{ $message->embed($logoPath) }}"
-                                    alt="{{ __('dashboard/layout.header.logo') }}" alt="Logo"
-                                    style="height:50px;">
-                            </div>
-
                             <!-- Title -->
                             <h1 style="text-align:center; margin-bottom:20px; color:#333;">From Back Tales Management
                             </h1>

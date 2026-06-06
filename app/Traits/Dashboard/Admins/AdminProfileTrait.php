@@ -47,6 +47,14 @@ trait AdminProfileTrait {
             $request->image->storeAs('dashboard/assets/images/avatar', $imageName);
         }
 
+        // Delete the admin avatar image if avatar removal was requested.
+        if(json_decode($request->has_delete_image) && $imageName){
+            $imagePath = 'dashboard/assets/images/avatar/'.$imageName;
+            if (Storage::disk('public')->exists($imagePath)) {
+                Storage::disk('public')->delete($imagePath);
+            }
+        }
+
         // Update admin main info and profile info
         $updateAdminProfile = $admin->update([
             "f_name" => $request->f_name,

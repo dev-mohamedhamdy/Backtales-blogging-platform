@@ -33,7 +33,7 @@ class SignUpRequest extends FormRequest {
             'f_name' => 'required|string|min:3|max:50',
 
             // Validate the user's last name.
-            'l_name' => 'required|string|min:3|max:50',
+            'l_name' => 'nullable|string|min:3|max:50',
 
             // Ensure the email address is unique across all users.
             'email' => 'required|max:150|unique:users,email',

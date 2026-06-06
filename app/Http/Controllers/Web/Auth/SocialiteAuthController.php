@@ -57,6 +57,6 @@ class SocialiteAuthController extends Controller {
         }
 
         // Redirect the user to the home page after successful authentication.
-        return redirect()->route('home');
+        return  redirect()->intended(route('home'));
     }
 }

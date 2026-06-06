@@ -35,7 +35,7 @@
                             <div class="card border h-100 position-relative">
                                 <!-- Card header -->
                                 <div class="card-header border-bottom p-0 overflow-hidden"
-                                    style="background-image:url({{ asset('storage/dashboard/assets/images/categories/' . $category->image) }}); background-position: center left; background-size: cover;">
+                                    style="background-image:url({{ $category->name == 'other' ? asset('assets/images/default_other_image.jpg') : asset('storage/dashboard/assets/images/categories/' . $category->image) }}); background-position: center left; background-size: cover;">
                                     <div class="bg-dark-overlay-4 p-4">
                                         <h3 class="mb-0 ms-3 text-white">{{ $category->name }}</h3>
                                     </div>

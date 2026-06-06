@@ -14,6 +14,13 @@ class SignUpController extends Controller {
      * This method is responsible only for rendering the registration view.
      */
     public function signupView() {
+        // Capture the previous URL as the intended redirect destination,
+        // while excluding authentication-related pages (signin/signup) to avoid redirect loops.
+        $previousUrl = url()->previous();
+        if (!str_contains($previousUrl, 'signin') && !str_contains($previousUrl, 'signup')) {
+            session(['url.intended' => $previousUrl]);
+        }
+
         return view('Web.Auth.signup');
     }
 
@@ -36,7 +43,8 @@ class SignUpController extends Controller {
             Auth::login($user, $request->remember_me);
         }
 
-        // Redirect the user to the home page after registration.
-        return redirect()->route('home');
+        // Redirect the authenticated user to their intended destination,
+        // or fallback to the home page when no intended URL exists.
+        return redirect()->intended(route('home'));
     }
 }

@@ -18506,5 +18506,9 @@ a.text-primary-hover:hover, button.text-primary-hover:hover {
     border: 2px solid #0d6efd;
     background: rgba(13, 110, 253, 0.06);
 }
+
+.bg-dark-mode{
+  background-color: #191a1f;
+}
 /*User CSS*/
 /*# sourceMappingURL=style-rtl.css.map */

@@ -30,7 +30,7 @@
                                 </div>
                                 <!-- Post count -->
                                 <div class="text-center mt-n3 position-relative">
-                                    <span class="badge bg-success fs-6">{{ __('web/pages.user-details.user_badge') }} <i class="bi bi-person"></i></span>
+                                    <span class="badge bg-{{ $user->badge['class'] }} fs-6">{{ __('web/pages.user-details.'.$user->badge['text_key']) }} <i class="bi bi-person"></i></span>
                                 </div>
                             </div>
                             <!-- Info -->

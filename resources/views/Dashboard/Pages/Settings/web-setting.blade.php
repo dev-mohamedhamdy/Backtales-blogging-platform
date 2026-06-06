@@ -1,6 +1,8 @@
 @extends('Dashboard.layout')
 @section('title', 'General Website Settings | Dashboard')
-@section('description', 'Configure global site configurations, including site name, logos, social media links, and primary localization defaults.')
+@section('description',
+    'Configure global site configurations, including site name, logos, social media links, and
+    primary localization defaults.')
 @section('main')
     <!-- **************** MAIN CONTENT START **************** -->
     <main>
@@ -47,9 +49,9 @@
                                                         @enderror
                                                     </div>
                                                     <div class="col-4  mb-3">
-                                                        <div class="position-relative">
+                                                        <div class="position-relative p-3 rounded">
                                                             <img id="preview-img" class="rounded"
-                                                                src="{{ $webSetting->logo ? asset('storage/Dashboard/assets/images/web-setting/' . $webSetting->logo) : asset('assets/images/logo.svg') }}"
+                                                                src="{{ $webSetting->logo ? asset('storage/Dashboard/assets/images/web-setting/' . $webSetting->logo) : asset('assets/images/logo.png') }}"
                                                                 alt="{{ __('dashboard/settings.web-setting.article_image') }}">
                                                             <div class="position-absolute top-0 end-0 mt-n2 me-n2">
                                                                 <button class="btn btn-icon btn-xs btn-primary"
@@ -88,9 +90,9 @@
                                                         @enderror
                                                     </div>
                                                     <div class="col-4  mb-3">
-                                                        <div class="position-relative bg-dark">
+                                                        <div class="position-relative bg-dark-mode p-3 rounded">
                                                             <img id="preview-img-light" class="rounded"
-                                                                src="{{ $webSetting->logo_light ? asset('storage/Dashboard/assets/images/web-setting/' . $webSetting->logo_light) : asset('assets/images/logo-light.svg') }}"
+                                                                src="{{ $webSetting->logo_light ? asset('storage/Dashboard/assets/images/web-setting/' . $webSetting->logo_light) : asset('assets/images/logo-light.png') }}"
                                                                 alt="{{ __('dashboard/settings.web-setting.article_image') }}">
                                                             <div class="position-absolute top-0 end-0 mt-n2 me-n2">
                                                                 <button type="button"
@@ -128,9 +130,9 @@
                                                         @enderror
                                                     </div>
                                                     <div class="col-4  mb-3">
-                                                        <div class="position-relative">
+                                                        <div class="position-relative p-3 rounded">
                                                             <img id="image-favicon" class="rounded"
-                                                                src="{{ $webSetting->favicon ? asset('storage/Dashboard/assets/images/web-setting/' . $webSetting->favicon) : asset('assets/images/favicon.ico') }}"
+                                                                src="{{ $webSetting->favicon ? asset('storage/Dashboard/assets/images/web-setting/' . $webSetting->favicon) : asset('assets/images/favicon.jpg') }}"
                                                                 alt="{{ __('dashboard/settings.web-setting.article_image') }}">
                                                             <div class="position-absolute top-0 end-0 mt-n2 me-n2">
                                                                 <button type="button"
@@ -172,20 +174,17 @@
                                             </label>
                                             <div class="footer-description-wrapper">
                                                 <!-- Language Tabs -->
-                                                <ul class="nav nav-pills mb-3" id="footer-description-tabs" role="tablist">
+                                                <ul class="nav nav-pills mb-3" id="footer-description-tabs"
+                                                    role="tablist">
                                                     <!-- English Tab -->
                                                     <li class="nav-item position-relative" role="presentation">
                                                         @error('footer_description.en')
                                                             <span class="notif-badge animation-blink"></span>
                                                         @enderror
-                                                        <button
-                                                            class="nav-link active"
-                                                            id="footer-description-en-tab"
+                                                        <button class="nav-link active" id="footer-description-en-tab"
                                                             data-bs-toggle="pill"
-                                                            data-bs-target="#footer-description-en-pane"
-                                                            type="button"
-                                                            role="tab"
-                                                            aria-controls="footer-description-en-pane"
+                                                            data-bs-target="#footer-description-en-pane" type="button"
+                                                            role="tab" aria-controls="footer-description-en-pane"
                                                             aria-selected="true">
                                                             {{ __('dashboard/settings.web-setting.lang_en') }}
                                                         </button>
@@ -196,14 +195,10 @@
                                                         @error('footer_description.ar')
                                                             <span class="notif-badge animation-blink"></span>
                                                         @enderror
-                                                        <button
-                                                            class="nav-link"
-                                                            id="footer-description-ar-tab"
+                                                        <button class="nav-link" id="footer-description-ar-tab"
                                                             data-bs-toggle="pill"
-                                                            data-bs-target="#footer-description-ar-pane"
-                                                            type="button"
-                                                            role="tab"
-                                                            aria-controls="footer-description-ar-pane"
+                                                            data-bs-target="#footer-description-ar-pane" type="button"
+                                                            role="tab" aria-controls="footer-description-ar-pane"
                                                             aria-selected="false">
                                                             {{ __('dashboard/settings.web-setting.lang_ar') }}
                                                         </button>
@@ -211,19 +206,14 @@
                                                 </ul>
 
                                                 <!-- Tab Content -->
-                                                <div class="tab-content border rounded p-3 bg-light" id="footer-description-tab-content">
+                                                <div class="tab-content border rounded p-3 bg-light"
+                                                    id="footer-description-tab-content">
 
                                                     <!-- English Content -->
-                                                    <div
-                                                        class="tab-pane fade show active"
-                                                        id="footer-description-en-pane"
-                                                        role="tabpanel"
-                                                        aria-labelledby="footer-description-en-tab">
+                                                    <div class="tab-pane fade show active" id="footer-description-en-pane"
+                                                        role="tabpanel" aria-labelledby="footer-description-en-tab">
                                                         <!-- Textarea -->
-                                                        <textarea
-                                                            name="footer_description[en]"
-                                                            id="footer_description_en"
-                                                            rows="5"
+                                                        <textarea name="footer_description[en]" id="footer_description_en" rows="5"
                                                             class="form-control w-100 {{ request()->segment(1) == 'en' ? 'text-start' : 'text-end' }}"
                                                             placeholder="{{ __('dashboard/settings.web-setting.desc_en_label') }}">{{ old('footer_description.en', $webSetting->getTranslation('footer_description', 'en')) }}</textarea>
                                                         @error('footer_description.en')
@@ -234,16 +224,10 @@
                                                     </div>
 
                                                     <!-- Arabic Content -->
-                                                    <div
-                                                        class="tab-pane fade"
-                                                        id="footer-description-ar-pane"
-                                                        role="tabpanel"
-                                                        aria-labelledby="footer-description-ar-tab">
+                                                    <div class="tab-pane fade" id="footer-description-ar-pane"
+                                                        role="tabpanel" aria-labelledby="footer-description-ar-tab">
                                                         <!-- Textarea -->
-                                                        <textarea
-                                                            name="footer_description[ar]"
-                                                            id="footer_description_ar"
-                                                            rows="5"
+                                                        <textarea name="footer_description[ar]" id="footer_description_ar" rows="5"
                                                             class="form-control w-100 {{ request()->segment(1) == 'en' ? 'text-end' : 'text-start' }}"
                                                             placeholder="{{ __('dashboard/settings.web-setting.desc_ar_label') }}">{{ old('footer_description.ar', $webSetting->getTranslation('footer_description', 'ar')) }}</textarea>
                                                         @error('footer_description.ar')

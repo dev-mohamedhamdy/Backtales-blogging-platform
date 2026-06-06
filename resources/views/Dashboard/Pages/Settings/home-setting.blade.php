@@ -29,8 +29,9 @@
                                                     <div class="row">
                                                         <div class="col-lg-7">
                                                             <!-- Card category -->
+                                                            @if (count($categoriesLevels) > 0)
                                                             <a href="{{ route('category.single', $post->category) }}"
-                                                                @class([
+                                                                   @class([
                                                                     'badge mb-2',
                                                                     'text-bg-info' => $categoriesLevels[$post->category->name] == 1,
                                                                     'bg-primary' => $categoriesLevels[$post->category->name] == 2,
@@ -39,6 +40,7 @@
                                                                     'text-bg-danger' => $categoriesLevels[$post->category->name] == 5,
                                                                 ])><i
                                                                     class="fas fa-circle me-2 small fw-bold"></i>{{ $post->category->name }}</a>
+                                                            @endif
                                                             <!-- Card title -->
                                                             <h2 class="text-white display-5"><a
                                                                     href="{{ route('post.single', $post) }}"
@@ -126,6 +128,7 @@
                                                     <div class="card-img-overlay d-flex align-items-start flex-column p-3">
                                                         <!-- Card overlay bottom -->
                                                         <div class="w-100 mt-auto">
+                                                            @if (count($categoriesLevels) > 0)
                                                             <a href="{{ route('category.single', $post->category) }}"
                                                                 @class([
                                                                     'badge mb-2',
@@ -136,6 +139,7 @@
                                                                     'text-bg-danger' => $categoriesLevels[$post->category->name] == 5,
                                                                 ])><i
                                                                     class="fas fa-circle me-2 small fw-bold"></i>{{ $post->category->name }}</a>
+                                                            @endif
                                                         </div>
                                                     </div>
                                                 </div>
@@ -164,7 +168,7 @@
                                                         <li class="nav-item">
                                                             {{ request()->is('en/dashboard/*')
                                                                 ? \Carbon\Carbon::parse($post->created_at)->format('d M Y')
-                                                                : \Carbon\Carbon::parse($post->created_at)->translatedFormat('d M Y') }}
+                                                                : \Carbon\Carbon::parse($post->created_at)->translatedFormat('d M') }}
                                                         </li>
                                                     </ul>
                                                 </div>
@@ -263,7 +267,7 @@
                                             <div>
                                                 <div class="card card-overlay-bottom card-img-scale">
                                                     <img class="card-img"
-                                                        src="{{ asset('storage/dashboard/assets/images/categories/' . $category->image) }}"
+                                                        src="{{ $category->name == 'other' ? asset('assets/images/default_other_image.jpg') : asset('storage/dashboard/assets/images/categories/' . $category->image) }}"
                                                         alt="card image">
                                                     <div class="card-img-overlay d-flex px-3 px-sm-5">
                                                         <h5 class="mt-auto mx-auto">
@@ -321,6 +325,7 @@
                                                 <div class="w-100 mt-auto">
                                                     <div class="col">
                                                         <!-- Card category -->
+                                                        @if (count($categoriesLevels) > 0)
                                                         <a href="{{ route('category.single', $weeklyTopPosts[0]->category) }}"
                                                             @class([
                                                                 'badge mb-2',
@@ -335,6 +340,7 @@
                                                                     $categoriesLevels[$weeklyTopPosts[0]->category->name] == 5,
                                                             ])><i
                                                                 class="fas fa-circle me-2 small fw-bold"></i>{{ $weeklyTopPosts[0]->category->name }}</a>
+                                                        @endif
                                                         <!-- Card title -->
                                                         <h2 class="text-white display-6"><a
                                                                 href="{{ route('post.single', $weeklyTopPosts[0]) }}"
@@ -363,7 +369,7 @@
                                                             <li class="nav-item">
                                                                 {{ request()->is('en/dashboard/*')
                                                                     ? \Carbon\Carbon::parse($weeklyTopPosts[0]->created_at)->format('d M Y')
-                                                                    : \Carbon\Carbon::parse($weeklyTopPosts[0]->created_at)->translatedFormat('d M Y') }}
+                                                                    : \Carbon\Carbon::parse($weeklyTopPosts[0]->created_at)->translatedFormat('d M') }}
                                                             </li>
                                                         </ul>
                                                     </div>
@@ -383,6 +389,7 @@
                                                             alt="">
                                                     </div>
                                                     <div class="col-8">
+                                                        @if (count($categoriesLevels) > 0)
                                                         <a href="{{ route('category.single', $post->category) }}"
                                                             @class([
                                                                 'badge mb-2',
@@ -393,6 +400,7 @@
                                                                 'text-bg-danger' => $categoriesLevels[$post->category->name] == 5,
                                                             ])><i
                                                                 class="fas fa-circle me-2 small fw-bold"></i>{{ $post->category->name }}</a>
+                                                        @endif
                                                         <h5><a href="{{ route('post.single', $post) }}"
                                                                 class="btn-link stretched-link text-reset fw-bold">{{ $post->title }}</a>
                                                         </h5>
@@ -412,14 +420,14 @@
                                                                         <span
                                                                             class="ms-3">{{ __('dashboard/settings.home-setting.by') }}
                                                                             <a href="{{ route('admin.details', $post->admin) }}"
-                                                                                class="stretched-link text-reset btn-link">{{ $post->admin->f_name }}</a></span>
+                                                                                class="stretched-link text-reset btn-link">{{  Str::limit( $post->admin->f_name, 6, ' ..') }}</a></span>
                                                                     </div>
                                                                 </div>
                                                             </li>
                                                             <li class="nav-item">
                                                                 {{ request()->is('en/dashboard/*')
                                                                     ? \Carbon\Carbon::parse($post->created_at)->format('d M Y')
-                                                                    : \Carbon\Carbon::parse($post->created_at)->translatedFormat('d M Y') }}
+                                                                    : \Carbon\Carbon::parse($post->created_at)->translatedFormat('d M') }}
                                                             </li>
                                                         </ul>
                                                     </div>
@@ -474,6 +482,7 @@
                                             alt="">
                                     </div>
                                     <div class="col-8">
+                                        @if (count($categoriesLevels) > 0)
                                         <a href="{{ route('category.single', $post->category) }}"
                                             @class([
                                                 'badge mb-2',
@@ -484,6 +493,7 @@
                                                 'text-bg-danger' => $categoriesLevels[$post->category->name] == 5,
                                             ])><i
                                                 class="fas fa-circle me-2 small fw-bold"></i>{{ $post->category->name }}</a>
+                                        @endif
                                         <h4><a href="{{ route('post.single', $post) }}"
                                                 class="btn-link stretched-link text-reset fw-bold">{{ $post->title }}</a>
                                         </h4>
@@ -501,7 +511,7 @@
                                                         <span
                                                             class="ms-3">{{ __('dashboard/settings.home-setting.by') }}
                                                             <a href="{{ route('admin.details', $post->admin) }}"
-                                                                class="stretched-link text-reset btn-link">{{ $post->admin->f_name }}</a></span>
+                                                                class="stretched-link text-reset btn-link">{{  Str::limit( $post->admin->f_name, 6, ' ..') }}</a></span>
                                                     </div>
                                                 </div>
                                             </li>
